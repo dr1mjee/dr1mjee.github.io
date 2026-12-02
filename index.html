@@ -30,43 +30,76 @@ a{color:inherit;text-decoration:none}
 </style>
 
 <style>
+.hero-h,.hero-p{text-wrap:balance}
+.cta .cta-ar{transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.cta:hover .cta-ar{transform:translateX(3px)}
 @media (max-width:860px){
-#app>div{height:auto!important;min-height:100vh!important;padding:14px!important}
-#app main{padding:22px 18px!important}
-#app h1{font-size:38px!important}
-#app [style*="grid-template-columns: repeat(3"],#app [style*="grid-template-columns: repeat(4"]{grid-template-columns:1fr!important}
-#app button.card{min-height:180px!important}
-#app header button{font-size:19px!important;white-space:nowrap}#app header a{height:38px!important;padding:0 14px!important;white-space:nowrap}
-body{background:#E6EDEF}
+.shell{height:auto!important;min-height:100vh!important;min-height:100dvh!important;padding:12px 12px 16px!important;gap:12px!important}
+.hdr{grid-template-columns:1fr auto!important;row-gap:12px!important;height:auto!important}
+.hdr .logo{font-size:19px!important}
+.hdr .login{height:38px!important;padding:0 16px!important;font-size:13px!important;white-space:nowrap}
+.topnav{grid-column:1/-1;grid-row:2;justify-self:stretch;overflow-x:auto;scrollbar-width:none}
+.topnav::-webkit-scrollbar{display:none}
+.topnav .mi{flex:1 0 auto;height:38px!important;padding:0 12px!important;font-size:13px!important;white-space:nowrap}
+.mainbox{padding:24px 16px 18px!important;border-radius:22px!important}
+.hero{padding:6px 0 4px!important}
+.hero-h{font-size:31px!important;line-height:1.1!important}
+.hero-p{margin-top:16px!important;font-size:16px!important}
+.cta{margin-top:24px!important;width:100%;justify-content:space-between!important;box-sizing:border-box;padding-left:24px!important;font-size:15px!important;white-space:nowrap}
+.home{gap:20px!important}
+.tiles,.grid3,.grid4,.about{grid-template-columns:1fr!important;flex:none!important}
+.tile{min-height:0!important;padding:22px!important;gap:22px}
+.tile b{font-size:26px!important}
+.tile .tsub{font-size:15px!important}
+.sechead{gap:12px!important}
+.sechead h1{font-size:28px!important}
+.seg{margin-left:0!important;width:100%}
+.seg button{flex:1}
+.pcard{padding:22px!important}
+.pcard .pname{font-size:24px!important}
+.pcard .pprice{font-size:34px!important}
+.pcard .plist{margin:18px 0 20px!important}
+.pcard .lname{font-size:30px!important}
+.pcard .lprice{font-size:38px!important}
+.pcard .lold{margin-top:18px!important}
+.about-main{padding:22px!important}
+.about-main .about-lead{font-size:22px!important}
+.about-main .about-text{font-size:15px!important}
+.facts{grid-template-columns:1fr!important;gap:8px!important;padding-top:22px!important}
+.facts>div{display:flex;align-items:baseline;gap:12px;padding:14px 16px!important}
+.facts b{display:inline!important;min-width:86px;font-size:22px!important;white-space:nowrap}
+.facts span{font-size:13px!important}
+.values{grid-template-rows:none!important}
+.qa{font-size:16px!important;min-height:56px!important}
 }
 </style>
 </head>
 <body>
 <template id="tpl">
 
-<div style="height: 100vh; min-height: 860px; background: linear-gradient(165deg, #D9E8E6 0%, #E6EDEF 40%, #F1F2F3 100%); padding: 20px 28px 28px; box-sizing: border-box; font-family: Inter, -apple-system, sans-serif; color: #111111; font-variant-numeric: tabular-nums; display: flex; flex-direction: column; gap: 16px">
+<div class="shell" style="height: 100vh; min-height: 860px; background: linear-gradient(165deg, #D9E8E6 0%, #E6EDEF 40%, #F1F2F3 100%); padding: 20px 28px 28px; box-sizing: border-box; font-family: Inter, -apple-system, sans-serif; color: #111111; font-variant-numeric: tabular-nums; display: flex; flex-direction: column; gap: 16px">
 
-<header style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; width: 100%; height: 52px">
-<button type="button" onClick="{{goHome}}" style="justify-self: start; border: 0; background: transparent; padding: 0 4px; font: 700 22px Inter, sans-serif; letter-spacing: -0.03em; color: #111111; cursor: pointer">Maomao School</button>
+<header class="hdr" style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; width: 100%; height: 52px">
+<button type="button" class="logo" onClick="{{goHome}}" style="justify-self: start; border: 0; background: transparent; padding: 0 4px; font: 700 22px Inter, sans-serif; letter-spacing: -0.03em; color: #111111; cursor: pointer">Maomao School</button>
 <nav class="topnav" style="display: flex; gap: 4px; padding: 4px; border-radius: 24px; background: rgba(255,255,255,.55)">
 <sc-for list="{{menu}}" as="m" hint-placeholder-count="4"><button type="button" class="mi" onClick="{{m.pick}}" style="height: 40px; padding: 0 18px; border: 0; border-radius: 20px; background: {{m.bg}}; color: {{m.fg}}; box-shadow: {{m.sh}}; font: 500 14px Inter, sans-serif; cursor: pointer">{{m.name}}</button></sc-for>
 </nav>
 <a href="/class/" class="login" style="justify-self: end; display: inline-flex; align-items: center; height: 44px; padding: 0 22px; border-radius: 22px; background: #FFFFFF; color: #111111; font-size: 14px; font-weight: 600; box-shadow: 0 4px 14px -8px rgba(0,0,0,.25)">Войти в кабинет</a>
 </header>
 
-<main style="flex: 1; width: 100%; background: #FFFFFF; border-radius: 28px; padding: 36px 36px 32px; box-sizing: border-box; display: flex; flex-direction: column; box-shadow: 0 30px 80px -50px rgba(0,0,0,.35); min-height: 0">
+<main class="mainbox" style="flex: 1; width: 100%; background: #FFFFFF; border-radius: 28px; padding: 36px 36px 32px; box-sizing: border-box; display: flex; flex-direction: column; box-shadow: 0 30px 80px -50px rgba(0,0,0,.35); min-height: 0">
 
 <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
-<div class="scr" style="flex: 1; display: flex; flex-direction: column; gap: 32px">
-<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px 0 20px">
-<h1 style="margin: 0; font-size: 68px; line-height: 1.03; letter-spacing: -0.045em; font-weight: 600">Не только китайский.<br>Ваше будущее в Азии.</h1>
-<p style="margin: 26px 0 0; max-width: 620px; font-size: 19px; line-height: 1.5; color: #55595D">Специализируемся на китайском для поступления: готовим к HSK и TOCFL и ведём до зачисления в университеты Китая и Тайваня.</p>
-<a class="cta" href="https://t.me/jesuscurse" target="_blank" rel="noopener" style="margin-top: 34px; display: inline-flex; align-items: center; height: 54px; padding: 0 32px; border-radius: 27px; background: #111111; color: #FFFFFF; font: 600 15px Inter, sans-serif">Записаться на консультацию</a>
+<div class="scr home" style="flex: 1; display: flex; flex-direction: column; gap: 32px">
+<div class="hero" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px 0 20px">
+<h1 class="hero-h" style="margin: 0; font-size: 68px; line-height: 1.03; letter-spacing: -0.045em; font-weight: 600">Не только китайский.<br>Ваше будущее в&nbsp;Азии.</h1>
+<p class="hero-p" style="margin: 26px 0 0; max-width: 640px; font-size: 19px; line-height: 1.5; color: #55595D">Специализируемся на китайском для поступления: готовим к HSK и TOCFL и ведём до зачисления в университеты Китая и Тайваня.</p>
+<a class="cta" href="https://t.me/jesuscurse" target="_blank" rel="noopener" style="margin-top: 34px; display: inline-flex; align-items: center; justify-content: center; gap: 18px; height: 62px; padding: 0 9px 0 30px; border-radius: 31px; background: #111111; color: #FFFFFF; font: 600 17px Inter, sans-serif; letter-spacing: -0.01em; box-shadow: 0 16px 32px -16px rgba(0,0,0,.55)">Записаться на консультацию<span class="cta-ar" style="width: 44px; height: 44px; border-radius: 50%; background: #FFFFFF; color: #111111; display: grid; place-items: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
 </div>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+<div class="tiles" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
 <sc-for list="{{tiles}}" as="t" hint-placeholder-count="3">
-<button type="button" class="card" onClick="{{t.go}}" style="border: 0; cursor: pointer; text-align: left; background: {{t.bg}}; border-radius: 24px; padding: 30px; min-height: 260px; display: flex; flex-direction: column; justify-content: space-between; color: #111111; font-family: Inter, sans-serif">
-<span style="display: flex; flex-direction: column; gap: 8px"><b style="font-size: 34px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1">{{t.name}}</b><span style="font-size: 16px; line-height: 1.45; color: #45454A; max-width: 340px">{{t.sub}}</span></span>
+<button type="button" class="card tile" onClick="{{t.go}}" style="border: 0; cursor: pointer; text-align: left; background: {{t.bg}}; border-radius: 24px; padding: 30px; min-height: 260px; display: flex; flex-direction: column; justify-content: space-between; color: #111111; font-family: Inter, sans-serif">
+<span style="display: flex; flex-direction: column; gap: 8px"><b style="font-size: 34px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1">{{t.name}}</b><span class="tsub" style="font-size: 16px; line-height: 1.45; color: #45454A; max-width: 340px">{{t.sub}}</span></span>
 <span style="display: flex; justify-content: space-between; align-items: center; width: 100%"><span style="font-size: 18px; font-weight: 600">{{t.price}}</span><span class="ar" style="width: 48px; height: 48px; border-radius: 50%; background: #FFFFFF; display: grid; place-items: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
 </button>
 </sc-for>
@@ -76,15 +109,15 @@ body{background:#E6EDEF}
 
 <sc-if value="{{isAdm}}" hint-placeholder-val="{{ false }}">
 <div class="scr" style="flex: 1; display: flex; flex-direction: column; gap: 26px">
-<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap"><button type="button" onClick="{{goHome}}" aria-label="На главную" class="back" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: #F2F2F3; cursor: pointer; display: grid; place-items: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div style="display: flex; flex-direction: column; gap: 2px"><h1 style="margin: 0; font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em">Поступление</h1><span style="font-size: 15px; color: #6B6B70">Языковые курсы, бакалавриат и магистратура</span></div><div style="margin-left: auto; display: flex; gap: 6px"><sc-for list="{{countries}}" as="c" hint-placeholder-count="2"><button type="button" class="{{c.cls}}" onClick="{{c.pick}}" style="height: 38px; padding: 0 18px; border: 0; border-radius: 19px; font: 500 14px Inter, sans-serif; background: {{c.bg}}; color: {{c.fg}}; cursor: pointer">{{c.name}}</button></sc-for></div></div>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; flex: 1">
+<div class="sechead" style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap"><button type="button" onClick="{{goHome}}" aria-label="На главную" class="back" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: #F2F2F3; cursor: pointer; display: grid; place-items: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div style="display: flex; flex-direction: column; gap: 2px"><h1 style="margin: 0; font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em">Поступление</h1><span style="font-size: 15px; color: #6B6B70">Языковые курсы, бакалавриат и магистратура</span></div><div class="seg" style="margin-left: auto; display: flex; gap: 6px"><sc-for list="{{countries}}" as="c" hint-placeholder-count="2"><button type="button" class="{{c.cls}}" onClick="{{c.pick}}" style="height: 38px; padding: 0 18px; border: 0; border-radius: 19px; font: 500 14px Inter, sans-serif; background: {{c.bg}}; color: {{c.fg}}; cursor: pointer">{{c.name}}</button></sc-for></div></div>
+<div class="grid3" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; flex: 1">
 <sc-for list="{{admission}}" as="p" hint-placeholder-count="3">
-<div style="background: {{p.bg}}; border-radius: 24px; padding: 30px; display: flex; flex-direction: column; box-sizing: border-box">
+<div class="pcard" style="background: {{p.bg}}; border-radius: 24px; padding: 30px; display: flex; flex-direction: column; box-sizing: border-box">
 <span style="font-size: 15px; color: #45454A">{{p.tag}}</span>
-<b style="font-size: 28px; font-weight: 600; letter-spacing: -0.02em; margin-top: 4px">{{p.name}}</b>
-<span style="display: flex; align-items: baseline; gap: 12px; margin-top: 18px; flex-wrap: wrap"><span style="font-size: 40px; font-weight: 600; letter-spacing: -0.03em; white-space: nowrap">{{p.price}}</span><s style="font-size: 18px; color: #6B6B70; white-space: nowrap">{{p.old}}</s></span>
-<span style="font-size: 14px; color: #45454A; margin-top: 4px">{{p.note}}</span>
-<div style="display: flex; flex-direction: column; gap: 12px; margin: 24px 0 26px">
+<b class="pname" style="font-size: 28px; font-weight: 600; letter-spacing: -0.02em; margin-top: 4px">{{p.name}}</b>
+<span class="pprice" style="margin-top: 18px; font-size: 40px; font-weight: 600; letter-spacing: -0.03em; white-space: nowrap">{{p.price}}</span>
+<span style="display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; color: #45454A; flex-wrap: wrap"><span style="height: 24px; padding: 0 9px; border-radius: 12px; background: #FFFFFF; color: #111111; font-weight: 600; display: inline-flex; align-items: center">−10%</span>ученикам школы — {{p.stud}}</span>
+<div class="plist" style="display: flex; flex-direction: column; gap: 12px; margin: 24px 0 26px">
 <sc-for list="{{p.items}}" as="it" hint-placeholder-count="4"><div style="display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 12px; align-items: start; font-size: 16px; line-height: 1.45"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="margin-top: 3px"><circle cx="12" cy="12" r="10" fill="#FFFFFF"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{it}}</span></div></sc-for>
 </div>
 <a class="pick" href="https://t.me/jesuscurse" target="_blank" rel="noopener" style="margin-top: auto; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 26px; background: #FFFFFF; color: #111111; font: 600 15px Inter, sans-serif">Выбрать</a>
@@ -96,14 +129,14 @@ body{background:#E6EDEF}
 
 <sc-if value="{{isLearn}}" hint-placeholder-val="{{ false }}">
 <div class="scr" style="flex: 1; display: flex; flex-direction: column; gap: 26px">
-<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap"><button type="button" onClick="{{goHome}}" aria-label="На главную" class="back" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: #F2F2F3; cursor: pointer; display: grid; place-items: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div style="display: flex; flex-direction: column; gap: 2px"><h1 style="margin: 0; font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em">Обучение</h1><span style="font-size: 15px; color: #6B6B70">Индивидуальные онлайн-уроки по 60 минут</span></div></div>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; flex: 1">
+<div class="sechead" style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap"><button type="button" onClick="{{goHome}}" aria-label="На главную" class="back" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: #F2F2F3; cursor: pointer; display: grid; place-items: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div style="display: flex; flex-direction: column; gap: 2px"><h1 style="margin: 0; font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em">Обучение</h1><span style="font-size: 15px; color: #6B6B70">Индивидуальные онлайн-уроки по 60 минут</span></div></div>
+<div class="grid4" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; flex: 1">
 <sc-for list="{{lessons}}" as="l" hint-placeholder-count="4">
-<div style="background: {{l.bg}}; border-radius: 24px; padding: 30px; display: flex; flex-direction: column; box-sizing: border-box">
-<b style="font-size: 40px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1">{{l.name}}</b>
+<div class="pcard" style="background: {{l.bg}}; border-radius: 24px; padding: 30px; display: flex; flex-direction: column; box-sizing: border-box">
+<b class="lname" style="font-size: 40px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1">{{l.name}}</b>
 <span style="font-size: 18px; color: #45454A; margin-top: 6px">{{l.term}}</span>
 
-<s style="margin-top: auto; font-size: 20px; color: #6B6B70; min-height: 28px; white-space: nowrap">{{l.old}}</s><span style="font-size: 52px; font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; white-space: nowrap">{{l.price}}</span>
+<span class="lold" style="margin-top: auto; display: flex; align-items: center; gap: 10px; min-height: 28px"><s style="font-size: 20px; color: #6B6B70; white-space: nowrap">{{l.old}}</s><sc-if value="{{l.off}}" hint-placeholder-val="{{ false }}"><span style="height: 26px; padding: 0 10px; border-radius: 13px; background: #FFFFFF; color: #111111; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center">{{l.off}}</span></sc-if></span><span class="lprice" style="font-size: 52px; font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; white-space: nowrap">{{l.price}}</span>
 <span style="font-size: 17px; color: #45454A; margin: 4px 0 24px">{{l.per}}</span>
 <a class="pick" href="https://t.me/jesuscurse" target="_blank" rel="noopener" style="margin-top: 0; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 26px; background: #FFFFFF; color: #111111; font: 600 15px Inter, sans-serif">Выбрать</a>
 </div>
@@ -114,16 +147,16 @@ body{background:#E6EDEF}
 
 <sc-if value="{{isAbout}}" hint-placeholder-val="{{ false }}">
 <div class="scr" style="flex: 1; display: flex; flex-direction: column; gap: 26px">
-<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap"><button type="button" onClick="{{goHome}}" aria-label="На главную" class="back" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: #F2F2F3; cursor: pointer; display: grid; place-items: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div style="display: flex; flex-direction: column; gap: 2px"><h1 style="margin: 0; font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em">О нас</h1><span style="font-size: 15px; color: #6B6B70">Онлайн-школа китайского языка</span></div></div>
-<div style="display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 14px; flex: 1">
-<div style="background: linear-gradient(165deg, #E3EEEC 0%, #EDF1F2 50%, #F5F5F6 100%); border-radius: 24px; padding: 36px; display: flex; flex-direction: column">
-<p style="margin: 0; font-size: 30px; line-height: 1.25; font-weight: 600; letter-spacing: -0.02em; max-width: 620px">Maomao School готовит к учёбе в Китае и на Тайване: язык, экзамены и поступление — в одной школе.</p>
-<p style="margin: 18px 0 0; font-size: 17px; line-height: 1.6; color: #45454A; max-width: 600px">Мы работаем онлайн с учениками из разных стран. Программу собираем под цель ученика — разговорный язык, экзамены или учёба в университете, а все уроки, задания и материалы хранятся в личном кабинете.</p>
-<div style="margin-top: auto; padding-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<div class="sechead" style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap"><button type="button" onClick="{{goHome}}" aria-label="На главную" class="back" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: #F2F2F3; cursor: pointer; display: grid; place-items: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div style="display: flex; flex-direction: column; gap: 2px"><h1 style="margin: 0; font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em">О нас</h1><span style="font-size: 15px; color: #6B6B70">Онлайн-школа китайского языка</span></div></div>
+<div class="about" style="display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 14px; flex: 1">
+<div class="about-main" style="background: linear-gradient(165deg, #E3EEEC 0%, #EDF1F2 50%, #F5F5F6 100%); border-radius: 24px; padding: 36px; display: flex; flex-direction: column">
+<p class="about-lead" style="margin: 0; font-size: 30px; line-height: 1.25; font-weight: 600; letter-spacing: -0.02em; max-width: 620px">Maomao School готовит к учёбе в Китае и на Тайване: язык, экзамены и поступление — в одной школе.</p>
+<p class="about-text" style="margin: 18px 0 0; font-size: 17px; line-height: 1.6; color: #45454A; max-width: 600px">Мы работаем онлайн с учениками из разных стран. Программу собираем под цель ученика — разговорный язык, экзамены или учёба в университете, а все уроки, задания и материалы хранятся в личном кабинете.</p>
+<div class="facts" style="margin-top: auto; padding-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
 <sc-for list="{{facts}}" as="f" hint-placeholder-count="3"><div style="background: #FFFFFF; border-radius: 18px; padding: 18px 20px"><b style="display: block; font-size: 30px; font-weight: 600; letter-spacing: -0.03em">{{f.v}}</b><span style="font-size: 14px; color: #55595D">{{f.k}}</span></div></sc-for>
 </div>
 </div>
-<div style="display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 10px">
+<div class="values" style="display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 10px">
 <sc-for list="{{values}}" as="v" hint-placeholder-count="4"><div style="background: {{v.bg}}; border-radius: 20px; padding: 20px 24px; display: flex; flex-direction: column; justify-content: center; gap: 4px"><b style="font-size: 19px; font-weight: 600">{{v.t}}</b><span style="font-size: 15px; line-height: 1.5; color: #45454A">{{v.d}}</span></div></sc-for>
 </div>
 </div>
@@ -132,7 +165,7 @@ body{background:#E6EDEF}
 
 <sc-if value="{{isFaq}}" hint-placeholder-val="{{ false }}">
 <div class="scr" style="flex: 1; display: flex; flex-direction: column; gap: 22px">
-<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap"><button type="button" onClick="{{goHome}}" aria-label="На главную" class="back" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: #F2F2F3; cursor: pointer; display: grid; place-items: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div style="display: flex; flex-direction: column; gap: 2px"><h1 style="margin: 0; font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em">Вопросы</h1><span style="font-size: 15px; color: #6B6B70">Коротко о главном</span></div><div style="margin-left: auto; display: flex; gap: 6px"><sc-for list="{{topics}}" as="c" hint-placeholder-count="2"><button type="button" class="{{c.cls}}" onClick="{{c.pick}}" style="height: 38px; padding: 0 18px; border: 0; border-radius: 19px; font: 500 14px Inter, sans-serif; background: {{c.bg}}; color: {{c.fg}}; cursor: pointer">{{c.name}}</button></sc-for></div></div>
+<div class="sechead" style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap"><button type="button" onClick="{{goHome}}" aria-label="На главную" class="back" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: #F2F2F3; cursor: pointer; display: grid; place-items: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div style="display: flex; flex-direction: column; gap: 2px"><h1 style="margin: 0; font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em">Вопросы</h1><span style="font-size: 15px; color: #6B6B70">Коротко о главном</span></div><div class="seg" style="margin-left: auto; display: flex; gap: 6px"><sc-for list="{{topics}}" as="c" hint-placeholder-count="2"><button type="button" class="{{c.cls}}" onClick="{{c.pick}}" style="height: 38px; padding: 0 18px; border: 0; border-radius: 19px; font: 500 14px Inter, sans-serif; background: {{c.bg}}; color: {{c.fg}}; cursor: pointer">{{c.name}}</button></sc-for></div></div>
 <div style="display: flex; flex-direction: column">
 <sc-for list="{{faq}}" as="q" hint-placeholder-count="4">
 <div style="border-bottom: 1px solid #EDEDEF; padding: 4px 0">
@@ -175,6 +208,7 @@ class Component extends DCLogic {
   renderVals() {
     const { s, tw, t } = this.state, go = i => () => this.setState({ s: i, q: -1 });
     const fmt = n => n.toLocaleString('ru-RU') + ' ₽';
+    const LESSON = 1800;
     const I = [
       'M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z',
       'M2.5 9 12 4.5 21.5 9 12 13.5zM6.5 11v5c3 2 8 2 11 0v-5',
@@ -188,28 +222,34 @@ class Component extends DCLogic {
        ['Нужно ли знать китайский язык?', 'Для языковых курсов — нет, их можно начать с нуля. Для бакалавриата на китайском языке университеты, как правило, требуют HSK 4, для магистратуры — HSK 4–5 в зависимости от специальности. Есть и программы на английском языке: для них нужен подтверждённый уровень английского. Если сертификата пока нет, подготовим вас к экзамену на наших уроках.'],
        ['Можно ли учиться бесплатно?', 'Да, со стипендией. Полная стипендия CSC покрывает обучение, проживание в общежитии и медицинскую страховку, а также включает ежемесячную выплату. Помимо неё существуют стипендии провинций, городов и самих университетов — полные и частичные. Мы подберём те, на которые у вас есть реальные шансы, и подготовим заявку.'],
        ['Какие документы понадобятся?', 'Обычно это загранпаспорт, аттестат или диплом с оценками и переводом, мотивационное письмо, рекомендательные письма, языковой сертификат и медицинская форма для иностранцев. Точный список зависит от университета и программы — мы составим его под ваш случай и проверим каждый документ перед подачей.'],
-       ['Чем отличаются пакеты?', '«Подача» подойдёт тем, кто готов сам заняться визой и переездом: мы консультируем, подбираем программы и подаём документы. «Под ключ» — полное дистанционное сопровождение до зачисления: стипендия, переписка с университетом, виза и медосмотр. «Личное сопровождение» включает всё это и наш приезд: проходим процедуры на месте вместе с вами и помогаем устроиться в первые дни учёбы.']],
+       ['Чем отличаются пакеты?', '«Подача» подойдёт тем, кто готов сам заняться визой и переездом: мы консультируем, подбираем программы и подаём документы. «Под ключ» — полное дистанционное сопровождение до зачисления: стипендия, переписка с университетом, виза и медосмотр. «Личное сопровождение» включает всё это и наш приезд: проходим процедуры на месте вместе с вами и помогаем устроиться в первые дни учёбы.'],
+       ['Можно ли поступить сразу после школы?', 'Да, на бакалавриат принимают с аттестатом о среднем образовании. Для программ на китайском языке обычно нужен HSK 4, поэтому подготовку к экзамену удобно начинать в 10–11 классе. Если уровня пока не хватает, можно начать с подготовительного языкового года в университете.'],
+       ['Можно ли работать во время учёбы?', 'Только с разрешения: подработка и стажировки для иностранных студентов оформляются через университет и отмечаются в виде на жительство. Работа без разрешения нарушает условия студенческой визы. Подскажем, как оформить всё правильно.']],
       [['Когда начинать подготовку?', 'Также за 9–12 месяцев до начала учёбы. На Тайване два набора — на осенний семестр (сентябрь) и на весенний (февраль). Сроки по стипендиям наступают раньше университетских: заявки на Taiwan Scholarship и Huayu Enrichment Scholarship обычно принимают в феврале–марте, поэтому план лучше составить заранее.'],
        ['Нужно ли знать китайский язык?', 'Для языковых центров при университетах — нет. Для бакалавриата и магистратуры на китайском языке нужен сертификат TOCFL, обычно уровня B. Многие университеты предлагают и программы на английском языке. На Тайване пишут традиционными иероглифами — поможем освоить их заранее.'],
        ['Можно ли учиться бесплатно?', 'Да. Taiwan Scholarship покрывает обучение и даёт ежемесячную стипендию на всё время программы. Huayu Enrichment Scholarship рассчитана на изучение языка — от двух месяцев до года. Кроме того, у многих университетов есть собственные стипендии и скидки на обучение.'],
        ['Как оформить визу?', 'После зачисления университет присылает письмо о приёме, и вы оформляете студенческую визу в представительстве Тайваня. Мы поможем собрать документы, заполнить анкету и подготовиться к подаче, а после приезда — оформить вид на жительство.'],
-       ['Почему Тайвань дороже?', 'Подготовка занимает больше времени: требования к документам строже, многие из них нужно заверять, а переписка с университетами и стипендиальными программами идёт дольше. Поэтому пакеты для Тайваня на 20% дороже, чем для Китая.']],
+       ['Почему Тайвань дороже?', 'Подготовка занимает больше времени: требования к документам строже, многие из них нужно заверять, а переписка с университетами и стипендиальными программами идёт дольше. Поэтому пакеты для Тайваня на 20% дороже, чем для Китая.'],
+       ['Можно ли поступить сразу после школы?', 'Да, на бакалавриат принимают с аттестатом о среднем образовании. Для программ на китайском языке нужен TOCFL, а если уровня пока не хватает, можно начать с языкового центра при университете и поступить на следующий набор.'],
+       ['Можно ли работать во время учёбы?', 'Да, после оформления разрешения на работу: во время семестра — до 20 часов в неделю, на каникулах ограничения по часам нет. Разрешение оформляется онлайн после начала учёбы.']],
       [['С какого уровня можно начать?', 'С любого, в том числе с нуля. На первом занятии определяем ваш уровень и цели, а затем подбираем программу — от первых слов и фонетики до уровня HSK 6.'],
        ['Как проходят уроки?', 'Онлайн по видеосвязи, индивидуально — один на один с преподавателем. Урок длится 60 минут. На занятии работаем с интерактивными материалами на экране, а расписание, домашние задания и материалы всегда под рукой в личном кабинете Maomao Class.'],
        ['По каким учебникам вы занимаетесь?', 'По собственной серии учебников школы Maomao Chinese, построенной по уровням HSK. Каждый урок включает новые слова, тексты, грамматику и задания. Слова удобно повторять в приложении Маомао с карточками и прописями.'],
        ['Готовите ли вы к HSK и TOCFL?', 'Да. Разбираем формат экзамена, тренируем каждую часть — аудирование, чтение и письмо — и решаем пробные варианты. Подготовку можно совместить с поступлением: так вы получите сертификат как раз к подаче документов.'],
-       ['Чем пакет выгоднее?', 'В пакете урок обходится дешевле: разовое занятие стоит 2 000 ₽, в пакете на 4 урока — 1 950 ₽ за урок, на 8 — 1 900 ₽, на 16 — 1 850 ₽. Пакет удобно брать на месяц или два с постоянным расписанием.']]
+       ['Чем пакет выгоднее?', 'В пакете урок обходится дешевле: разовое занятие стоит 1 800 ₽, в пакете на 4 урока скидка 5% (1 710 ₽ за урок), на 8 уроков — 10% (1 620 ₽), на 16 уроков — 15% (1 530 ₽). Пакет удобно брать на месяц или два с постоянным расписанием.'],
+       ['Что нужно для занятий?', 'Компьютер или планшет с интернетом, наушники и микрофон. Устанавливать ничего не нужно: урок идёт по видеосвязи, а личный кабинет и приложение Маомао открываются в браузере — в том числе на телефоне.'],
+       ['Как начать?', 'Напишите нам в Telegram. Договоримся о первом уроке: на нём определим ваш уровень и цели, составим план и подберём подходящий пакет.']]
     ];
     const names = ['Поступление', 'Обучение', 'О нас', 'Вопросы'];
     return {
       menu: names.map((name, i) => ({ name, bg: s === i + 1 ? '#FFFFFF' : 'transparent', fg: s === i + 1 ? '#111111' : '#55595D', sh: s === i + 1 ? '0 4px 14px -8px rgba(0,0,0,.25)' : 'none', pick: go(i + 1) })),
       isAbout: s === 3,
       tiles: [
-        { name: 'Поступление', sub: 'Университеты Китая и Тайваня — от выбора программы до зачисления', price: 'от 27 000 ₽', bg: '#E7E2FB', go: go(1) },
-        { name: 'Обучение', sub: 'Индивидуальные уроки китайского онлайн, от нуля до HSK 6', price: 'от 1 850 ₽ за урок', bg: '#D8F3E2', go: go(2) },
+        { name: 'Поступление', sub: 'Университеты Китая и Тайваня — от выбора программы до зачисления', price: 'от 34 500 ₽', bg: '#E7E2FB', go: go(1) },
+        { name: 'Обучение', sub: 'Индивидуальные уроки китайского онлайн, от нуля до HSK 6', price: 'от 1 530 ₽ за урок', bg: '#D8F3E2', go: go(2) },
         { name: 'О нас', sub: 'Подробнее о школе и наших ценностях', price: '', bg: '#FCE9CC', go: go(3) }
       ],
-      facts: [{ v: '2024', k: 'год основания' }, { v: '≈ 50', k: 'вузов-партнёров в Китае и на Тайване' }, { v: '1 на 1', k: 'каждое занятие индивидуальное' }],
+      facts: [{ v: '2024', k: 'год основания' }, { v: '≈ 50', k: 'вузов-партнёров в Китае и на Тайване' }, { v: 'HSK 1–6', k: 'от нуля до уровня для учёбы в вузе' }],
       values: [
         { t: 'Академичность', d: 'Системная программа, проверенная методика и внимательная работа с языком.', bg: '#E7E2FB' },
         { t: 'Индивидуально', d: 'Каждый урок — один на один, темп и цели подстраиваем под ученика.', bg: '#DCEBFB' },
@@ -222,16 +262,16 @@ class Component extends DCLogic {
       topics: ['Китай', 'Тайвань', 'Обучение'].map((name, i) => ({ name, ...tick(t === i), pick: () => this.setState({ t: i, q: -1 }) })),
       faq: FAQ[t].map(([q, a], i) => ({ q, a, open: this.state.q === i, bg: this.state.q === i ? '#F2F2F3' : 'transparent', fw: this.state.q === i ? 600 : 500, toggle: () => this.setState({ q: this.state.q === i ? -1 : i }) })),
       admission: [
-        { name: 'Подача', tag: 'Дистанционно', p: 30000, bg: '#FCE9CC', items: ['Консультация и разбор вашего случая', 'Подбор программы и университетов', 'Подготовка и подача документов'] },
-        { name: 'Под ключ', tag: 'Дистанционно', p: 60000, bg: '#E7E2FB', items: ['Всё из «Подачи»', 'Стипендия и переписка с университетом', 'Виза и медосмотр', 'Ведём до зачисления, без выезда'] },
-        { name: 'Личное сопровождение', tag: 'С нашим выездом ' + where, p: 90000, bg: '#D8F3E2', items: ['Всё из «Под ключ»', 'Приезжаем к вам на место', 'Все процедуры проходим вместе с вами', 'Заселение и первые дни на учёбе'] }
-      ].map(x => { const full = Math.round(x.p * (tw ? 1.2 : 1)); return { name: x.name, tag: x.tag, bg: x.bg, items: x.items, old: fmt(full), price: fmt(Math.round(full * 0.9 / 100) * 100), note: 'для учеников школы −10%' }; }),
+        { name: 'Подача', tag: 'Дистанционно', p: 34500, bg: '#FCE9CC', items: ['Консультация и разбор вашего случая', 'Подбор программы и университетов', 'Подготовка и подача документов'] },
+        { name: 'Под ключ', tag: 'Дистанционно', p: 69000, bg: '#E7E2FB', items: ['Всё из «Подачи»', 'Стипендия и переписка с университетом', 'Виза и медосмотр', 'Ведём до зачисления, без выезда'] },
+        { name: 'Личное сопровождение', tag: 'С нашим выездом ' + where, p: 103500, bg: '#D8F3E2', items: ['Всё из «Под ключ»', 'Приезжаем к вам на место', 'Все процедуры проходим вместе с вами', 'Заселение и первые дни на учёбе'] }
+      ].map(x => { const full = Math.round(x.p * (tw ? 1.2 : 1) / 100) * 100; return { name: x.name, tag: x.tag, bg: x.bg, items: x.items, price: fmt(full), stud: fmt(Math.round(full * 0.9 / 100) * 100) }; }),
       lessons: [
-        { name: '1 урок', term: 'Разовое занятие', price: '2 000 ₽', old: '', per: '60 минут', bg: '#FCE9CC' },
-        { name: '4 урока', term: 'На месяц', price: '7 800 ₽', old: '8 000 ₽', per: '1 950 ₽ за урок', bg: '#E7E2FB' },
-        { name: '8 уроков', term: 'На месяц', price: '15 200 ₽', old: '16 000 ₽', per: '1 900 ₽ за урок', bg: '#DCEBFB' },
-        { name: '16 уроков', term: 'На 2 месяца', price: '29 600 ₽', old: '32 000 ₽', per: '1 850 ₽ за урок', bg: '#D8F3E2' }
-      ]
+        { n: 1, name: '1 урок', term: 'Разовое занятие', off: 0, bg: '#FCE9CC' },
+        { n: 4, name: '4 урока', term: 'На месяц', off: 5, bg: '#E7E2FB' },
+        { n: 8, name: '8 уроков', term: 'На месяц', off: 10, bg: '#DCEBFB' },
+        { n: 16, name: '16 уроков', term: 'На 2 месяца', off: 15, bg: '#D8F3E2' }
+      ].map(x => { const per = LESSON * (100 - x.off) / 100; return { name: x.name, term: x.term, bg: x.bg, price: fmt(per * x.n), old: x.off ? fmt(LESSON * x.n) : '', off: x.off ? '−' + x.off + '%' : '', per: x.off ? fmt(per) + ' за урок' : '60 минут' }; })
     };
   }
 }
