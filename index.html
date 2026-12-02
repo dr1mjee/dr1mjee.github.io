@@ -34,43 +34,73 @@ a{color:inherit;text-decoration:none}
 .cta .cta-ar{transition:transform .25s cubic-bezier(.16,1,.3,1)}
 .cta:hover .cta-ar{transform:translateX(3px)}
 @media (max-width:860px){
-.shell{height:auto!important;min-height:100vh!important;min-height:100dvh!important;padding:12px 12px 16px!important;gap:12px!important}
-.hdr{grid-template-columns:1fr auto!important;row-gap:12px!important;height:auto!important}
-.hdr .logo{font-size:19px!important}
-.hdr .login{height:38px!important;padding:0 16px!important;font-size:13px!important;white-space:nowrap}
+.shell{height:auto!important;min-height:100vh!important;min-height:100dvh!important;padding:10px 10px 14px!important;gap:10px!important}
+.hdr{grid-template-columns:1fr auto!important;row-gap:10px!important;height:auto!important}
+.hdr .logo{font-size:18px!important}
+.hdr .login{height:36px!important;padding:0 14px!important;font-size:13px!important;white-space:nowrap}
 .topnav{grid-column:1/-1;grid-row:2;justify-self:stretch;overflow-x:auto;scrollbar-width:none}
 .topnav::-webkit-scrollbar{display:none}
-.topnav .mi{flex:1 0 auto;height:38px!important;padding:0 12px!important;font-size:13px!important;white-space:nowrap}
-.mainbox{padding:24px 16px 18px!important;border-radius:22px!important}
-.hero{padding:6px 0 4px!important}
-.hero-h{font-size:31px!important;line-height:1.1!important}
-.hero-p{margin-top:16px!important;font-size:16px!important}
-.cta{margin-top:24px!important;width:100%;justify-content:space-between!important;box-sizing:border-box;padding-left:24px!important;font-size:15px!important;white-space:nowrap}
-.home{gap:20px!important}
-.tiles,.grid3,.grid4,.about{grid-template-columns:1fr!important;flex:none!important}
-.tile{min-height:0!important;padding:22px!important;gap:22px}
-.tile b{font-size:26px!important}
-.tile .tsub{font-size:15px!important}
-.sechead{gap:12px!important}
-.sechead h1{font-size:28px!important}
+.topnav .mi{flex:1 0 auto;height:34px!important;padding:0 10px!important;font-size:13px!important;white-space:nowrap}
+.mainbox{padding:20px 14px 14px!important;border-radius:20px!important}
+.scr{gap:16px!important}
+.hero{padding:22px 0 6px!important;flex:none!important}
+.home{flex:none!important}
+.pstud{flex-wrap:nowrap!important;white-space:nowrap;font-size:13px!important;gap:6px!important}
+.pstud>span{height:22px!important;padding:0 7px!important}
+.hero-h{font-size:28px!important;line-height:1.1!important}
+.hero-p{margin-top:12px!important;font-size:15px!important;line-height:1.45!important}
+.cta{margin-top:18px!important;width:100%;height:54px!important;justify-content:space-between!important;box-sizing:border-box;padding-left:22px!important;padding-right:6px!important;font-size:15px!important;white-space:nowrap}
+.cta .cta-ar{width:42px!important;height:42px!important}
+.tiles{grid-template-columns:1fr!important;gap:8px!important}
+.tile{min-height:0!important;padding:16px 16px 16px 18px!important;border-radius:18px!important;display:grid!important;grid-template-columns:1fr auto;align-items:center;column-gap:12px}
+.tile>span:first-child{gap:2px!important}
+.tile b{font-size:20px!important}
+.tile .tsub{display:none}
+.tile>span:last-child{width:auto!important;gap:12px}
+.tile>span:last-child>span:first-child{font-size:14px!important;font-weight:500!important;color:#45454A}
+.tile .ar{width:36px!important;height:36px!important}
+.card:hover{transform:none!important}
+.sechead{gap:10px!important}
+.sechead .back{width:38px!important;height:38px!important}
+.sechead h1{font-size:24px!important}
+.sechead span{font-size:13px!important}
 .seg{margin-left:0!important;width:100%}
-.seg button{flex:1}
-.pcard{padding:22px!important}
-.pcard .pname{font-size:24px!important}
-.pcard .pprice{font-size:34px!important}
-.pcard .plist{margin:18px 0 20px!important}
-.pcard .lname{font-size:30px!important}
-.pcard .lprice{font-size:38px!important}
-.pcard .lold{margin-top:18px!important}
-.about-main{padding:22px!important}
-.about-main .about-lead{font-size:22px!important}
-.about-main .about-text{font-size:15px!important}
-.facts{grid-template-columns:1fr!important;gap:8px!important;padding-top:22px!important}
-.facts>div{display:flex;align-items:baseline;gap:12px;padding:14px 16px!important}
-.facts b{display:inline!important;min-width:86px;font-size:22px!important;white-space:nowrap}
+.seg button{flex:1;height:34px!important;padding:0 8px!important;font-size:13px!important}
+.grid3{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px!important;margin:0 -14px;padding:0 14px 4px;scrollbar-width:none;flex:none!important}
+.grid3::-webkit-scrollbar{display:none}
+.grid3>.pcard{flex:0 0 84%;scroll-snap-align:center}
+.grid4{grid-template-columns:1fr 1fr!important;gap:8px!important;flex:none!important}
+.pcard{padding:16px!important;border-radius:18px!important}
+.pcard>span:first-child{font-size:13px!important}
+.pcard .pname{font-size:20px!important}
+.pcard .pprice{font-size:28px!important;margin-top:10px!important}
+.pcard .plist{margin:14px 0 16px!important;gap:8px!important}
+.pcard .plist>div{font-size:14px!important;gap:8px!important}
+.pcard .lname{font-size:20px!important}
+.pcard .lname+span{font-size:13px!important;margin-top:2px!important}
+.pcard .lold{margin-top:14px!important;min-height:22px!important;gap:6px!important}
+.pcard .lold s{font-size:13px!important}
+.pcard .lold span{height:20px!important;padding:0 7px!important;font-size:11px!important}
+.pcard .lprice{font-size:24px!important}
+.pcard .lprice+span{font-size:12px!important;margin:2px 0 12px!important}
+.pcard .pick{height:40px!important;font-size:14px!important}
+.about{grid-template-columns:1fr!important;flex:none!important;gap:8px!important}
+.about-main{padding:18px!important;border-radius:18px!important}
+.about-main .about-lead{font-size:19px!important}
+.about-main .about-text{font-size:14px!important;margin-top:10px!important}
+.about-main .cta{margin-top:12px!important}
+.facts{grid-template-columns:1fr!important;gap:6px!important;padding-top:14px!important}
+.facts>div{display:flex;align-items:baseline;gap:12px;padding:10px 14px!important;border-radius:14px!important}
+.facts b{display:inline!important;min-width:86px;font-size:19px!important;white-space:nowrap}
 .facts span{font-size:13px!important}
-.values{grid-template-rows:none!important}
-.qa{font-size:16px!important;min-height:56px!important}
+.values{grid-template-rows:none!important;grid-template-columns:1fr 1fr;gap:8px!important}
+.values>div{padding:14px!important;border-radius:16px!important;justify-content:flex-start!important}
+.values b{font-size:15px!important}
+.values span{font-size:12.5px!important;line-height:1.4!important}
+.qa{font-size:15px!important;min-height:50px!important;padding:10px 8px!important}
+.docbox{padding:18px 16px!important;border-radius:18px!important;max-height:none;overflow:visible!important}
+.docbox h2{font-size:19px!important}
+.docbox p{font-size:14px!important}
 }
 </style>
 </head>
@@ -116,7 +146,7 @@ a{color:inherit;text-decoration:none}
 <span style="font-size: 15px; color: #45454A">{{p.tag}}</span>
 <b class="pname" style="font-size: 28px; font-weight: 600; letter-spacing: -0.02em; margin-top: 4px">{{p.name}}</b>
 <span class="pprice" style="margin-top: 18px; font-size: 40px; font-weight: 600; letter-spacing: -0.03em; white-space: nowrap">{{p.price}}</span>
-<span style="display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; color: #45454A; flex-wrap: wrap"><span style="height: 24px; padding: 0 9px; border-radius: 12px; background: #FFFFFF; color: #111111; font-weight: 600; display: inline-flex; align-items: center">−10%</span>ученикам школы — {{p.stud}}</span>
+<span class="pstud" style="display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; color: #45454A; flex-wrap: wrap"><span style="height: 24px; padding: 0 9px; border-radius: 12px; background: #FFFFFF; color: #111111; font-weight: 600; display: inline-flex; align-items: center">−10%</span>ученикам школы — {{p.stud}}</span>
 <div class="plist" style="display: flex; flex-direction: column; gap: 12px; margin: 24px 0 26px">
 <sc-for list="{{p.items}}" as="it" hint-placeholder-count="4"><div style="display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 12px; align-items: start; font-size: 16px; line-height: 1.45"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="margin-top: 3px"><circle cx="12" cy="12" r="10" fill="#FFFFFF"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{it}}</span></div></sc-for>
 </div>
@@ -177,6 +207,39 @@ a{color:inherit;text-decoration:none}
 </div>
 </sc-if>
 
+<sc-if value="{{isTeach}}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="flex: 1; display: flex; flex-direction: column; gap: 26px">
+<div class="sechead" style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap"><button type="button" onClick="{{goHome}}" aria-label="На главную" class="back" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: #F2F2F3; cursor: pointer; display: grid; place-items: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div style="display: flex; flex-direction: column; gap: 2px"><h1 style="margin: 0; font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em">Преподавателям</h1><span style="font-size: 15px; color: #6B6B70">Работа в Maomao School</span></div></div>
+<div class="about" style="display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 14px; flex: 1">
+<div class="about-main" style="background: linear-gradient(165deg, #E3EEEC 0%, #EDF1F2 50%, #F5F5F6 100%); border-radius: 24px; padding: 36px; display: flex; flex-direction: column">
+<p class="about-lead" style="margin: 0; font-size: 30px; line-height: 1.25; font-weight: 600; letter-spacing: -0.02em; max-width: 620px">Ищем преподавателей китайского для индивидуальных онлайн-уроков.</p>
+<p class="about-text" style="margin: 18px 0 0; font-size: 17px; line-height: 1.6; color: #45454A; max-width: 600px">Вы ведёте уроки, а учеников, расписание и оплату берёт на себя школа. Занятия проходят по учебникам Maomao Chinese с готовыми интерактивными уроками.</p>
+<div class="facts" style="margin-top: auto; padding-top: 30px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="background: #FFFFFF; border-radius: 18px; padding: 18px 20px"><b style="display: block; font-size: 30px; font-weight: 600; letter-spacing: -0.03em">1 000 ₽</b><span style="font-size: 14px; color: #55595D">за урок 60 минут</span></div>
+<div style="background: #FFFFFF; border-radius: 18px; padding: 18px 20px"><b style="display: block; font-size: 30px; font-weight: 600; letter-spacing: -0.03em">Онлайн</b><span style="font-size: 14px; color: #55595D">из любой страны, в своём графике</span></div>
+</div>
+<a class="cta" href="https://t.me/jesuscurse" target="_blank" rel="noopener" style="margin-top: 14px; display: inline-flex; align-items: center; justify-content: space-between; gap: 18px; height: 62px; padding: 0 9px 0 30px; border-radius: 31px; background: #111111; color: #FFFFFF; font: 600 17px Inter, sans-serif; box-shadow: 0 16px 32px -16px rgba(0,0,0,.55)">Откликнуться в Telegram<span class="cta-ar" style="width: 44px; height: 44px; border-radius: 50%; background: #FFFFFF; color: #111111; display: grid; place-items: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+</div>
+<div class="values" style="display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{teach}}" as="v" hint-placeholder-count="4"><div style="background: {{v.bg}}; border-radius: 20px; padding: 20px 24px; display: flex; flex-direction: column; justify-content: center; gap: 4px"><b style="font-size: 19px; font-weight: 600">{{v.t}}</b><span style="font-size: 15px; line-height: 1.5; color: #45454A">{{v.d}}</span></div></sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isDocs}}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="flex: 1; display: flex; flex-direction: column; gap: 22px; min-height: 0">
+<div class="sechead" style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap"><button type="button" onClick="{{goHome}}" aria-label="На главную" class="back" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: #F2F2F3; cursor: pointer; display: grid; place-items: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div style="display: flex; flex-direction: column; gap: 2px"><h1 style="margin: 0; font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em">Документы</h1><span style="font-size: 15px; color: #6B6B70">Условия работы школы</span></div><div class="seg" style="margin-left: auto; display: flex; gap: 6px"><sc-for list="{{docTabs}}" as="c" hint-placeholder-count="2"><button type="button" class="{{c.cls}}" onClick="{{c.pick}}" style="height: 38px; padding: 0 18px; border: 0; border-radius: 19px; font: 500 14px Inter, sans-serif; background: {{c.bg}}; color: {{c.fg}}; cursor: pointer">{{c.name}}</button></sc-for></div></div>
+<div class="docbox" style="flex: 1; min-height: 0; overflow-y: auto; background: #F7F7F8; border-radius: 24px; padding: 32px 36px">
+<div style="max-width: 820px">
+<h2 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em">{{doc.title}}</h2>
+<p style="margin: 6px 0 0; font-size: 14px; color: #6B6B70">{{doc.date}}</p>
+<sc-for list="{{doc.parts}}" as="d" hint-placeholder-count="3"><section style="margin-top: 26px"><h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 600">{{d.h}}</h3><sc-for list="{{d.p}}" as="x" hint-placeholder-count="2"><p style="margin: 0 0 8px; font-size: 15px; line-height: 1.65; color: #45454A">{{x}}</p></sc-for></section></sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
 </main>
 </div>
 </template>
@@ -204,7 +267,7 @@ function render(){const root=document.getElementById('app');const f=document.cre
 
 
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { s: 0, tw: false, t: 0, q: -1 }; }
+  constructor(p) { super(p); this.state = { s: 0, tw: false, t: 0, q: -1, dc: 0 }; }
   renderVals() {
     const { s, tw, t } = this.state, go = i => () => this.setState({ s: i, q: -1 });
     const fmt = n => n.toLocaleString('ru-RU') + ' ₽';
@@ -220,29 +283,56 @@ class Component extends DCLogic {
     const FAQ = [
       [['Когда начинать подготовку?', 'Оптимально — за 9–12 месяцев до начала учёбы. Основной набор в китайские университеты проходит на сентябрь, часть программ принимает студентов и в марте. Заявки на стипендию правительства Китая (CSC) обычно принимают с января по март–апрель, а сами университеты закрывают приём к маю–июню. Чем раньше мы начнём, тем больше программ и стипендий останется доступно.'],
        ['Нужно ли знать китайский язык?', 'Для языковых курсов — нет, их можно начать с нуля. Для бакалавриата на китайском языке университеты, как правило, требуют HSK 4, для магистратуры — HSK 4–5 в зависимости от специальности. Есть и программы на английском языке: для них нужен подтверждённый уровень английского. Если сертификата пока нет, подготовим вас к экзамену на наших уроках.'],
-       ['Можно ли учиться бесплатно?', 'Да, со стипендией. Полная стипендия CSC покрывает обучение, проживание в общежитии и медицинскую страховку, а также включает ежемесячную выплату. Помимо неё существуют стипендии провинций, городов и самих университетов — полные и частичные. Мы подберём те, на которые у вас есть реальные шансы, и подготовим заявку.'],
-       ['Какие документы понадобятся?', 'Обычно это загранпаспорт, аттестат или диплом с оценками и переводом, мотивационное письмо, рекомендательные письма, языковой сертификат и медицинская форма для иностранцев. Точный список зависит от университета и программы — мы составим его под ваш случай и проверим каждый документ перед подачей.'],
-       ['Чем отличаются пакеты?', '«Подача» подойдёт тем, кто готов сам заняться визой и переездом: мы консультируем, подбираем программы и подаём документы. «Под ключ» — полное дистанционное сопровождение до зачисления: стипендия, переписка с университетом, виза и медосмотр. «Личное сопровождение» включает всё это и наш приезд: проходим процедуры на месте вместе с вами и помогаем устроиться в первые дни учёбы.'],
        ['Можно ли поступить сразу после школы?', 'Да, на бакалавриат принимают с аттестатом о среднем образовании. Для программ на китайском языке обычно нужен HSK 4, поэтому подготовку к экзамену удобно начинать в 10–11 классе. Если уровня пока не хватает, можно начать с подготовительного языкового года в университете.'],
+       ['Какие документы понадобятся?', 'Обычно это загранпаспорт, аттестат или диплом с оценками и переводом, мотивационное письмо, рекомендательные письма, языковой сертификат и медицинская форма для иностранцев. Точный список зависит от университета и программы — мы составим его под ваш случай и проверим каждый документ перед подачей.'],
+       ['Можно ли учиться бесплатно?', 'Да, со стипендией. Полная стипендия CSC покрывает обучение, проживание в общежитии и медицинскую страховку, а также включает ежемесячную выплату. Помимо неё существуют стипендии провинций, городов и самих университетов — полные и частичные. Мы подберём те, на которые у вас есть реальные шансы, и подготовим заявку.'],
+       ['Чем отличаются пакеты?', '«Подача» подойдёт тем, кто готов сам заняться визой и переездом: мы консультируем, подбираем программы и подаём документы. «Под ключ» — полное дистанционное сопровождение до зачисления: стипендия, переписка с университетом, виза и медосмотр. «Личное сопровождение» включает всё это и наш приезд: проходим процедуры на месте вместе с вами и помогаем устроиться в первые дни учёбы.'],
        ['Можно ли работать во время учёбы?', 'Только с разрешения: подработка и стажировки для иностранных студентов оформляются через университет и отмечаются в виде на жительство. Работа без разрешения нарушает условия студенческой визы. Подскажем, как оформить всё правильно.']],
       [['Когда начинать подготовку?', 'Также за 9–12 месяцев до начала учёбы. На Тайване два набора — на осенний семестр (сентябрь) и на весенний (февраль). Сроки по стипендиям наступают раньше университетских: заявки на Taiwan Scholarship и Huayu Enrichment Scholarship обычно принимают в феврале–марте, поэтому план лучше составить заранее.'],
        ['Нужно ли знать китайский язык?', 'Для языковых центров при университетах — нет. Для бакалавриата и магистратуры на китайском языке нужен сертификат TOCFL, обычно уровня B. Многие университеты предлагают и программы на английском языке. На Тайване пишут традиционными иероглифами — поможем освоить их заранее.'],
-       ['Можно ли учиться бесплатно?', 'Да. Taiwan Scholarship покрывает обучение и даёт ежемесячную стипендию на всё время программы. Huayu Enrichment Scholarship рассчитана на изучение языка — от двух месяцев до года. Кроме того, у многих университетов есть собственные стипендии и скидки на обучение.'],
-       ['Как оформить визу?', 'После зачисления университет присылает письмо о приёме, и вы оформляете студенческую визу в представительстве Тайваня. Мы поможем собрать документы, заполнить анкету и подготовиться к подаче, а после приезда — оформить вид на жительство.'],
-       ['Почему Тайвань дороже?', 'Подготовка занимает больше времени: требования к документам строже, многие из них нужно заверять, а переписка с университетами и стипендиальными программами идёт дольше. Поэтому пакеты для Тайваня на 20% дороже, чем для Китая.'],
        ['Можно ли поступить сразу после школы?', 'Да, на бакалавриат принимают с аттестатом о среднем образовании. Для программ на китайском языке нужен TOCFL, а если уровня пока не хватает, можно начать с языкового центра при университете и поступить на следующий набор.'],
+       ['Можно ли учиться бесплатно?', 'Да. Taiwan Scholarship покрывает обучение и даёт ежемесячную стипендию на всё время программы. Huayu Enrichment Scholarship рассчитана на изучение языка — от двух месяцев до года. Кроме того, у многих университетов есть собственные стипендии и скидки на обучение.'],
+       ['Почему Тайвань дороже?', 'Подготовка занимает больше времени: требования к документам строже, многие из них нужно заверять, а переписка с университетами и стипендиальными программами идёт дольше. Поэтому пакеты для Тайваня на 20% дороже, чем для Китая.'],
+       ['Как оформить визу?', 'После зачисления университет присылает письмо о приёме, и вы оформляете студенческую визу в представительстве Тайваня. Мы поможем собрать документы, заполнить анкету и подготовиться к подаче, а после приезда — оформить вид на жительство.'],
        ['Можно ли работать во время учёбы?', 'Да, после оформления разрешения на работу: во время семестра — до 20 часов в неделю, на каникулах ограничения по часам нет. Разрешение оформляется онлайн после начала учёбы.']],
       [['С какого уровня можно начать?', 'С любого, в том числе с нуля. На первом занятии определяем ваш уровень и цели, а затем подбираем программу — от первых слов и фонетики до уровня HSK 6.'],
        ['Как проходят уроки?', 'Онлайн по видеосвязи, индивидуально — один на один с преподавателем. Урок длится 60 минут. На занятии работаем с интерактивными материалами на экране, а расписание, домашние задания и материалы всегда под рукой в личном кабинете Maomao Class.'],
+       ['Что нужно для занятий?', 'Компьютер или планшет с интернетом, наушники и микрофон. Устанавливать ничего не нужно: урок идёт по видеосвязи, а личный кабинет и приложение Маомао открываются в браузере — в том числе на телефоне.'],
        ['По каким учебникам вы занимаетесь?', 'По собственной серии учебников школы Maomao Chinese, построенной по уровням HSK. Каждый урок включает новые слова, тексты, грамматику и задания. Слова удобно повторять в приложении Маомао с карточками и прописями.'],
        ['Готовите ли вы к HSK и TOCFL?', 'Да. Разбираем формат экзамена, тренируем каждую часть — аудирование, чтение и письмо — и решаем пробные варианты. Подготовку можно совместить с поступлением: так вы получите сертификат как раз к подаче документов.'],
        ['Чем пакет выгоднее?', 'В пакете урок обходится дешевле: разовое занятие стоит 1 800 ₽, в пакете на 4 урока скидка 5% (1 710 ₽ за урок), на 8 уроков — 10% (1 620 ₽), на 16 уроков — 15% (1 530 ₽). Пакет удобно брать на месяц или два с постоянным расписанием.'],
-       ['Что нужно для занятий?', 'Компьютер или планшет с интернетом, наушники и микрофон. Устанавливать ничего не нужно: урок идёт по видеосвязи, а личный кабинет и приложение Маомао открываются в браузере — в том числе на телефоне.'],
        ['Как начать?', 'Напишите нам в Telegram. Договоримся о первом уроке: на нём определим ваш уровень и цели, составим план и подберём подходящий пакет.']]
     ];
-    const names = ['Поступление', 'Обучение', 'О нас', 'Вопросы'];
+    const names = [['Вопросы', 4], ['Преподавателям', 5], ['Документы', 6]];
+    const DOCS = [
+      { name: 'Договор-оферта', title: 'Публичная оферта на оказание образовательных и консультационных услуг', date: 'Редакция от 2 декабря 2026 года', parts: [
+        { h: '1. Общие положения', p: ['Настоящий документ — публичная оферта онлайн-школы Maomao School (далее — Школа) любому лицу (далее — Заказчик) заключить договор на условиях ниже.', 'Оплата услуг означает полное и безоговорочное принятие этих условий. Если услуги оплачивает родитель или законный представитель, учеником может быть несовершеннолетний.'] },
+        { h: '2. Предмет', p: ['Школа оказывает услуги: индивидуальные онлайн-уроки китайского языка продолжительностью 60 минут; сопровождение поступления в университеты Китая и Тайваня в объёме выбранного пакета.', 'Состав пакетов и цены указаны на сайте и действуют на дату оплаты.'] },
+        { h: '3. Оплата и сроки', p: ['Уроки и пакеты оплачиваются заранее. Пакеты на 4 и 8 уроков действуют один месяц, на 16 уроков — два месяца с даты оплаты; уроки, не проведённые по вине Заказчика за этот срок, сгорают.', 'Сопровождение поступления оплачивается до начала работ, если иное не согласовано письменно в переписке.'] },
+        { h: '4. Перенос и отмена уроков', p: ['Перенести или отменить урок можно не позднее чем за 12 часов до его начала. При более поздней отмене или неявке урок считается проведённым.', 'Если урок отменяет Школа, он переносится на удобное время и не списывается.'] },
+        { h: '5. Поступление', p: ['Решение о зачислении и стипендии принимает университет или стипендиальная программа. Школа отвечает за качество своей работы: подбор программ, подготовку и подачу документов, сопровождение, но не гарантирует зачисление и получение стипендии.', 'Сборы университетов, визовые, консульские и медицинские расходы, перевод и заверение документов, проезд и проживание в стоимость пакетов не входят.'] },
+        { h: '6. Отказ от услуг', p: ['Заказчик вправе отказаться от услуг в любой момент. Школа возвращает оплату за ещё не оказанные услуги: за непроведённые уроки по цене урока в пакете и за не начатые этапы сопровождения.', 'Возврат производится тем же способом, которым была внесена оплата, в течение 10 дней после обращения.'] },
+        { h: '7. Связь', p: ['Все вопросы, переносы и обращения принимаются в Telegram: @jesuscurse.'] }
+      ] },
+      { name: 'Конфиденциальность', title: 'Политика обработки персональных данных', date: 'Редакция от 2 декабря 2026 года', parts: [
+        { h: '1. Какие данные мы получаем', p: ['Имя, контакты (Telegram, телефон, электронная почта), возраст ученика, данные родителя или законного представителя, сведения об уровне языка и целях обучения.', 'Для сопровождения поступления — данные паспорта, документов об образовании, языковых сертификатов и иные сведения, которые требует университет.'] },
+        { h: '2. Зачем', p: ['Чтобы проводить уроки, вести расписание, домашние задания и оплату, связываться с Заказчиком и готовить документы для поступления.', 'Мы не используем данные для рассылок без согласия и не продаём их.'] },
+        { h: '3. Кому передаём', p: ['Документы для поступления передаются университетам и стипендиальным программам, выбранным вместе с Заказчиком, — только для подачи заявки.', 'Данные личного кабинета хранятся в облачном сервисе Google Firebase; серверы могут находиться за пределами страны проживания Заказчика.'] },
+        { h: '4. Сроки и права', p: ['Данные хранятся, пока действует договор, и удаляются по запросу, если закон не требует хранить их дольше.', 'Вы можете узнать, какие данные о вас хранятся, исправить их или отозвать согласие на обработку, написав в Telegram: @jesuscurse.'] },
+        { h: '5. Согласие', p: ['Оставляя заявку, оплачивая услуги или регистрируясь в личном кабинете, вы соглашаетесь на обработку персональных данных на условиях этой политики.'] }
+      ] }
+    ];
     return {
-      menu: names.map((name, i) => ({ name, bg: s === i + 1 ? '#FFFFFF' : 'transparent', fg: s === i + 1 ? '#111111' : '#55595D', sh: s === i + 1 ? '0 4px 14px -8px rgba(0,0,0,.25)' : 'none', pick: go(i + 1) })),
+      menu: names.map(([name, k]) => ({ name, bg: s === k ? '#FFFFFF' : 'transparent', fg: s === k ? '#111111' : '#55595D', sh: s === k ? '0 4px 14px -8px rgba(0,0,0,.25)' : 'none', pick: go(k) })),
+      isTeach: s === 5, isDocs: s === 6,
+      docTabs: DOCS.map((d, i) => ({ name: d.name, ...tick(this.state.dc === i), pick: () => this.setState({ dc: i }) })),
+      doc: DOCS[this.state.dc],
+      teach: [
+        { t: 'Ученики от школы', d: 'Набор, расписание и оплату ведёт школа — вы занимаетесь только уроками.', bg: '#E7E2FB' },
+        { t: 'Готовые материалы', d: 'Учебники Maomao Chinese, интерактивные уроки и игры для занятий на экране.', bg: '#DCEBFB' },
+        { t: 'Стабильная оплата', d: '1 000 ₽ за каждый проведённый урок 60 минут.', bg: '#D8F3E2' },
+        { t: 'Кого ищем', d: 'Свободный китайский (HSK 5–6 или аналог), грамотная речь и опыт преподавания.', bg: '#FCE9CC' }
+      ],
       isAbout: s === 3,
       tiles: [
         { name: 'Поступление', sub: 'Университеты Китая и Тайваня — от выбора программы до зачисления', price: 'от 34 500 ₽', bg: '#E7E2FB', go: go(1) },
