@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-02T14:19:37.945Z",
+        "reason": "user confirmed: Inter is the Maomao brand font, user chose to keep it (Nov 2026)"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-03T01:38:01.114Z",
+        "reason": "user confirmed: decorative moving brush 毛 background chosen by the user (variant C, 3 Dec 2026); carries no content, stops under prefers-reduced-motion"
+      }
+    ]
+  }
+}
