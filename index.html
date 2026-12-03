@@ -154,7 +154,7 @@ footer span{grid-column:1/-1;padding-top:12px;border-top:1px solid #D7DEDF}
 <style id="fix-1203">
 @media(max-width:759px){footer span{text-align:center}}
 .path{border:1px solid rgba(255,255,255,.8);box-shadow:0 22px 46px -30px rgba(30,36,60,.42)}
-.path[href="#adm"]{background:#E0D8FB!important}
+.path[href="#adm"]{background:#FBE2BA!important}
 .path[href="#learn"]{background:#CFEEDA!important}
 html{scrollbar-gutter:auto}
 ::-webkit-scrollbar{width:10px;height:10px}
@@ -163,6 +163,66 @@ html{scrollbar-gutter:auto}
 ::-webkit-scrollbar-thumb:hover{background-color:rgba(0,0,0,.45)}
 ::-webkit-scrollbar-corner{background:transparent}
 @supports not selector(::-webkit-scrollbar){html,*{scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.25) transparent}}
+</style><style id="anim-1203">
+.rows{opacity:.62}
+.login{box-shadow:0 0 0 1px rgba(0,0,0,.07),0 8px 20px -10px rgba(0,0,0,.3)}
+.brand{text-shadow:0 0 18px #E3ECEC,0 0 6px #E3ECEC}
+@media(min-width:760px){.field::after{background:radial-gradient(ellipse 50% 56% at 50% 52%,#E8EEEF 0%,#E8EEEF 62%,rgba(232,238,239,0) 100%),linear-gradient(to bottom,#DDEAE8 0,#DDEAE8 64px,rgba(221,234,232,0) 190px)}}
+.fact .n{font-style:normal;display:inline}
+@media(max-width:1039px){.ln .inc{display:none}}
+.price,.fact b,.note span{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:no-preference){
+.page.anim .ph,.page.anim .seg,.page.anim .pk,.page.anim .fact,.page.anim .val,.page.anim .q,.page.anim .doc{animation:mmRise .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0)*60ms)}
+#v-home .h1,#v-home .sub,#v-home .path{animation:mmRise .8s cubic-bezier(.16,1,.3,1) both}
+#v-home .sub{animation-delay:.08s}#v-home .path:nth-child(1){animation-delay:.16s}#v-home .path:nth-child(2){animation-delay:.24s}
+.pk,.fact,.val{transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s}
+@media(hover:hover){.pk:hover,.fact:hover,.val:hover{transform:translateY(-4px);box-shadow:0 26px 50px -34px rgba(30,36,60,.45)}}
+}
+@keyframes mmRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media(min-width:1040px){
+.pk{min-height:470px;padding:30px;border-radius:30px}
+.pk h3,.ln h3{font-size:28px;margin-top:18px}
+.price,.ln .price{font-size:40px;margin-top:10px}
+.ln .price{margin-top:2px}
+.note{font-size:15px}
+.inc{margin:20px 0 24px;padding-top:18px}
+.ln{min-height:470px;padding:30px}
+.pk h3,.ln h3{font-size:26px;letter-spacing:-.03em;white-space:nowrap}
+.ln .old{display:none}
+.ln .tag .mo{display:inline}
+.ln .per{font-size:15px;margin:4px 0 0;color:#45454A}
+.ln .price{margin-top:10px}
+.ln .btn{margin-top:auto}
+.fact .n{font-style:normal}
+.fact{padding:30px;border-radius:30px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end}
+.fact b{font-size:48px}
+.fact span{font-size:15px;margin-top:6px}
+.val{min-height:190px;padding:30px;border-radius:30px}
+.val b{font-size:20px}
+.val span{font-size:15px;margin-top:8px}
+}
+</style><style id="ln-foot-1203">
+footer .fbn{font-style:normal}
+@media(min-width:1040px){
+.ln{display:flex;flex-direction:column}
+.ln .dots{display:none}
+.dotsOn .ln .dots{display:grid;grid-template-columns:repeat(4,14px);gap:8px;margin:22px 0 24px;padding-top:20px;border-top:1px solid rgba(0,0,0,.08)}
+.dotsOn .ln .dots i{width:14px;height:14px;border-radius:50%;background:#fff}
+.ln .btn{margin-top:auto}
+.ln .price{order:0}
+body:not(.dotsOn) .ln h3{margin-bottom:auto}
+body:not(.dotsOn) .ln .btn{margin-top:28px}
+}
+@media(max-width:1039px){.ln .dots{display:none}}
+@media(max-width:759px){
+footer{padding:26px 0 calc(26px + env(safe-area-inset-bottom))}
+footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+footer a{display:flex;align-items:center;justify-content:center;height:44px;padding:0 14px;border-radius:22px;background:rgba(255,255,255,.7);font-size:13px;white-space:nowrap;color:#45454A}
+footer span{grid-column:1/-1;text-align:center;border-top:0;padding-top:12px;font-size:13px}
+footer a{background:none!important;height:36px;font-size:14px}
+footer span{border-top:1px solid #D7DEDF;margin-top:8px;padding-top:16px}
+}
+
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mao" viewBox="203 205 548 544"><path d="M632.8 741.6C659.7 735.4 674.8 725.3 696.2 698.8C708.5 683.7 726.4 645.6 723.1 641.6C721.4 639.6 717.0 639.6 712.2 641.6C692.7 650.0 661.1 657.0 634.3 659.0C614.6 660.4 584.8 657.6 559.5 651.9C516.0 642.2 490.0 633.4 483.4 626.3C480.4 623.1 480.4 619.6 482.9 597.7C484.1 586.6 485.1 581.6 486.1 580.9C486.9 580.4 500.4 580.2 519.0 580.6C549.0 581.1 562.1 581.6 609.2 584.1C624.1 584.9 634.8 584.9 647.2 584.1C705.2 580.5 729.5 566.7 742.2 530.1C748.6 511.7 746.6 508.0 727.9 503.8C721.6 502.3 714.0 500.9 711.0 500.5C693.9 498.7 640.7 496.9 576.0 495.9C535.6 495.4 501.1 494.7 499.3 494.4C493.2 493.5 493.0 492.9 493.0 471.5C493.0 447.8 491.6 449.5 511.5 448.6C525.3 447.9 553.2 445.7 563.3 444.4C594.1 440.6 608.5 429.7 609.8 409.4C610.4 400.6 608.0 394.7 600.3 385.4C591.9 375.4 596.0 376.0 534.8 376.0C474.2 376.0 478.6 376.6 475.1 367.2C472.1 359.3 466.4 351.9 461.8 350.2C452.8 346.7 446.3 351.7 434.1 371.3C430.1 377.7 425.9 383.5 424.7 384.2C423.5 384.8 418.0 385.9 412.5 386.6C407.0 387.3 394.9 388.8 385.5 389.9C376.1 391.1 367.9 392.2 367.2 392.5C366.5 392.7 358.8 393.9 350.1 395.0C323.6 398.4 315.5 401.3 303.3 411.7C295.9 418.0 292.0 424.2 292.0 429.6C292.0 439.6 300.8 453.7 310.9 459.7C329.6 470.9 355.0 473.1 390.5 466.5C420.3 461.0 419.5 460.6 418.7 479.0C418.1 492.6 417.7 494.5 415.2 495.5C413.6 496.2 390.7 497.4 334.5 499.9C302.8 501.3 294.2 503.2 258.5 516.8C223.8 530.1 205.5 548.3 210.0 565.1C212.0 572.6 224.1 583.0 239.5 590.5C244.5 592.9 244.7 592.9 253.0 591.5C308.4 582.1 331.2 580.0 382.6 580.0C409.1 580.0 416.0 580.3 417.5 581.4C419.2 582.6 419.4 584.5 419.7 601.6C420.1 630.8 420.8 639.7 423.5 650.9C429.2 674.4 441.0 689.2 469.3 708.4C490.6 722.8 509.3 729.8 544.5 736.5C587.7 744.6 612.9 746.1 632.8 741.6ZM382.0 350.5C419.5 345.0 489.8 324.5 537.0 305.4C552.2 299.2 574.8 285.3 591.5 271.8C613.4 254.2 619.4 231.7 605.2 220.0C603.1 218.3 597.9 215.6 593.5 213.9C586.1 211.0 584.8 210.8 576.0 211.2C566.9 211.6 564.5 212.3 524.5 225.8C483.5 239.5 460.3 247.0 441.0 252.5C435.8 254.0 429.4 255.9 426.9 256.7C407.8 262.5 358.1 273.0 349.8 273.0C345.6 273.0 338.5 269.7 337.2 267.3C336.6 266.3 335.9 263.8 335.5 261.7C332.8 247.7 320.6 249.5 308.3 265.6C296.1 281.6 293.0 292.1 295.0 310.7C297.5 333.6 308.7 346.3 330.8 351.1C341.1 353.4 364.5 353.1 382.0 350.5Z"/></symbol></svg>
@@ -193,7 +253,7 @@ html{scrollbar-gutter:auto}
 
 <main class="page" id="v-about" hidden><div class="wrap">
 <div class="ph"><h1>О нас</h1><p>Язык, экзамены и поступление</p></div>
-<div class="facts"><div class="fact"><b>2024</b><span>год основания</span></div><div class="fact"><b>≈&nbsp;50</b><span>вузов-партнёров</span></div><div class="fact"><b>HSK 1–6</b><span>от нуля до вуза</span></div></div>
+<div class="facts"><div class="fact"><b data-n="2024" data-from="2010" data-f="p">2024</b><span>год основания</span></div><div class="fact"><b>≈&nbsp;<i class="n" data-n="50" data-from="0" data-f="p">50</i></b><span>вузов-партнёров</span></div><div class="fact"><b>HSK 1–<i class="n" data-n="6" data-from="1" data-f="p">6</i></b><span>от нуля до вуза</span></div></div>
 <div class="vals">
 <div class="val" style="background:var(--lav)"><b>Академичность</b><span>Системная программа и внимательная работа с языком.</span></div>
 <div class="val" style="background:var(--blue)"><b>Индивидуально</b><span>Каждый урок один на один, темп и цели — под ученика.</span></div>
@@ -315,10 +375,20 @@ const ADM=[
  {name:'Под ключ',tag:'Дистанционно',p:69000,bg:'var(--lav)',items:['Всё из «Подачи»','Стипендия и переписка с университетом','Виза и медосмотр','Ведём до зачисления, без выезда']},
  {name:'Личное сопровождение',tag:'С нашим выездом',p:103500,bg:'var(--mint)',items:['Всё из «Под ключ»','Приезжаем к вам на место','Все процедуры проходим вместе с вами','Заселение и первые дни на учёбе']}];
 let tw=0;
-const drawAdm=()=>{document.getElementById('admCards').innerHTML=ADM.map(x=>{const full=Math.round(x.p*(tw?1.2:1)/100)*100,st=Math.round(full*.9/100)*100;
- return `<div class="pk" style="background:${x.bg}"><span class="tag">${esc(x.tag)}</span><h3>${esc(x.name)}</h3><div class="price">${fmt(full)}</div><div class="note">Ученикам школы — ${fmt(st)}</div><ul class="inc">${x.items.map(i=>`<li>${CHECK}<span>${esc(i)}</span></li>`).join('')}</ul><a class="btn" href="${TG}" target="_blank" rel="noopener">Выбрать</a></div>`}).join('')};
+
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmtP=n=>String(n);
+const roll=(el,to,from,dur)=>{const f=el.dataset.f==='p'?fmtP:fmt;if(RM||from===to){el.textContent=f(to);return}
+ const t0=performance.now(),big=to>=1000&&el.dataset.f!=='p';el.classList.add('rolling');
+ const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);let v=from+(to-from)*e;v=k<1?(big?Math.round(v/100)*100:Math.round(v)):to;el.textContent=f(v);if(k<1)requestAnimationFrame(step);else el.classList.remove('rolling')};requestAnimationFrame(step)};
+const rollIn=root=>root.querySelectorAll('[data-n]').forEach(el=>{const to=+el.dataset.n,from=el.dataset.from!=null?+el.dataset.from:Math.round(to*.55/100)*100;roll(el,to,from,el.dataset.f==='p'?1100:900)});
+const stagger=m=>{if(RM)return;let i=0;m.querySelectorAll('.ph,.seg,.pk,.fact,.val,.q,.doc').forEach(el=>{el.style.setProperty('--i',i++)});m.classList.remove('anim');void m.offsetWidth;m.classList.add('anim')};
+let prevAdm=null;
+const drawAdm=()=>{const old=prevAdm;document.getElementById('admCards').innerHTML=ADM.map(x=>{const full=Math.round(x.p*(tw?1.2:1)/100)*100,st=Math.round(full*.9/100)*100;
+ return `<div class="pk" style="background:${x.bg}"><span class="tag">${esc(x.tag)}</span><h3>${esc(x.name)}</h3><div class="price" data-n="${full}">${fmt(full)}</div><div class="note">Ученикам школы — <span data-n="${st}">${fmt(st)}</span></div><ul class="inc">${x.items.map(i=>`<li>${CHECK}<span>${esc(i)}</span></li>`).join('')}</ul><a class="btn" href="${TG}" target="_blank" rel="noopener">Выбрать</a></div>`}).join('');
+ const els=[...document.querySelectorAll('#admCards [data-n]')];if(old)els.forEach((el,i)=>roll(el,+el.dataset.n,old[i],650));prevAdm=els.map(el=>+el.dataset.n)};
 const LESSON=1800,LN=[{n:1,name:'1 урок',term:'Разовое занятие',off:0,bg:'var(--peach)'},{n:4,name:'4 урока',term:'На месяц',off:5,bg:'var(--lav)'},{n:8,name:'8 уроков',term:'На месяц',off:10,bg:'var(--blue)'},{n:16,name:'16 уроков',term:'На 2 месяца',off:15,bg:'var(--mint)'}];
-document.getElementById('lnCards').innerHTML=LN.map(x=>{const per=LESSON*(100-x.off)/100;return `<div class="pk ln" style="background:${x.bg}"><span class="tag">${esc(x.term)}${x.off?`<span class="mo">&nbsp;· −${x.off}%</span>`:''}</span><h3>${esc(x.name)}</h3><div class="old">${x.off?`<s>${fmt(LESSON*x.n)}</s><span>−${x.off}%</span>`:''}</div><div class="price">${fmt(per*x.n)}</div><div class="per">${x.off?fmt(per)+' за урок':'60 минут'}</div><a class="btn" href="${TG}" target="_blank" rel="noopener">Выбрать</a></div>`}).join('');
+document.getElementById('lnCards').innerHTML=LN.map(x=>{const per=LESSON*(100-x.off)/100,save=LESSON*x.n-per*x.n,items=['Онлайн, один на один',x.off?(x.n===16?'Действует 2 месяца':'Действует месяц'):'Разовая оплата'].concat(x.off?['Экономия '+fmt(save)]:[]);return `<div class="pk ln" style="background:${x.bg}"><span class="tag">${esc(x.term)}${x.off?`<span class="mo">&nbsp;· −${x.off}%</span>`:''}</span><h3>${esc(x.name)}</h3><div class="old">${x.off?`<s>${fmt(LESSON*x.n)}</s><span>−${x.off}%</span>`:''}</div><div class="price" data-n="${per*x.n}">${fmt(per*x.n)}</div><div class="per">${x.off?fmt(per)+' за урок':'60 минут'}</div><a class="btn" href="${TG}" target="_blank" rel="noopener">Выбрать</a></div>`}).join('');
 let topic=0,open=-1;
 const drawQ=()=>{document.getElementById('qs').innerHTML=FAQ[topic].map(([q,a],i)=>`<div class="q${i===open?' open':''}"><button aria-expanded="${i===open}" data-i="${i}">${esc(q)}<i>${i===open?'−':'+'}</i></button>${i===open?`<p>${esc(a)}</p>`:''}</div>`).join('')};
 document.getElementById('qs').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i;open=open===i?-1:i;drawQ()});
@@ -330,7 +400,7 @@ const route=()=>{const h=VIEWS[location.hash]?location.hash:'';const id=VIEWS[h]
  document.querySelectorAll('main').forEach(m=>m.hidden=m.id!==id);
  if(id==='v-doc'){const d=DOCS[h==='#offer'?0:1];document.getElementById('docTitle').textContent=d.name;document.getElementById('docKind').textContent=h==='#offer'?'Договор на оказание услуг':'Политика обработки данных';
   document.getElementById('doc').innerHTML=`<div class="doc-d"><span>Maomao School</span><span>Редакция от 3 декабря 2026 г.</span></div>`+d.parts.map(([h2,ps],i)=>`<h2>${i+1}. ${esc(h2)}</h2>`+ps.map((t,j)=>`<p><span>${i+1}.${j+1}.</span><span>${esc(t)}</span></p>`).join('')).join('')}
- scrollTo(0,0)};
+ scrollTo(0,0);const mm=document.getElementById(id);stagger(mm);if(id!=='v-home')rollIn(mm)};
 addEventListener('hashchange',route);route();
 }
 </script>
