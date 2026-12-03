@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#E3ECEC">
+<title>Maomao School — китайский язык и поступление в Китай и на Тайвань</title>
+<meta name="description" content="Онлайн-школа китайского языка Maomao School: индивидуальные уроки и сопровождение поступления в университеты Китая и Тайваня.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -11,345 +13,225 @@
 <meta property="og:title" content="Maomao School">
 <meta property="og:description" content="Китайский язык и поступление в университеты Китая и Тайваня.">
 <meta property="og:image" content="https://dr1mjee.github.io/icon-512.png">
-<title>Maomao School — китайский язык и поступление в Китай и на Тайвань</title>
-<meta name="description" content="Онлайн-школа китайского языка Maomao School: индивидуальные уроки и сопровождение поступления в университеты Китая и Тайваня.">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-body{margin:0;background:#E6EDEF;font-family:Inter,-apple-system,sans-serif;color:#111111;-webkit-font-smoothing:antialiased}
+/* Сетка: один контейнер (поля 20 px на телефоне, до 1160 px на ПК), всё выровнено по левому краю.
+   Ритм разделов: подпись → заголовок → текст → содержимое. Иероглифы 毛 — только на первом экране,
+   на телефоне отдельной полосой над текстом (без наложения), на ПК справа за мягкой дымкой. */
+:root{--bg:#EEF1F2;--ink:#111;--muted:#55595D;--soft:#6B6B70;--line:#E2E6E7;--lav:#E7E2FB;--mint:#D8F3E2;--blue:#DCEBFB;--peach:#FCE9CC;--pad:20px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
-button{font-family:inherit}
-@keyframes mmIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.scr{animation:mmIn .5s cubic-bezier(.16,1,.3,1) both}
-.chip:hover{background:#E9E9EB}
-.card{transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s}
-.card:hover{transform:translateY(-4px);box-shadow:0 22px 40px -26px rgba(0,0,0,.3)}
-.card:hover .ar{background:#111111;color:#FFFFFF}
-.ar{transition:background .25s,color .25s}
-.pick:hover{background:#111111 !important;color:#FFFFFF !important}
-.mi:hover{color:#111111 !important}
-.qa{transition:background .2s}
-.qa:hover{background:#F2F2F3 !important}
-.login{transition:box-shadow .2s}
-.login:hover{box-shadow:0 8px 20px -10px rgba(0,0,0,.35) !important}
-.hero-h,.hero-p{text-wrap:balance}
-.docbox::-webkit-scrollbar{width:6px}.docbox::-webkit-scrollbar-thumb{background:#D5D5D8;border-radius:3px}
-@media (prefers-reduced-motion:reduce){.scr{animation:none}}
-
-/* ---------- телефон ---------- */
-.mob{display:none}
-@media (max-width:860px){
-body{background:#F4F4F5}
-.desk{display:none!important}
-.mob{display:block;min-height:100vh;min-height:100dvh;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
-.m-top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 20px;background:rgba(244,244,245,.9);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px)}
-.m-logo{display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;font:700 18px Inter,sans-serif;letter-spacing:-.03em;color:#111;cursor:pointer}
-.m-logo i{width:26px;height:26px;border-radius:8px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;flex:none}
-.m-logo i b:nth-child(1){background:#C9BEF5}.m-logo i b:nth-child(2){background:#B9D6F7}.m-logo i b:nth-child(3){background:#F8D29E}.m-logo i b:nth-child(4){background:#AEE5C3}
-.m-login{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:19px;background:#FFFFFF;font-size:14px;font-weight:600;box-shadow:0 0 0 1px rgba(0,0,0,.05)}
-.m-page{padding:6px 16px 0}
-.m-h1{margin:10px 4px 0;font-size:32px;line-height:1.1;font-weight:600;letter-spacing:-.035em}
-.m-sub{margin:8px 4px 0;font-size:15px;line-height:1.45;color:#6B6B70}
-.m-hero{padding:22px 4px 22px}
-.m-hero h1{margin:0;font-size:36px;line-height:1.06;font-weight:600;letter-spacing:-.045em}
-.m-hero h1 span{color:#8A8A8F}
-.m-hero p{margin:14px 0 0;font-size:16px;line-height:1.5;color:#55595D}
-.m-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.m-tile{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:150px;border:0;border-radius:26px;padding:18px;text-align:left;color:#111;cursor:pointer;font-family:inherit}
-.m-tile.big{grid-column:1/-1;min-height:178px}
-.m-tile .chip{align-self:flex-start;display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:13px;background:rgba(255,255,255,.7);font-size:12.5px;font-weight:500;color:#45454A}
-.m-tile b{display:block;font-size:22px;line-height:1.15;font-weight:600;letter-spacing:-.025em}
-.m-tile.big b{font-size:28px}
-.m-tile small{display:block;margin-top:4px;font-size:13.5px;line-height:1.35;color:#45454A}
-.m-arr{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center}
-.m-foot{margin:28px 4px 0;padding:18px 0 4px;border-top:1px solid #E4E4E7;display:flex;flex-direction:column;gap:8px;font-size:13px;color:#8A8A8F}
-.m-foot nav{display:flex;flex-wrap:wrap;gap:4px 18px}
-.m-foot button{border:0;background:none;padding:6px 0;font-size:13.5px;color:#45454A;cursor:pointer}
-.m-chips{display:flex;gap:8px;margin:18px 0 0;overflow-x:auto;scrollbar-width:none}
-.m-chips::-webkit-scrollbar{display:none}
-.m-chips button{flex:none;height:40px;padding:0 18px;border:0;border-radius:20px;font-size:14.5px;font-weight:500;cursor:pointer;white-space:nowrap}
-.m-pk{margin-top:12px;border-radius:28px;padding:20px;background:#FFFFFF}
-.m-pk-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.m-pk-tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:13px;font-size:12.5px;font-weight:500;color:#45454A}
-.m-pk-name{display:block;margin-top:14px;font-size:23px;font-weight:600;letter-spacing:-.025em}
-.m-pk-price{display:flex;align-items:baseline;gap:10px;margin-top:4px}
-.m-pk-price b{font-size:30px;font-weight:600;letter-spacing:-.035em}
-.m-pk-st{margin-top:4px;font-size:13px;color:#6B6B70}
-.m-list{display:flex;flex-direction:column;gap:10px;margin:16px 0 18px;padding:14px 0 0;border-top:1px solid #EFEFF1;list-style:none}
-.m-list li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;align-items:start;font-size:15px;line-height:1.4}
-.m-list li i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;margin-top:1px}
-.m-btn{display:flex;align-items:center;justify-content:center;height:50px;border-radius:25px;background:#111;color:#fff;font-size:15px;font-weight:600}
-.m-ls{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.m-l{display:flex;flex-direction:column;min-height:176px;border-radius:26px;padding:16px;color:#111}
-.m-l .chip{align-self:flex-start;display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:12px;background:rgba(255,255,255,.7);font-size:12px;font-weight:500;color:#45454A}
-.m-l>b{margin-top:10px;font-size:22px;font-weight:600;letter-spacing:-.025em}
-.m-l-p{margin-top:auto;display:flex;flex-direction:column;gap:1px}
-.m-l-p em{font-style:normal;font-size:12.5px;color:#6B6B70}
-.m-l-p em s{color:#8A8A8F}
-.m-l-p strong{font-size:22px;font-weight:600;letter-spacing:-.03em;white-space:nowrap}
-.m-l-p span{font-size:12.5px;color:#45454A}
-.m-note{margin:14px 4px 0;font-size:13.5px;line-height:1.5;color:#6B6B70}
-.m-card{margin-top:16px;border-radius:26px;background:#FFFFFF;padding:20px}
-.m-lead{margin:0;font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.02em}
-.m-text{margin:10px 0 0;font-size:15px;line-height:1.6;color:#55595D}
-.m-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
-.m-fact{border-radius:20px;background:#FFFFFF;padding:14px 12px}
-.m-fact b{display:block;font-size:19px;font-weight:600;letter-spacing:-.03em;white-space:nowrap}
-.m-fact span{display:block;margin-top:2px;font-size:12px;line-height:1.3;color:#6B6B70}
-.m-vals{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.m-val{border-radius:22px;padding:16px}
-.m-val b{display:block;font-size:16px;font-weight:600}
-.m-val span{display:block;margin-top:4px;font-size:13px;line-height:1.45;color:#45454A}
-.m-faq{margin-top:14px;display:flex;flex-direction:column;gap:8px}
-.m-q{border-radius:22px;background:#FFFFFF}
-.m-q button{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:60px;padding:14px 16px 14px 18px;border:0;background:none;text-align:left;font-size:15.5px;line-height:1.35;color:#111;cursor:pointer;font-family:inherit}
-.m-q i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:#F2F2F3;display:grid;place-items:center;color:#111;font-size:18px;line-height:1}
-.m-q.open i{background:#111;color:#fff}
-.m-q p{margin:0;padding:0 18px 18px;font-size:15px;line-height:1.6;color:#55595D}
-.m-doc{margin-top:16px;border-radius:26px;background:#FFFFFF!important;padding:22px 18px!important}
-.m-fade{position:fixed;z-index:19;left:0;right:0;bottom:0;height:calc(110px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,rgba(244,244,245,0),#F4F4F5 55%);pointer-events:none}
-.m-tab{position:fixed;z-index:20;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:2px;padding:6px;border-radius:32px;background:#111111;box-shadow:0 14px 34px -12px rgba(0,0,0,.45)}
-.m-tab button{flex:1;height:48px;border:0;border-radius:26px;font-size:13px;font-weight:600;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s;font-family:inherit}
-}
-
-/* ---------- документ ---------- */
-.doc{max-width:760px;margin:0 auto;background:#FFFFFF;border-radius:18px;padding:48px 56px 52px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 20px 50px -40px rgba(0,0,0,.4)}
-.doc-k{text-align:center;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6B6B70}
-.doc-t{margin:10px 0 0;text-align:center;font-size:22px;line-height:1.3;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
-.doc-d{display:flex;justify-content:space-between;margin:26px 0 6px;padding-bottom:14px;border-bottom:1px solid #EDEDEF;font-size:14px;color:#55595D}
-.doc-s{margin-top:24px}
-.doc-s h3{margin:0 0 10px;font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
-.doc-p{display:grid;grid-template-columns:42px minmax(0,1fr);gap:4px;margin:0 0 8px;font-size:15px;line-height:1.65;color:#2F2F33;text-align:justify;hyphens:auto}
-.doc-p span:first-child{color:#6B6B70;font-variant-numeric:tabular-nums}
-@media (max-width:860px){
-.doc{padding:26px 0 0;border-radius:0;box-shadow:none;background:none}
-.doc-k{font-size:12px}
-.doc-t{font-size:19px}
-.doc-d{flex-direction:column;gap:2px;margin-top:18px;font-size:13px}
-.doc-s h3{font-size:14px}
-.doc-p{grid-template-columns:34px minmax(0,1fr);font-size:14.5px;text-align:left}
-}
+button{font:inherit;color:inherit}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 var(--pad)}
+.eye{font-size:15px;font-weight:600;color:var(--soft)}
+.h2{margin:6px 0 0;font-size:clamp(30px,4.6vw,46px);line-height:1.08;font-weight:600;letter-spacing:-.04em;max-width:22ch}
+.lead{margin:14px 0 0;font-size:17px;line-height:1.6;color:var(--muted);max-width:62ch}
+.sec{padding:64px 0}
+.sec.w{background:#fff}
+.seg{display:inline-flex;gap:2px;margin-top:24px;padding:4px;border-radius:14px;background:rgba(118,118,128,.12)}
+.sec.w .seg{background:#F1F1F3}
+.seg button{height:38px;padding:0 20px;border:0;border-radius:10px;background:transparent;font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.1),0 1px 1px rgba(0,0,0,.04)}
+.sec.w .seg button[aria-pressed=true]{background:#111;color:#fff;box-shadow:none}
+.go{width:44px;height:44px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;flex:none;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+:focus-visible{outline:2px solid #111;outline-offset:3px}
+@media(min-width:760px){:root{--pad:40px}.sec{padding:104px 0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<template id="tpl">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mao" viewBox="203 205 548 544"><path d="M632.8 741.6C659.7 735.4 674.8 725.3 696.2 698.8C708.5 683.7 726.4 645.6 723.1 641.6C721.4 639.6 717.0 639.6 712.2 641.6C692.7 650.0 661.1 657.0 634.3 659.0C614.6 660.4 584.8 657.6 559.5 651.9C516.0 642.2 490.0 633.4 483.4 626.3C480.4 623.1 480.4 619.6 482.9 597.7C484.1 586.6 485.1 581.6 486.1 580.9C486.9 580.4 500.4 580.2 519.0 580.6C549.0 581.1 562.1 581.6 609.2 584.1C624.1 584.9 634.8 584.9 647.2 584.1C705.2 580.5 729.5 566.7 742.2 530.1C748.6 511.7 746.6 508.0 727.9 503.8C721.6 502.3 714.0 500.9 711.0 500.5C693.9 498.7 640.7 496.9 576.0 495.9C535.6 495.4 501.1 494.7 499.3 494.4C493.2 493.5 493.0 492.9 493.0 471.5C493.0 447.8 491.6 449.5 511.5 448.6C525.3 447.9 553.2 445.7 563.3 444.4C594.1 440.6 608.5 429.7 609.8 409.4C610.4 400.6 608.0 394.7 600.3 385.4C591.9 375.4 596.0 376.0 534.8 376.0C474.2 376.0 478.6 376.6 475.1 367.2C472.1 359.3 466.4 351.9 461.8 350.2C452.8 346.7 446.3 351.7 434.1 371.3C430.1 377.7 425.9 383.5 424.7 384.2C423.5 384.8 418.0 385.9 412.5 386.6C407.0 387.3 394.9 388.8 385.5 389.9C376.1 391.1 367.9 392.2 367.2 392.5C366.5 392.7 358.8 393.9 350.1 395.0C323.6 398.4 315.5 401.3 303.3 411.7C295.9 418.0 292.0 424.2 292.0 429.6C292.0 439.6 300.8 453.7 310.9 459.7C329.6 470.9 355.0 473.1 390.5 466.5C420.3 461.0 419.5 460.6 418.7 479.0C418.1 492.6 417.7 494.5 415.2 495.5C413.6 496.2 390.7 497.4 334.5 499.9C302.8 501.3 294.2 503.2 258.5 516.8C223.8 530.1 205.5 548.3 210.0 565.1C212.0 572.6 224.1 583.0 239.5 590.5C244.5 592.9 244.7 592.9 253.0 591.5C308.4 582.1 331.2 580.0 382.6 580.0C409.1 580.0 416.0 580.3 417.5 581.4C419.2 582.6 419.4 584.5 419.7 601.6C420.1 630.8 420.8 639.7 423.5 650.9C429.2 674.4 441.0 689.2 469.3 708.4C490.6 722.8 509.3 729.8 544.5 736.5C587.7 744.6 612.9 746.1 632.8 741.6ZM382.0 350.5C419.5 345.0 489.8 324.5 537.0 305.4C552.2 299.2 574.8 285.3 591.5 271.8C613.4 254.2 619.4 231.7 605.2 220.0C603.1 218.3 597.9 215.6 593.5 213.9C586.1 211.0 584.8 210.8 576.0 211.2C566.9 211.6 564.5 212.3 524.5 225.8C483.5 239.5 460.3 247.0 441.0 252.5C435.8 254.0 429.4 255.9 426.9 256.7C407.8 262.5 358.1 273.0 349.8 273.0C345.6 273.0 338.5 269.7 337.2 267.3C336.6 266.3 335.9 263.8 335.5 261.7C332.8 247.7 320.6 249.5 308.3 265.6C296.1 281.6 293.0 292.1 295.0 310.7C297.5 333.6 308.7 346.3 330.8 351.1C341.1 353.4 364.5 353.1 382.0 350.5Z"/></symbol></svg>
 
-<!-- =================== ПК =================== -->
-<div class="shell desk" style="height: 100vh; min-height: 860px; background: linear-gradient(165deg, #D9E8E6 0%, #E6EDEF 40%, #F1F2F3 100%); padding: 20px 28px 28px; box-sizing: border-box; font-variant-numeric: tabular-nums; display: flex; flex-direction: column; gap: 16px">
+<style>
+.hdr{position:fixed;z-index:50;top:0;left:0;right:0;transition:background .3s,box-shadow .3s}
+.hdr.solid{background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-size:18px;font-weight:700;letter-spacing:-.03em}
+.links{display:none;align-items:center;gap:4px}
+.links a{padding:10px 14px;font-size:15px;font-weight:500;color:var(--muted);border-radius:20px}
+.links a:hover{color:var(--ink)}
+.right{display:flex;align-items:center;gap:6px}
+.login{height:40px;padding:0 18px;border-radius:20px;background:#fff;display:inline-flex;align-items:center;font-size:14px;font-weight:600;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.burger{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;margin-right:-10px;cursor:pointer}
+.sheet{position:fixed;z-index:49;inset:64px 0 0;background:#fff;padding:12px var(--pad) 40px;display:none}
+.sheet.open{display:block}
+.sheet a{display:block;padding:14px 0;border-bottom:1px solid #F0F0F2;font-size:24px;font-weight:600;letter-spacing:-.03em}
+.sheet a.sm{border:0;margin-top:14px;font-size:17px;font-weight:500;color:var(--muted)}
+@media(min-width:900px){.links{display:flex}.burger{display:none}.hdr .wrap{height:76px}.brand{font-size:21px}}
+</style>
+<header class="hdr" id="hdr"><div class="wrap">
+<a class="brand" href="#top">Maomao School</a>
+<nav class="links" aria-label="Разделы"><a href="#adm">Поступление</a><a href="#learn">Обучение</a><a href="#about">О нас</a><a href="#faq">Вопросы</a></nav>
+<div class="right"><a class="login" href="/class/">Войти</a><button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round"><path id="bpath" d="M4 8h16M4 16h16"/></svg></button></div>
+</div></header>
+<nav class="sheet" id="sheet" aria-label="Меню"><a href="#adm">Поступление</a><a href="#learn">Обучение</a><a href="#about">О нас</a><a href="#faq">Вопросы</a><a class="sm" href="/class/">Войти в кабинет</a></nav>
 
-<header style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; width: 100%; height: 52px">
-<button type="button" onClick="{{goHome}}" style="justify-self: start; display: flex; align-items: center; gap: 12px; border: 0; background: transparent; padding: 0 4px; font: 700 22px Inter, sans-serif; letter-spacing: -0.03em; color: #111111; cursor: pointer"><img src="favicon.svg" alt="" width="30" height="30" style="border-radius: 9px">Maomao School</button>
-<span></span>
-<a href="/class/" class="login" style="justify-self: end; display: inline-flex; align-items: center; height: 44px; padding: 0 22px; border-radius: 22px; background: #FFFFFF; color: #111111; font-size: 14px; font-weight: 600; box-shadow: 0 4px 14px -8px rgba(0,0,0,.25)">Войти в кабинет</a>
-</header>
-
-<main style="flex: 1; width: 100%; background: #FFFFFF; border-radius: 28px; padding: 36px 36px 32px; box-sizing: border-box; display: flex; flex-direction: column; box-shadow: 0 30px 80px -50px rgba(0,0,0,.35); min-height: 0">
-
-<sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
-<div class="scr" style="flex: 1; display: flex; flex-direction: column; gap: 32px">
-<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px 0 20px">
-<h1 class="hero-h" style="margin: 0; font-size: 68px; line-height: 1.03; letter-spacing: -0.045em; font-weight: 600">Не только китайский.<br>Ваше будущее в&nbsp;Азии.</h1>
-<p class="hero-p" style="margin: 26px 0 0; max-width: 640px; font-size: 19px; line-height: 1.5; color: #55595D">Специализируемся на китайском для поступления: готовим к HSK и TOCFL и ведём до зачисления в университеты Китая и Тайваня.</p>
-</div>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px">
-<sc-for list="{{tiles}}" as="t" hint-placeholder-count="4">
-<button type="button" class="card" onClick="{{t.go}}" style="border: 0; cursor: pointer; text-align: left; background: {{t.bg}}; border-radius: 24px; padding: 30px; min-height: 240px; display: flex; flex-direction: column; justify-content: space-between; color: #111111; font-family: Inter, sans-serif">
-<span style="display: flex; flex-direction: column; gap: 8px"><b style="font-size: 34px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1">{{t.name}}</b><span style="font-size: 16px; line-height: 1.45; color: #45454A; max-width: 340px">{{t.sub}}</span></span>
-<span style="display: flex; justify-content: space-between; align-items: center; width: 100%"><span style="font-size: 18px; font-weight: 600">{{t.price}}</span><span class="ar" style="width: 48px; height: 48px; border-radius: 50%; background: #FFFFFF; display: grid; place-items: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-</button>
-</sc-for>
-</div>
-</div>
-</sc-if>
-
-<sc-if value="{{isAdm}}" hint-placeholder-val="{{ false }}">
-<div class="scr" style="flex: 1; display: flex; flex-direction: column; gap: 26px">
-<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap"><button type="button" onClick="{{goHome}}" aria-label="На главную" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: #F2F2F3; cursor: pointer; display: grid; place-items: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div style="display: flex; flex-direction: column; gap: 2px"><h1 style="margin: 0; font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em">Поступление</h1><span style="font-size: 15px; color: #6B6B70">Языковые курсы, бакалавриат и магистратура</span></div><div style="margin-left: auto; display: flex; gap: 6px"><sc-for list="{{countries}}" as="c" hint-placeholder-count="2"><button type="button" class="{{c.cls}}" onClick="{{c.pick}}" style="height: 38px; padding: 0 18px; border: 0; border-radius: 19px; font: 500 14px Inter, sans-serif; background: {{c.bg}}; color: {{c.fg}}; cursor: pointer">{{c.name}}</button></sc-for></div></div>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; flex: 1">
-<sc-for list="{{admission}}" as="p" hint-placeholder-count="3">
-<div style="background: {{p.bg}}; border-radius: 24px; padding: 30px; display: flex; flex-direction: column; box-sizing: border-box">
-<span style="font-size: 15px; color: #45454A">{{p.tag}}</span>
-<b style="font-size: 28px; font-weight: 600; letter-spacing: -0.02em; margin-top: 4px">{{p.name}}</b>
-<span style="margin-top: 18px; font-size: 40px; font-weight: 600; letter-spacing: -0.03em; white-space: nowrap">{{p.price}}</span>
-<span style="display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; color: #45454A; flex-wrap: wrap"><span style="height: 24px; padding: 0 9px; border-radius: 12px; background: #FFFFFF; color: #111111; font-weight: 600; display: inline-flex; align-items: center">−10%</span>ученикам школы — {{p.stud}}</span>
-<div style="display: flex; flex-direction: column; gap: 12px; margin: 24px 0 26px">
-<sc-for list="{{p.items}}" as="it" hint-placeholder-count="4"><div style="display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 12px; align-items: start; font-size: 16px; line-height: 1.45"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="margin-top: 3px"><circle cx="12" cy="12" r="10" fill="#FFFFFF"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{it}}</span></div></sc-for>
-</div>
-<a class="pick" href="https://t.me/jesuscurse" target="_blank" rel="noopener" style="margin-top: auto; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 26px; background: #FFFFFF; color: #111111; font: 600 15px Inter, sans-serif">Выбрать</a>
-</div>
-</sc-for>
-</div>
-</div>
-</sc-if>
-
-<sc-if value="{{isLearn}}" hint-placeholder-val="{{ false }}">
-<div class="scr" style="flex: 1; display: flex; flex-direction: column; gap: 26px">
-<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap"><button type="button" onClick="{{goHome}}" aria-label="На главную" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: #F2F2F3; cursor: pointer; display: grid; place-items: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div style="display: flex; flex-direction: column; gap: 2px"><h1 style="margin: 0; font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em">Обучение</h1><span style="font-size: 15px; color: #6B6B70">Индивидуальные онлайн-уроки по 60 минут</span></div></div>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; flex: 1">
-<sc-for list="{{lessons}}" as="l" hint-placeholder-count="4">
-<div style="background: {{l.bg}}; border-radius: 24px; padding: 30px; display: flex; flex-direction: column; box-sizing: border-box">
-<b style="font-size: 40px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1">{{l.name}}</b>
-<span style="font-size: 18px; color: #45454A; margin-top: 6px">{{l.term}}</span>
-<span style="margin-top: auto; display: flex; align-items: center; gap: 10px; min-height: 28px"><s style="font-size: 20px; color: #6B6B70; white-space: nowrap">{{l.old}}</s><sc-if value="{{l.off}}" hint-placeholder-val="{{ false }}"><span style="height: 26px; padding: 0 10px; border-radius: 13px; background: #FFFFFF; color: #111111; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center">{{l.off}}</span></sc-if></span><span style="font-size: 52px; font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; white-space: nowrap">{{l.price}}</span>
-<span style="font-size: 17px; color: #45454A; margin: 4px 0 24px">{{l.per}}</span>
-<a class="pick" href="https://t.me/jesuscurse" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 26px; background: #FFFFFF; color: #111111; font: 600 15px Inter, sans-serif">Выбрать</a>
-</div>
-</sc-for>
-</div>
-</div>
-</sc-if>
-
-<sc-if value="{{isAbout}}" hint-placeholder-val="{{ false }}">
-<div class="scr" style="flex: 1; display: flex; flex-direction: column; gap: 26px">
-<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap"><button type="button" onClick="{{goHome}}" aria-label="На главную" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: #F2F2F3; cursor: pointer; display: grid; place-items: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div style="display: flex; flex-direction: column; gap: 2px"><h1 style="margin: 0; font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em">О нас</h1><span style="font-size: 15px; color: #6B6B70">Онлайн-школа китайского языка</span></div></div>
-<div style="display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 14px; flex: 1">
-<div style="background: linear-gradient(165deg, #E3EEEC 0%, #EDF1F2 50%, #F5F5F6 100%); border-radius: 24px; padding: 36px; display: flex; flex-direction: column">
-<p style="margin: 0; font-size: 30px; line-height: 1.25; font-weight: 600; letter-spacing: -0.02em; max-width: 620px">{{aboutLead}}</p>
-<p style="margin: 18px 0 0; font-size: 17px; line-height: 1.6; color: #45454A; max-width: 600px">{{aboutText}}</p>
-<div style="margin-top: auto; padding-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
-<sc-for list="{{facts}}" as="f" hint-placeholder-count="3"><div style="background: #FFFFFF; border-radius: 18px; padding: 18px 20px"><b style="display: block; font-size: 30px; font-weight: 600; letter-spacing: -0.03em">{{f.v}}</b><span style="font-size: 14px; color: #55595D">{{f.k}}</span></div></sc-for>
-</div>
-</div>
-<div style="display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 10px">
-<sc-for list="{{values}}" as="v" hint-placeholder-count="4"><div style="background: {{v.bg}}; border-radius: 20px; padding: 20px 24px; display: flex; flex-direction: column; justify-content: center; gap: 4px"><b style="font-size: 19px; font-weight: 600">{{v.t}}</b><span style="font-size: 15px; line-height: 1.5; color: #45454A">{{v.d}}</span></div></sc-for>
-</div>
-</div>
-</div>
-</sc-if>
-
-<sc-if value="{{isFaq}}" hint-placeholder-val="{{ false }}">
-<div class="scr" style="flex: 1; display: flex; flex-direction: column; gap: 22px; min-height: 0">
-<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap"><button type="button" onClick="{{goHome}}" aria-label="На главную" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: #F2F2F3; cursor: pointer; display: grid; place-items: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div style="display: flex; flex-direction: column; gap: 2px"><h1 style="margin: 0; font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em">Вопросы</h1><span style="font-size: 15px; color: #6B6B70">Коротко о главном</span></div><div style="margin-left: auto; display: flex; gap: 6px"><sc-for list="{{topics}}" as="c" hint-placeholder-count="3"><button type="button" class="{{c.cls}}" onClick="{{c.pick}}" style="height: 38px; padding: 0 18px; border: 0; border-radius: 19px; font: 500 14px Inter, sans-serif; background: {{c.bg}}; color: {{c.fg}}; cursor: pointer">{{c.name}}</button></sc-for></div></div>
-<div style="display: flex; flex-direction: column; overflow-y: auto; min-height: 0">
-<sc-for list="{{faq}}" as="q" hint-placeholder-count="4">
-<div style="border-bottom: 1px solid #EDEDEF; padding: 4px 0">
-<button type="button" class="qa" onClick="{{q.toggle}}" aria-expanded="{{q.open}}" style="width: 100%; display: flex; align-items: center; min-height: 58px; padding: 12px 14px; border: 0; border-radius: 14px; background: {{q.bg}}; font: {{q.fw}} 17px Inter, sans-serif; color: #111111; cursor: pointer; text-align: left">{{q.q}}</button>
-<sc-if value="{{q.open}}" hint-placeholder-val="{{ false }}"><p class="scr" style="margin: 0; padding: 8px 14px 22px; font-size: 16px; line-height: 1.65; color: #45454A; max-width: 860px">{{q.a}}</p></sc-if>
-</div>
-</sc-for>
-</div>
-</div>
-</sc-if>
-
-<sc-if value="{{isDocs}}" hint-placeholder-val="{{ false }}">
-<div class="scr" style="flex: 1; display: flex; flex-direction: column; gap: 22px; min-height: 0">
-<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap"><button type="button" onClick="{{goHome}}" aria-label="На главную" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: #F2F2F3; cursor: pointer; display: grid; place-items: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div style="display: flex; flex-direction: column; gap: 2px"><h1 style="margin: 0; font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em">{{doc.short}}</h1><span style="font-size: 15px; color: #6B6B70">Правовая информация</span></div></div>
-<div class="docbox" style="flex: 1; min-height: 0; overflow-y: auto; background: #F5F5F6; border-radius: 24px; padding: 28px">
-<article class="doc">
-<div class="doc-k">{{doc.kind}}</div>
-<h2 class="doc-t">{{doc.title}}</h2>
-<div class="doc-d"><span>Maomao School</span><span>Редакция от 2 декабря 2026 г.</span></div>
-<sc-for list="{{doc.parts}}" as="d" hint-placeholder-count="3"><section class="doc-s"><h3>{{d.h}}</h3><sc-for list="{{d.p}}" as="x" hint-placeholder-count="2"><p class="doc-p"><span>{{x.n}}</span><span>{{x.t}}</span></p></sc-for></section></sc-for>
-</article>
-</div>
-</div>
-</sc-if>
-
-</main>
-<footer style="display: flex; justify-content: space-between; align-items: center; padding: 0 6px; font-size: 13px; color: #6B6B70"><span>© 2026 Maomao School</span><span style="display: flex; gap: 22px"><button type="button" onClick="{{goOffer}}" style="border: 0; background: none; padding: 0; font: 500 13px Inter, sans-serif; color: #45454A; cursor: pointer">Публичная оферта</button><button type="button" onClick="{{goPriv}}" style="border: 0; background: none; padding: 0; font: 500 13px Inter, sans-serif; color: #45454A; cursor: pointer">Персональные данные</button></span></footer>
-</div>
-
-<!-- =================== ТЕЛЕФОН =================== -->
-<div class="mob">
-<div class="m-top"><button type="button" class="m-logo" onClick="{{goHome}}"><i><b></b><b></b><b></b><b></b></i>Maomao School</button><a class="m-login" href="/class/">Войти</a></div>
-
-<sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
-<div class="m-page scr">
-<div class="m-hero"><h1>Не только китайский. <span>Ваше будущее в&nbsp;Азии.</span></h1><p>Готовим к HSK и TOCFL и ведём до зачисления в университеты Китая и Тайваня.</p></div>
-<div class="m-grid">
-<sc-for list="{{mtiles}}" as="t" hint-placeholder-count="4"><button type="button" class="m-tile {{t.cls}}" onClick="{{t.go}}" style="background: {{t.bg}}"><span class="chip">{{t.chip}}</span><span><b>{{t.name}}</b><small>{{t.msub}}</small></span><span class="m-arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></button></sc-for>
-</div>
-</div>
-</sc-if>
-
-<sc-if value="{{isAdm}}" hint-placeholder-val="{{ false }}">
-<div class="m-page scr">
-<h1 class="m-h1">Поступление</h1>
-<p class="m-sub">Языковые курсы, бакалавриат и магистратура</p>
-<div class="m-chips"><sc-for list="{{countries}}" as="c" hint-placeholder-count="2"><button type="button" onClick="{{c.pick}}" style="background: {{c.bg}}; color: {{c.fg}}">{{c.name}}</button></sc-for></div>
-<sc-for list="{{admission}}" as="p" hint-placeholder-count="3">
-<div class="m-pk">
-<div class="m-pk-top"><span class="m-pk-tag" style="background: {{p.bg}}">{{p.tag}}</span></div>
-<b class="m-pk-name">{{p.name}}</b>
-<div class="m-pk-price"><b>{{p.price}}</b></div>
-<div class="m-pk-st">Ученикам школы −10% — {{p.stud}}</div>
-<ul class="m-list"><sc-for list="{{p.items}}" as="it" hint-placeholder-count="3"><li><i style="background: {{p.bg}}"><svg width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="#111111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>{{it}}</span></li></sc-for></ul>
-<a class="m-btn" href="https://t.me/jesuscurse" target="_blank" rel="noopener">Выбрать</a>
-</div>
-</sc-for>
-</div>
-</sc-if>
-
-<sc-if value="{{isLearn}}" hint-placeholder-val="{{ false }}">
-<div class="m-page scr">
-<h1 class="m-h1">Обучение</h1>
-<p class="m-sub">Индивидуальные онлайн-уроки по 60 минут</p>
-<div class="m-ls">
-<sc-for list="{{lessons}}" as="l" hint-placeholder-count="4"><a class="m-l" href="https://t.me/jesuscurse" target="_blank" rel="noopener" style="background: {{l.bg}}"><span class="chip">{{l.term}}</span><b>{{l.name}}</b><span class="m-l-p"><sc-if value="{{l.off}}" hint-placeholder-val="{{ false }}"><em><s>{{l.old}}</s> · {{l.off}}</em></sc-if><strong>{{l.price}}</strong><span>{{l.per}}</span></span></a></sc-for>
-</div>
-<p class="m-note">Чем больше пакет, тем дешевле урок. Нажмите на пакет, чтобы записаться.</p>
-</div>
-</sc-if>
-
-<sc-if value="{{isAbout}}" hint-placeholder-val="{{ false }}">
-<div class="m-page scr">
-<h1 class="m-h1">О нас</h1>
-<div class="m-card"><p class="m-lead">{{aboutLead}}</p><p class="m-text">{{aboutText}}</p></div>
-<div class="m-facts"><sc-for list="{{facts}}" as="f" hint-placeholder-count="3"><div class="m-fact"><b>{{f.v}}</b><span>{{f.k}}</span></div></sc-for></div>
-<div class="m-vals"><sc-for list="{{values}}" as="v" hint-placeholder-count="4"><div class="m-val" style="background: {{v.bg}}"><b>{{v.t}}</b><span>{{v.d}}</span></div></sc-for></div>
-</div>
-</sc-if>
-
-<sc-if value="{{isFaq}}" hint-placeholder-val="{{ false }}">
-<div class="m-page scr">
-<h1 class="m-h1">Вопросы</h1>
-<div class="m-chips"><sc-for list="{{topics}}" as="c" hint-placeholder-count="3"><button type="button" onClick="{{c.pick}}" style="background: {{c.bg}}; color: {{c.fg}}">{{c.name}}</button></sc-for></div>
-<div class="m-faq"><sc-for list="{{faq}}" as="q" hint-placeholder-count="4"><div class="m-q {{q.cls}}"><button type="button" onClick="{{q.toggle}}" aria-expanded="{{q.open}}" style="font-weight: {{q.fw}}">{{q.q}}<i>{{q.sign}}</i></button><sc-if value="{{q.open}}" hint-placeholder-val="{{ false }}"><p>{{q.a}}</p></sc-if></div></sc-for></div>
-</div>
-</sc-if>
-
-<sc-if value="{{isDocs}}" hint-placeholder-val="{{ false }}">
-<div class="m-page scr">
-<h1 class="m-h1">{{doc.short}}</h1>
-<article class="doc m-doc">
-<div class="doc-k">{{doc.kind}}</div>
-<h2 class="doc-t">{{doc.title}}</h2>
-<div class="doc-d"><span>Maomao School</span><span>Редакция от 2 декабря 2026 г.</span></div>
-<sc-for list="{{doc.parts}}" as="d" hint-placeholder-count="3"><section class="doc-s"><h3>{{d.h}}</h3><sc-for list="{{d.p}}" as="x" hint-placeholder-count="2"><p class="doc-p"><span>{{x.n}}</span><span>{{x.t}}</span></p></sc-for></section></sc-for>
-</article>
-</div>
-</sc-if>
-
-<div class="m-page"><footer class="m-foot"><nav><button type="button" onClick="{{goOffer}}">Публичная оферта</button><button type="button" onClick="{{goPriv}}">Персональные данные</button></nav><span>© 2026 Maomao School</span></footer></div>
-
-<div class="m-fade"></div>
-<nav class="m-tab" aria-label="Разделы"><sc-for list="{{mtabs}}" as="m" hint-placeholder-count="4"><button type="button" onClick="{{m.pick}}" style="background: {{m.bg}}; color: {{m.fg}}">{{m.name}}</button></sc-for></nav>
-</div>
-
-</template>
-<div id="app"></div>
-<script>
-
-class DCLogic{constructor(p){this.props=p||{};this.state={}}setState(o){Object.assign(this.state,o);render()}}
-const TPL=document.getElementById('tpl');let comp;
-const get=(sc,p)=>p.trim().split('.').reduce((o,k)=>o==null?o:o[k],sc);
-const sub=(str,sc)=>{const m=str.match(/^\{\{([^}]+)\}\}$/);if(m){const v=get(sc,m[1]);return v}return str.replace(/\{\{([^}]+)\}\}/g,(_,p)=>{const v=get(sc,p);return v==null?'':v})};
-function build(node,sc,out){
-  for(const n of node.childNodes){
-    if(n.nodeType===3){out.appendChild(document.createTextNode(String(sub(n.textContent,sc)??'')));continue}
-    if(n.nodeType!==1)continue;
-    const tag=n.tagName.toLowerCase();
-    if(tag==='sc-if'){if(sub(n.getAttribute('value'),sc))build(n,sc,out);continue}
-    if(tag==='sc-for'){const list=sub(n.getAttribute('list'),sc)||[];const as=n.getAttribute('as');list.forEach(it=>build(n,Object.assign(Object.create(sc),{[as]:it}),out));continue}
-    const el=document.createElementNS(n.namespaceURI,n.localName);
-    for(const a of n.attributes){
-      if(/^on[A-Z]/.test(a.name)||/^on/.test(a.name)&&a.value.includes('{{')){const f=sub(a.value,sc);if(typeof f==='function')el.addEventListener('click',f);continue}
-      const v=sub(a.value,sc);if(v===false||v==null)continue;el.setAttribute(a.name,v===true?'true':v)}
-    build(n,sc,el);out.appendChild(el)}
+<div id="home">
+<style>
+.hero{position:relative;overflow:hidden;background:linear-gradient(170deg,#D9E8E6 0%,#E3ECEC 45%,#EEF1F2 100%)}
+.field{position:relative;height:250px;margin-top:64px;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 36px,#000 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 36px,#000 100%)}
+.rows{position:absolute;inset:-40px -20%;display:flex;flex-direction:column;gap:18px;transform:rotate(-8deg);pointer-events:none}
+.row{display:flex;width:max-content;animation:run linear infinite;will-change:transform}
+.row svg{width:58px;height:58px;margin-right:26px;flex:none}
+@keyframes run{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+.field::after{content:"";position:absolute;inset:auto 0 0;height:110px;background:linear-gradient(to bottom,rgba(238,241,242,0),#EAEFF0)}
+.intro{position:relative;padding:8px 0 40px;background:#EAEFF0}
+.h1{margin:0;font-size:clamp(38px,10.5vw,80px);line-height:1.03;font-weight:600;letter-spacing:-.05em;max-width:14ch}
+.sub{margin:16px 0 0;font-size:17px;line-height:1.55;color:var(--muted);max-width:38ch}
+.paths{display:grid;grid-template-columns:1fr;gap:12px;margin-top:30px}
+.path{display:flex;align-items:stretch;justify-content:space-between;gap:16px;border-radius:28px;padding:22px;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s}
+.path:hover{transform:translateY(-3px);box-shadow:0 26px 50px -34px rgba(0,0,0,.4)}
+.path:hover .go{transform:translateX(3px)}
+.pt b{display:block;font-size:26px;line-height:1.12;font-weight:600;letter-spacing:-.03em}
+.pt span{display:block;margin-top:6px;font-size:15px;line-height:1.45;color:#45454A}
+.pt{display:flex;flex-direction:column}
+.pt em{display:block;margin-top:auto;padding-top:14px;font-style:normal;font-size:16px;font-weight:600}
+.path .go{align-self:flex-end}
+@media(min-width:900px){
+ .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end}
+ .field{position:absolute;inset:0;height:auto;margin-top:0;-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 70px,#000 170px);mask-image:linear-gradient(to bottom,transparent 0,transparent 70px,#000 170px)}
+ .field::after{inset:0;height:auto;background:linear-gradient(90deg,#E6EDEE 0%,rgba(230,237,238,.97) 42%,rgba(230,237,238,.55) 62%,rgba(230,237,238,0) 82%)}
+ .rows{gap:30px}.row svg{width:90px;height:90px;margin-right:44px}
+ .intro{background:none;padding:140px 0 72px}
+ .sub{font-size:20px}
+ .paths{grid-template-columns:1fr 1fr;gap:16px;margin-top:48px}
+ .path{min-height:200px;padding:30px;border-radius:32px}
+ .pt b{font-size:36px}
 }
-function render(){const root=document.getElementById('app');const f=document.createDocumentFragment();build(TPL.content,comp.renderVals(),f);root.replaceChildren(f)}
+</style>
+<section class="hero" id="top">
+<div class="field" aria-hidden="true"><div class="rows" id="rows"></div></div>
+<div class="intro"><div class="wrap">
+<h1 class="h1">Не только китайский. Ваше будущее в&nbsp;Азии.</h1>
+<p class="sub">Готовим к HSK и TOCFL и ведём до зачисления в университеты Китая и Тайваня.</p>
+<div class="paths">
+<a class="path" href="#adm" style="background:var(--lav)"><span class="pt"><b>Поступление</b><span>Университеты Китая и Тайваня — от выбора программы до зачисления</span><em>от 34&nbsp;500&nbsp;₽</em></span><span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+<a class="path" href="#learn" style="background:var(--mint)"><span class="pt"><b>Обучение</b><span>Индивидуальные уроки онлайн, от нуля до HSK 6</span><em>от 1&nbsp;530&nbsp;₽ за урок</em></span><span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+</div>
+</div></div>
+</section>
 
+<style>
+.cards{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}
+.pk{display:flex;flex-direction:column;border-radius:28px;padding:22px}
+.tag{align-self:flex-start;display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:14px;background:#fff;font-size:13px;font-weight:500;color:#45454A}
+.pk h3{margin:14px 0 0;font-size:24px;line-height:1.15;font-weight:600;letter-spacing:-.025em}
+.price{margin-top:8px;font-size:32px;font-weight:600;letter-spacing:-.035em;white-space:nowrap}
+.note{margin-top:4px;font-size:14px;color:#45454A}
+.inc{list-style:none;margin:18px 0 22px;padding:16px 0 0;border-top:1px solid rgba(0,0,0,.08);display:flex;flex-direction:column;gap:10px}
+.inc li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;font-size:15.5px;line-height:1.45}
+.inc svg{margin-top:3px}
+.btn{margin-top:auto;display:flex;align-items:center;justify-content:center;height:50px;border-radius:25px;background:#fff;font-size:15px;font-weight:600;transition:background .2s,color .2s}
+.btn:hover{background:#111;color:#fff}
+.hint{margin:16px 0 0;font-size:14px;color:var(--soft)}
+@media(min-width:760px){.cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.cards.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.pk{padding:28px}}
+@media(min-width:1040px){.cards.c4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ln .old{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:22px;min-height:48px;font-size:14px;color:var(--soft)}
+.ln .old s{white-space:nowrap}
+.ln .old span{height:24px;padding:0 9px;border-radius:12px;background:#fff;color:#111;font-weight:600;display:inline-flex;align-items:center}
+.ln .price{margin-top:2px}
+.ln .per{font-size:14px;color:#45454A;margin:2px 0 20px}
+@media(max-width:759px){
+ .cards.c4{grid-template-columns:1fr 1fr;gap:10px}
+ .ln{padding:16px;border-radius:24px}
+ .ln .tag{height:24px;padding:0 9px;font-size:12px}
+ .ln h3{margin-top:12px;font-size:20px}
+ .ln .old{min-height:0;padding-top:16px;font-size:12.5px;gap:6px}
+ .ln .old:empty{padding-top:0}
+ .ln .old span{height:20px;padding:0 7px;font-size:11.5px}
+ .ln .price{font-size:22px;margin-top:auto}
+ .ln .old:not(:empty)+.price{margin-top:2px}
+ .ln .per{font-size:12.5px;margin:1px 0 14px}
+ .ln .btn{height:42px;font-size:14px}
+}
+.ln .btn{margin-top:0}
+</style>
+<section class="sec w" id="adm"><div class="wrap">
+<div class="eye">Поступление</div>
+<h2 class="h2">Университеты Китая и Тайваня</h2>
+<p class="lead">Языковые курсы, бакалавриат и магистратура — от выбора программы до зачисления. Ученикам школы скидка 10%.</p>
+<div class="seg" role="group" aria-label="Страна" id="country"><button aria-pressed="true" data-v="0">Китай</button><button aria-pressed="false" data-v="1">Тайвань</button></div>
+<div class="cards c3" id="admCards"></div>
+</div></section>
+
+<section class="sec" id="learn"><div class="wrap">
+<div class="eye">Обучение</div>
+<h2 class="h2">Индивидуальные уроки онлайн</h2>
+<p class="lead">Один на один с преподавателем, 60 минут. Чем больше пакет, тем дешевле урок.</p>
+<div class="cards c4" id="lnCards"></div>
+</div></section>
+
+<style>
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:32px;border-top:1px solid #ECECEE}
+.fact{padding:20px 10px 0 0}
+.fact+.fact{padding-left:14px;border-left:1px solid #ECECEE}
+.fact b{display:block;font-size:clamp(22px,4vw,40px);font-weight:600;letter-spacing:-.04em;white-space:nowrap}
+.fact span{display:block;margin-top:4px;font-size:13.5px;line-height:1.4;color:var(--soft)}
+.vals{display:grid;grid-template-columns:1fr;gap:10px;margin-top:36px}
+.val{border-radius:24px;padding:20px 22px}
+.val b{display:block;font-size:18px;font-weight:600}
+.val span{display:block;margin-top:4px;font-size:15px;line-height:1.5;color:#45454A}
+@media(min-width:760px){.vals{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.val{padding:26px}}
+@media(min-width:1040px){.vals{grid-template-columns:repeat(4,minmax(0,1fr))}.val{min-height:170px}}
+</style>
+<section class="sec w" id="about"><div class="wrap">
+<div class="eye">О нас</div>
+<h2 class="h2">Язык, экзамены и поступление — в одной школе</h2>
+<p class="lead">Мы работаем онлайн с учениками из разных стран. Программу собираем под цель ученика — разговорный язык, экзамены или учёба в университете, а уроки, задания и материалы хранятся в личном кабинете.</p>
+<div class="facts"><div class="fact"><b>2024</b><span>год основания</span></div><div class="fact"><b>≈&nbsp;50</b><span>вузов-партнёров в Китае и на Тайване</span></div><div class="fact"><b>HSK 1–6</b><span>от нуля до уровня для учёбы в вузе</span></div></div>
+<div class="vals">
+<div class="val" style="background:var(--lav)"><b>Академичность</b><span>Системная программа, проверенная методика и внимательная работа с языком.</span></div>
+<div class="val" style="background:var(--blue)"><b>Индивидуально</b><span>Каждый урок один на один, темп и цели подстраиваем под ученика.</span></div>
+<div class="val" style="background:var(--mint)"><b>Честность</b><span>Называем реальные шансы на поступление и не продаём лишних услуг.</span></div>
+<div class="val" style="background:var(--peach)"><b>Результат</b><span>Сертификат, письмо о зачислении и уверенный китайский к началу учёбы.</span></div>
+</div>
+</div></section>
+
+<style>
+.qs{display:flex;flex-direction:column;gap:8px;margin-top:20px;max-width:880px}
+.q{border-radius:22px;background:#fff}
+.q button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:62px;padding:16px 18px 16px 22px;border:0;background:none;text-align:left;font-size:16.5px;line-height:1.4;font-weight:500;cursor:pointer}
+.q i{font-style:normal;flex:none;width:32px;height:32px;border-radius:50%;background:#F2F2F3;display:grid;place-items:center;font-size:18px;line-height:1;transition:background .2s,color .2s}
+.q.open button{font-weight:600}
+.q.open i{background:#111;color:#fff}
+.q p{margin:0;padding:0 22px 20px;font-size:15.5px;line-height:1.65;color:var(--muted)}
+</style>
+<section class="sec" id="faq"><div class="wrap">
+<div class="eye">Вопросы</div>
+<h2 class="h2">Коротко о главном</h2>
+<div class="seg" role="group" aria-label="Тема" id="topics"><button aria-pressed="true" data-v="0">Китай</button><button aria-pressed="false" data-v="1">Тайвань</button><button aria-pressed="false" data-v="2">Обучение</button></div>
+<div class="qs" id="qs"></div>
+</div></section>
+</div>
+
+<style>
+.docv{padding:96px 0 56px;background:#fff;min-height:70vh}
+.back{display:inline-flex;align-items:center;gap:6px;padding:8px 0;font-size:16px;font-weight:500;color:var(--muted)}
+.doc{max-width:760px;margin-top:18px}
+.doc-k{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.doc h1{margin:8px 0 0;font-size:clamp(24px,3.4vw,32px);line-height:1.2;font-weight:600;letter-spacing:-.02em}
+.doc-d{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin:18px 0 0;padding-bottom:14px;border-bottom:1px solid #EDEDEF;font-size:14px;color:var(--soft)}
+.doc h2{margin:28px 0 10px;font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.doc p{display:grid;grid-template-columns:40px minmax(0,1fr);margin:0 0 8px;font-size:15.5px;line-height:1.65;color:#2F2F33}
+.doc p span:first-child{color:var(--soft);font-variant-numeric:tabular-nums}
+</style>
+<section class="docv" id="docv" hidden><div class="wrap">
+<a class="back" href="#top">‹ На главную</a>
+<article class="doc" id="doc"></article>
+</div></section>
+
+<style>
+footer{background:var(--bg);border-top:1px solid var(--line);padding:26px 0 calc(34px + env(safe-area-inset-bottom));font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 22px;color:#45454A}
+</style>
+<footer><div class="wrap"><span>© 2026 Maomao School</span><nav><a href="#offer">Публичная оферта</a><a href="#privacy">Персональные данные</a></nav></div></footer>
+
+<script>
+{
 const FAQ = [
   [['Когда начинать подготовку?', 'Оптимально — за 9–12 месяцев до начала учёбы. Основной набор в китайские университеты проходит на сентябрь, часть программ принимает студентов и в марте. Заявки на стипендию правительства Китая (CSC) обычно принимают с января по март–апрель, а сами университеты закрывают приём к маю–июню. Чем раньше мы начнём, тем больше программ и стипендий останется доступно.'],
    ['Нужно ли знать китайский язык?', 'Для языковых курсов — нет, их можно начать с нуля. Для бакалавриата на китайском языке университеты, как правило, требуют HSK 4, для магистратуры — HSK 4–5 в зависимости от специальности. Есть и программы на английском языке: для них нужен подтверждённый уровень английского. Если сертификата пока нет, подготовим вас к экзамену на наших уроках.'],
@@ -425,61 +307,60 @@ const DOCS = [
   ] }
 ];
 
-class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { s: 0, tw: false, t: 0, q: -1, dc: 0 }; }
-  renderVals() {
-    const { s, tw, t, dc } = this.state, go = i => () => { this.setState({ s: i, q: -1 }); window.scrollTo(0, 0); };
-    const fmt = n => n.toLocaleString('ru-RU') + ' ₽';
-    const LESSON = 1800;
-    const tick = on => ({ on, cls: on ? '' : 'chip', bg: on ? '#111111' : (innerWidth <= 860 ? '#FFFFFF' : '#F2F2F3'), fg: on ? '#FFFFFF' : '#55555A' });
-    const where = tw ? 'на Тайване' : 'в Китае';
-    const D = DOCS[dc];
-    return {
-      isHome: s === 0, isAdm: s === 1, isLearn: s === 2, isAbout: s === 3, isFaq: s === 4, isDocs: s === 6,
-      goHome: go(0), goOffer: () => { this.setState({ s: 6, dc: 0 }); window.scrollTo(0, 0); }, goPriv: () => { this.setState({ s: 6, dc: 1 }); window.scrollTo(0, 0); },
-      mtabs: [['Главная', 0], ['Поступление', 1], ['Обучение', 2], ['Вопросы', 4]].map(([name, k]) => ({ name, bg: s === k ? '#FFFFFF' : 'transparent', fg: s === k ? '#111111' : 'rgba(255,255,255,.72)', pick: go(k) })),
-      mtiles: [
-        { name: 'Поступление', chip: 'Китай и Тайвань', msub: 'От выбора программы до зачисления · от 34\u00a0500\u00a0₽', bg: '#E7E2FB', cls: 'big', go: go(1) },
-        { name: 'Обучение', chip: 'Онлайн', msub: 'от 1\u00a0530\u00a0₽ за урок', bg: '#D8F3E2', cls: '', go: go(2) },
-        { name: 'О нас', chip: 'С 2024 года', msub: 'Школа и ценности', bg: '#FCE9CC', cls: '', go: go(3) },
-        { name: 'Вопросы', chip: '21 ответ', msub: 'Поступление, визы, стипендии и уроки', bg: '#DCEBFB', cls: 'big', go: go(4) }
-      ],
-      tiles: [
-        { name: 'Поступление', sub: 'Университеты Китая и Тайваня — от выбора программы до зачисления', msub: 'Китай и Тайвань · от 34 500 ₽', price: 'от 34 500 ₽', bg: '#E7E2FB', go: go(1) },
-        { name: 'Обучение', sub: 'Индивидуальные уроки китайского онлайн, от нуля до HSK 6', msub: 'Онлайн, один на один · от 1 530 ₽', price: 'от 1 530 ₽ за урок', bg: '#D8F3E2', go: go(2) },
-        { name: 'О нас', sub: 'Подробнее о школе и наших ценностях', msub: '', price: '', bg: '#FCE9CC', go: go(3) },
-        { name: 'Вопросы', sub: 'Поступление, визы, стипендии и уроки', msub: '', price: '', bg: '#DCEBFB', go: go(4) }
-      ],
-      aboutLead: 'Maomao School готовит к учёбе в Китае и на Тайване: язык, экзамены и поступление — в одной школе.',
-      aboutText: 'Мы работаем онлайн с учениками из разных стран. Программу собираем под цель ученика — разговорный язык, экзамены или учёба в университете, а все уроки, задания и материалы хранятся в личном кабинете.',
-      facts: [{ v: '2024', k: 'год основания' }, { v: '≈ 50', k: 'вузов-партнёров в Китае и на Тайване' }, { v: 'HSK 1–6', k: 'от нуля до уровня для учёбы в вузе' }],
-      values: [
-        { t: 'Академичность', d: 'Системная программа, проверенная методика и внимательная работа с языком.', bg: '#E7E2FB' },
-        { t: 'Индивидуально', d: 'Каждый урок — один на один, темп и цели подстраиваем под ученика.', bg: '#DCEBFB' },
-        { t: 'Честность', d: 'Называем реальные шансы на поступление и не продаём лишних услуг.', bg: '#D8F3E2' },
-        { t: 'Результат', d: 'Сертификат, письмо о зачислении и уверенный китайский к началу учёбы.', bg: '#FCE9CC' }
-      ],
-      countries: ['Китай', 'Тайвань'].map((name, i) => ({ name, ...tick((i === 1) === tw), pick: () => this.setState({ tw: i === 1 }) })),
-      topics: ['Китай', 'Тайвань', 'Обучение'].map((name, i) => ({ name, ...tick(t === i), pick: () => this.setState({ t: i, q: -1 }) })),
-      faq: FAQ[t].map(([q, a], i) => ({ q, a, open: this.state.q === i, cls: this.state.q === i ? 'open' : '', sign: this.state.q === i ? '−' : '+', bg: this.state.q === i ? '#F2F2F3' : 'transparent', fw: this.state.q === i ? 600 : 500, toggle: () => this.setState({ q: this.state.q === i ? -1 : i }) })),
-      docTabs: DOCS.map((d, i) => ({ name: d.name, short: d.short, ...tick(dc === i), pick: () => { this.setState({ dc: i }); window.scrollTo(0, 0); } })),
-      doc: { kind: D.kind, title: D.title, short: D.name, parts: D.parts.map(([h, ps], i) => ({ h: (i + 1) + '. ' + h, p: ps.map((x, k) => ({ n: (i + 1) + '.' + (k + 1) + '.', t: x })) })) },
-      admission: [
-        { name: 'Подача', tag: 'Дистанционно', p: 34500, bg: '#FCE9CC', items: ['Консультация и разбор вашего случая', 'Подбор программы и университетов', 'Подготовка и подача документов'] },
-        { name: 'Под ключ', tag: 'Дистанционно', p: 69000, bg: '#E7E2FB', items: ['Всё из «Подачи»', 'Стипендия и переписка с университетом', 'Виза и медосмотр', 'Ведём до зачисления, без выезда'] },
-        { name: 'Личное сопровождение', tag: 'С нашим выездом ' + where, p: 103500, bg: '#D8F3E2', items: ['Всё из «Под ключ»', 'Приезжаем к вам на место', 'Все процедуры проходим вместе с вами', 'Заселение и первые дни на учёбе'] }
-      ].map(x => { const full = Math.round(x.p * (tw ? 1.2 : 1) / 100) * 100; return { name: x.name, tag: x.tag, bg: x.bg, items: x.items, price: fmt(full), stud: fmt(Math.round(full * 0.9 / 100) * 100) }; }),
-      lessons: [
-        { n: 1, name: '1 урок', term: 'Разовое занятие', off: 0, bg: '#FCE9CC' },
-        { n: 4, name: '4 урока', term: 'На месяц', off: 5, bg: '#E7E2FB' },
-        { n: 8, name: '8 уроков', term: 'На месяц', off: 10, bg: '#DCEBFB' },
-        { n: 16, name: '16 уроков', term: 'На 2 месяца', off: 15, bg: '#D8F3E2' }
-      ].map(x => { const per = LESSON * (100 - x.off) / 100; return { name: x.name, term: x.term, bg: x.bg, price: fmt(per * x.n), old: x.off ? fmt(LESSON * x.n) : '', off: x.off ? '−' + x.off + '%' : '', per: x.off ? fmt(per) + ' за урок' : '60 минут' }; })
-    };
-  }
-}
+const TG='https://t.me/jesuscurse';
+const fmt=n=>n.toLocaleString('ru-RU')+' ₽';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CHECK='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-comp=new Component({});render();
+/* иероглифы */
+const cols=['#C9BEF5','#AEE5C3','#B9D6F7','#F8D29E','#FFFFFF'];
+document.getElementById('rows').innerHTML=Array.from({length:12},(_,r)=>{
+  const items=Array.from({length:16},(_,k)=>`<svg style="fill:${cols[(r*2+k)%cols.length]}"><use href="#mao"/></svg>`).join('');
+  return `<div class="row" style="animation-duration:${46+(r%3)*14}s;margin-left:${-(r%2)*50}px">${items}${items}</div>`;
+}).join('');
+
+/* поступление */
+const ADM=[
+ {name:'Подача',tag:'Дистанционно',p:34500,bg:'var(--peach)',items:['Консультация и разбор вашего случая','Подбор программы и университетов','Подготовка и подача документов']},
+ {name:'Под ключ',tag:'Дистанционно',p:69000,bg:'var(--lav)',items:['Всё из «Подачи»','Стипендия и переписка с университетом','Виза и медосмотр','Ведём до зачисления, без выезда']},
+ {name:'Личное сопровождение',tag:'С нашим выездом',p:103500,bg:'var(--mint)',items:['Всё из «Под ключ»','Приезжаем к вам на место','Все процедуры проходим вместе с вами','Заселение и первые дни на учёбе']}
+];
+let tw=0;
+const drawAdm=()=>{document.getElementById('admCards').innerHTML=ADM.map(x=>{
+  const full=Math.round(x.p*(tw?1.2:1)/100)*100, st=Math.round(full*.9/100)*100;
+  return `<div class="pk" style="background:${x.bg}"><span class="tag">${esc(x.tag)}${x.tag==='С нашим выездом'?(tw?' на Тайвань':' в Китай'):''}</span><h3>${esc(x.name)}</h3><div class="price">${fmt(full)}</div><div class="note">Ученикам школы — ${fmt(st)}</div><ul class="inc">${x.items.map(i=>`<li>${CHECK}<span>${esc(i)}</span></li>`).join('')}</ul><a class="btn" href="${TG}" target="_blank" rel="noopener">Выбрать</a></div>`;
+ }).join('')};
+/* обучение */
+const LESSON=1800;
+const LN=[{n:1,name:'1 урок',term:'Разовое занятие',off:0,bg:'var(--peach)'},{n:4,name:'4 урока',term:'На месяц',off:5,bg:'var(--lav)'},{n:8,name:'8 уроков',term:'На месяц',off:10,bg:'var(--blue)'},{n:16,name:'16 уроков',term:'На 2 месяца',off:15,bg:'var(--mint)'}];
+document.getElementById('lnCards').innerHTML=LN.map(x=>{const per=LESSON*(100-x.off)/100;
+  return `<div class="pk ln" style="background:${x.bg}"><span class="tag">${esc(x.term)}</span><h3>${esc(x.name)}</h3><div class="old">${x.off?`<s>${fmt(LESSON*x.n)}</s><span>−${x.off}%</span>`:''}</div><div class="price">${fmt(per*x.n)}</div><div class="per">${x.off?fmt(per)+' за урок':'60 минут'}</div><a class="btn" href="${TG}" target="_blank" rel="noopener">Выбрать</a></div>`}).join('');
+/* вопросы */
+let topic=0,open=-1;
+const drawQ=()=>{document.getElementById('qs').innerHTML=FAQ[topic].map(([q,a],i)=>`<div class="q${i===open?' open':''}"><button aria-expanded="${i===open}" data-i="${i}">${esc(q)}<i>${i===open?'−':'+'}</i></button>${i===open?`<p>${esc(a)}</p>`:''}</div>`).join('')};
+document.getElementById('qs').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i;open=open===i?-1:i;drawQ()});
+const seg=(id,cb)=>document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(+b.dataset.v)});
+seg('country',v=>{tw=v;drawAdm()});
+seg('topics',v=>{topic=v;open=-1;drawQ()});
+drawAdm();drawQ();
+
+/* документы по адресу #offer / #privacy */
+const route=()=>{const h=location.hash, k=h==='#offer'?0:h==='#privacy'?1:-1;
+  document.getElementById('home').hidden=k>=0; document.getElementById('docv').hidden=k<0;
+  if(k>=0){const d=DOCS[k];document.getElementById('doc').innerHTML=`<div class="doc-k">${esc(d.kind)}</div><h1>${esc(d.title)}</h1><div class="doc-d"><span>Maomao School</span><span>Редакция от 2 декабря 2026 г.</span></div>`+d.parts.map(([h2,ps],i)=>`<h2>${i+1}. ${esc(h2)}</h2>`+ps.map((t,j)=>`<p><span>${i+1}.${j+1}.</span><span>${esc(t)}</span></p>`).join('')).join('');scrollTo(0,0)}
+  else if(h&&h!=='#'){const el=document.querySelector(h);if(el)requestAnimationFrame(()=>el.scrollIntoView())}
+  setSolid()};
+addEventListener('hashchange',route);
+
+/* шапка и меню */
+const hdr=document.getElementById('hdr'),sheet=document.getElementById('sheet'),bur=document.getElementById('burger'),bp=document.getElementById('bpath');
+const setSolid=()=>hdr.classList.toggle('solid',scrollY>20||!document.getElementById('docv').hidden||sheet.classList.contains('open'));
+addEventListener('scroll',setSolid,{passive:true});
+const menu=o=>{sheet.classList.toggle('open',o);bur.setAttribute('aria-expanded',o);bp.setAttribute('d',o?'M6 6l12 12M18 6L6 18':'M4 8h16M4 16h16');document.body.style.overflow=o?'hidden':'';setSolid()};
+bur.addEventListener('click',()=>menu(!sheet.classList.contains('open')));
+sheet.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+route();
+}
 </script>
 </body>
 </html>
