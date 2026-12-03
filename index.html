@@ -49,7 +49,7 @@ button{font:inherit;color:inherit}
 .home{position:relative;flex:1;min-height:100svh;display:flex;flex-direction:column;background:linear-gradient(170deg,#D9E8E6 0%,#E3ECEC 45%,#EEF1F2 100%);overflow:hidden}
 .field{position:relative;height:230px;margin-top:64px;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 40px,#000 150px,transparent 230px);mask-image:linear-gradient(to bottom,transparent 0,#000 40px,#000 150px,transparent 230px)}
 .rows{position:absolute;inset:-40px -20%;display:flex;flex-direction:column;gap:18px;transform:rotate(-8deg);pointer-events:none}
-.row{display:flex;width:max-content;animation:run linear infinite;will-change:transform}
+.row{display:flex;width:max-content;animation:run linear infinite;backface-visibility:hidden}
 .row svg{width:56px;height:56px;margin-right:26px;flex:none}
 @keyframes run{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
 .intro{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;padding:4px 0 36px;text-align:center}
@@ -370,7 +370,7 @@ const fmt=n=>n.toLocaleString('ru-RU')+' ₽';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CHECK='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const cols=['#C9BEF5','#AEE5C3','#B9D6F7','#F8D29E','#FFFFFF'];
-document.getElementById('rows').innerHTML=Array.from({length:12},(_,r)=>{const items=Array.from({length:16},(_,k)=>`<svg style="fill:${cols[(r*2+k)%cols.length]}"><use href="#mao"/></svg>`).join('');return `<div class="row" style="animation-duration:${46+(r%3)*14}s;margin-left:${-(r%2)*50}px">${items}${items}</div>`}).join('');
+(()=>{const mob=innerWidth<900,step=mob?82:132,per=mob?Math.max(7,Math.ceil(innerWidth*1.3/step)+1):16,rows=mob?6:12,k0=per/16;document.getElementById('rows').innerHTML=Array.from({length:rows},(_,r)=>{const items=Array.from({length:per},(_,k)=>`<svg style="fill:${cols[(r*2+k)%cols.length]}"><use href="#mao"/></svg>`).join('');return `<div class="row" style="animation-duration:${((46+(r%3)*14)*k0).toFixed(1)}s;margin-left:${-(r%2)*50}px">${items}${items}</div>`}).join('')})();
 const ADM=[
  {name:'Подача',tag:'Дистанционно',p:34500,bg:'var(--peach)',items:['Консультация и разбор вашего случая','Подбор программы и университетов','Подготовка и подача документов']},
  {name:'Под ключ',tag:'Дистанционно',p:69000,bg:'var(--lav)',items:['Всё из «Подачи»','Стипендия и переписка с университетом','Виза и медосмотр','Ведём до зачисления, без выезда']},
