@@ -229,26 +229,22 @@ footer span{border-top:1px solid #D7DEDF;margin-top:8px;padding-top:16px}
 @font-face{font-family:"MM Kai";src:url(fonts/kaiti-hero.woff2?v=2) format("woff2");font-display:swap}
 .row .w{font-family:"MM Kai",KaiTi,"Kaiti SC",STKaiti,serif;font-size:44px;line-height:1;margin-right:40px;flex:none;white-space:nowrap;font-weight:400}
 @media(min-width:900px){.row .w{font-size:66px;margin-right:64px}.rows{opacity:.95!important}}
-/* главная: карточки путей белые */
-/* главная: карточки путей — градиенты бренда («Тёплый» и «Холодный») */
-.path{position:relative;overflow:hidden;isolation:isolate;border:1px solid rgba(255,255,255,.7)}
-.path[href="#adm"]{background:linear-gradient(135deg,#E3DAFB 0%,#F1DDEB 45%,#FBE3C7 100%)!important}
-.path[href="#learn"]{background:linear-gradient(135deg,#DED8FB 0%,#D3E6FA 50%,#D2F1E0 100%)!important}
-.path::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.75) 0%,rgba(255,255,255,0) 55%);pointer-events:none}
-.path::after{content:"";position:absolute;z-index:-1;width:260px;height:260px;right:-70px;bottom:-110px;border-radius:50%;filter:blur(40px);opacity:.55;pointer-events:none}
-.path[href="#adm"]::after{background:#F7C68A}
-.path[href="#learn"]::after{background:#9FD9B8}
-.path .pt span{color:#45454A}
-/* О нас: ценности — содержимое сверху, крупный иероглиф-знак в углу */
-.val{position:relative;overflow:hidden}
-.val .vg{position:absolute;right:-6px;bottom:-22px;font-family:"MM Kai",KaiTi,"Kaiti SC",STKaiti,serif;font-style:normal;font-size:120px;line-height:1;color:rgba(17,17,17,.08);pointer-events:none}
-.val b,.val span{position:relative}
+/* один стиль с кабинетом Maomao Class: фон страницы и мягкие градиенты одного цвета на цветных плашках (как плитки кабинета) */
+.home,.page{background:linear-gradient(165deg,#D9E8E6 0%,#E6EDEF 38%,#F1F2F3 100%)!important;background-attachment:fixed!important}
+body{background:#F1F2F3}
+html body .path,html body .pk,html body .val{border:0;box-shadow:none}
+html body .path[href="#adm"],html body .pk[style*="--peach"],html body .val[style*="--peach"]{background:linear-gradient(160deg,#FDF0DB,#FCE6C4)!important}
+html body .path[href="#learn"],html body .pk[style*="--mint"],html body .val[style*="--mint"]{background:linear-gradient(160deg,#E3F6EA,#D3F0DE)!important}
+html body .pk[style*="--lav"],html body .val[style*="--lav"]{background:linear-gradient(160deg,#EDE8FD,#E2DBFB)!important}
+html body .pk[style*="--blue"],html body .val[style*="--blue"]{background:linear-gradient(160deg,#E6F0FC,#D5E6FA)!important}
+.path .pt span{color:#55595D}
+@media(min-width:900px){.path,.pk,.val,.fact{border-radius:26px!important}}
+/* О нас: ценности крупнее, 2 × 2, текст по верху */
 @media(min-width:900px){
  .vals{grid-template-columns:1fr 1fr!important;gap:16px!important;margin-top:16px!important}
- .val{min-height:230px!important;padding:36px 40px!important;border-radius:32px!important;display:flex!important;flex-direction:column;justify-content:flex-start!important}
- .val b{font-size:32px!important;letter-spacing:-.035em;line-height:1.1}
- .val span{font-size:18px!important;line-height:1.5!important;margin-top:14px!important;max-width:420px;color:#3F4045!important}
- .val .vg{font-size:200px;right:24px;bottom:-34px}
+ .val{min-height:190px!important;padding:32px 36px!important;display:flex!important;flex-direction:column;justify-content:flex-start!important}
+ .val b{font-size:30px!important;letter-spacing:-.035em;line-height:1.1}
+ .val span{font-size:18px!important;line-height:1.5!important;margin-top:12px!important;max-width:440px;color:#45454A!important}
 }
 </style>
 </head>
@@ -283,10 +279,10 @@ footer span{border-top:1px solid #D7DEDF;margin-top:8px;padding-top:16px}
 <div class="ph"><h1>О нас</h1><p>Язык, экзамены и поступление</p></div>
 <div class="facts"><div class="fact"><b data-n="2024" data-from="2010" data-f="p">2024</b><span>год основания</span></div><div class="fact"><b>≈&nbsp;<i class="n" data-n="50" data-from="0" data-f="p">50</i></b><span>вузов-партнёров</span></div><div class="fact"><b>HSK 1–<i class="n" data-n="6" data-from="1" data-f="p">6</i></b><span>от нуля до вуза</span></div></div>
 <div class="vals">
-<div class="val" style="background:var(--lav)"><i class="vg" aria-hidden="true">学</i><b>Академичность</b><span>Системная программа и внимательная работа с языком.</span></div>
-<div class="val" style="background:var(--blue)"><i class="vg" aria-hidden="true">你</i><b>Индивидуально</b><span>Каждый урок один на один, темп и цели — под ученика.</span></div>
-<div class="val" style="background:var(--mint)"><i class="vg" aria-hidden="true">诚</i><b>Честность</b><span>Называем реальные шансы и не продаём лишнего.</span></div>
-<div class="val" style="background:var(--peach)"><i class="vg" aria-hidden="true">成</i><b>Результат</b><span>Сертификат, зачисление и уверенный китайский к началу учёбы.</span></div>
+<div class="val" style="background:var(--lav)"><b>Академичность</b><span>Системная программа и внимательная работа с языком.</span></div>
+<div class="val" style="background:var(--blue)"><b>Индивидуально</b><span>Каждый урок один на один, темп и цели — под ученика.</span></div>
+<div class="val" style="background:var(--mint)"><b>Честность</b><span>Называем реальные шансы и не продаём лишнего.</span></div>
+<div class="val" style="background:var(--peach)"><b>Результат</b><span>Сертификат, зачисление и уверенный китайский к началу учёбы.</span></div>
 </div>
 </div></main>
 
