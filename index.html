@@ -273,7 +273,7 @@ html body .path.path[href="#learn"]{background:linear-gradient(160deg,#E3F6EA,#D
 /* главная: иероглифы на весь экран, текст на белой плашке */
 .home .field{position:absolute!important;inset:0!important;height:auto!important;margin:0!important;-webkit-mask-image:none!important;mask-image:none!important}
 .home .field::after{display:none!important}
-.home .rows{inset:-12% -25%!important;transform:rotate(-6deg);opacity:.75!important;gap:22px}
+.home .rows{inset:-20% -25% auto -25%!important;transform:rotate(-6deg);opacity:.75!important;gap:22px}
 @media(min-width:900px){.home .rows{gap:34px}}
 .home .intro{flex:1;display:flex;align-items:center;justify-content:center;padding:104px 0 32px!important}
 .hero{position:relative;margin:0 auto;max-width:880px;padding:28px 22px 24px;border-radius:28px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 40px 90px -50px rgba(30,50,60,.5);text-align:left;display:flex;flex-direction:column}
@@ -482,7 +482,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const CHECK='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const cols=['#9C8CF2','#6FC495','#7FB0EE','#EFAE55','#B5A6F4'];
 const HW=["你好", "中文", "汉语", "学习", "朋友", "大学", "留学", "未来", "梦想", "亚洲", "北京", "上海", "台北", "老师", "学生", "谢谢", "加油", "机会", "世界", "文化", "汉字", "考试", "成功", "努力", "旅行", "生活", "希望", "自由", "时间", "明天", "东方", "春天", "毕业", "天天向上", "欢迎", "一起", "开始", "理想", "飞机", "城市"];
-(()=>{const mob=innerWidth<900,step=mob?120:200,per=Math.max(8,Math.ceil(Math.max(innerWidth,1280)*1.8/step)+2),rows=mob?16:13,k0=per/16;document.getElementById('rows').innerHTML=Array.from({length:rows},(_,r)=>{const items=Array.from({length:per},(_,k)=>`<span class="w" style="color:${cols[(r*2+k)%cols.length]}">${HW[(r*7+k*3)%HW.length]}</span>`).join('');return `<div class="row" style="animation-duration:${((46+(r%3)*14)*k0).toFixed(1)}s;margin-left:${-(r%2)*50}px">${items}${items}</div>`}).join('')})();
+(()=>{const mob=innerWidth<900,step=mob?120:200,per=Math.max(8,Math.ceil(Math.max(innerWidth,1280)*1.8/step)+2),rows=Math.ceil(Math.max(innerHeight,screen.height||0)*1.5/(mob?66:100))+3,k0=per/16;document.getElementById('rows').innerHTML=Array.from({length:rows},(_,r)=>{const items=Array.from({length:per},(_,k)=>`<span class="w" style="color:${cols[(r*2+k)%cols.length]}">${HW[(r*7+k*3)%HW.length]}</span>`).join('');return `<div class="row" style="animation-duration:${((46+(r%3)*14)*k0).toFixed(1)}s;margin-left:${-(r%2)*50}px">${items}${items}</div>`}).join('')})();
 const ADM=[
  {name:'Подача',tag:'Дистанционно',p:34500,bg:'var(--peach)',items:['Консультация и разбор вашего случая','Подбор программы и университетов','Подготовка и подача документов']},
  {name:'Под ключ',tag:'Дистанционно',p:69000,bg:'var(--lav)',items:['Всё из «Подачи»','Стипендия и переписка с университетом','Виза и медосмотр','Ведём до зачисления, без выезда']},
