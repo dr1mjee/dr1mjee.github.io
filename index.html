@@ -226,18 +226,22 @@ footer span{border-top:1px solid #D7DEDF;margin-top:8px;padding-top:16px}
 
 </style>
 <style id="site-1204">
-@font-face{font-family:"MM Kai";src:url(fonts/kaiti-hero.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"MM Kai";src:url(fonts/kaiti-hero.woff2?v=2) format("woff2");font-display:swap}
 .row .w{font-family:"MM Kai",KaiTi,"Kaiti SC",STKaiti,serif;font-size:44px;line-height:1;margin-right:40px;flex:none;white-space:nowrap;font-weight:400}
-@media(min-width:900px){.row .w{font-size:66px;margin-right:64px}}
+@media(min-width:900px){.row .w{font-size:66px;margin-right:64px}.rows{opacity:.95!important}}
 /* главная: карточки путей белые */
 .path,.path[href="#adm"],.path[href="#learn"]{background:#fff!important}
 .path .pt span{color:#55595D}
-/* О нас: ценности крупнее, 2 × 2 */
+/* О нас: ценности — содержимое сверху, крупный иероглиф-знак в углу */
+.val{position:relative;overflow:hidden}
+.val .vg{position:absolute;right:-6px;bottom:-22px;font-family:"MM Kai",KaiTi,"Kaiti SC",STKaiti,serif;font-style:normal;font-size:120px;line-height:1;color:rgba(17,17,17,.08);pointer-events:none}
+.val b,.val span{position:relative}
 @media(min-width:900px){
  .vals{grid-template-columns:1fr 1fr!important;gap:16px!important;margin-top:16px!important}
- .val{min-height:210px!important;padding:36px 40px!important;border-radius:32px!important;display:flex;flex-direction:column;justify-content:flex-end}
- .val b{font-size:30px!important;letter-spacing:-.03em;line-height:1.15}
- .val span{font-size:18px!important;line-height:1.5!important;margin-top:12px!important;max-width:460px}
+ .val{min-height:230px!important;padding:36px 40px!important;border-radius:32px!important;display:flex!important;flex-direction:column;justify-content:flex-start!important}
+ .val b{font-size:32px!important;letter-spacing:-.035em;line-height:1.1}
+ .val span{font-size:18px!important;line-height:1.5!important;margin-top:14px!important;max-width:420px;color:#3F4045!important}
+ .val .vg{font-size:200px;right:24px;bottom:-34px}
 }
 </style>
 </head>
@@ -272,10 +276,10 @@ footer span{border-top:1px solid #D7DEDF;margin-top:8px;padding-top:16px}
 <div class="ph"><h1>О нас</h1><p>Язык, экзамены и поступление</p></div>
 <div class="facts"><div class="fact"><b data-n="2024" data-from="2010" data-f="p">2024</b><span>год основания</span></div><div class="fact"><b>≈&nbsp;<i class="n" data-n="50" data-from="0" data-f="p">50</i></b><span>вузов-партнёров</span></div><div class="fact"><b>HSK 1–<i class="n" data-n="6" data-from="1" data-f="p">6</i></b><span>от нуля до вуза</span></div></div>
 <div class="vals">
-<div class="val" style="background:var(--lav)"><b>Академичность</b><span>Системная программа и внимательная работа с языком.</span></div>
-<div class="val" style="background:var(--blue)"><b>Индивидуально</b><span>Каждый урок один на один, темп и цели — под ученика.</span></div>
-<div class="val" style="background:var(--mint)"><b>Честность</b><span>Называем реальные шансы и не продаём лишнего.</span></div>
-<div class="val" style="background:var(--peach)"><b>Результат</b><span>Сертификат, зачисление и уверенный китайский к началу учёбы.</span></div>
+<div class="val" style="background:var(--lav)"><i class="vg" aria-hidden="true">学</i><b>Академичность</b><span>Системная программа и внимательная работа с языком.</span></div>
+<div class="val" style="background:var(--blue)"><i class="vg" aria-hidden="true">你</i><b>Индивидуально</b><span>Каждый урок один на один, темп и цели — под ученика.</span></div>
+<div class="val" style="background:var(--mint)"><i class="vg" aria-hidden="true">诚</i><b>Честность</b><span>Называем реальные шансы и не продаём лишнего.</span></div>
+<div class="val" style="background:var(--peach)"><i class="vg" aria-hidden="true">成</i><b>Результат</b><span>Сертификат, зачисление и уверенный китайский к началу учёбы.</span></div>
 </div>
 </div></main>
 
@@ -385,7 +389,7 @@ const TG='https://t.me/jesuscurse';
 const fmt=n=>n.toLocaleString('ru-RU')+' ₽';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CHECK='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const cols=['#C9BEF5','#AEE5C3','#B9D6F7','#F8D29E','#FFFFFF'];
+const cols=['#AE9FF3','#86D0A4','#93BDF1','#F3BD72','#C5B9F6'];
 const HW=["你好", "中文", "汉语", "学习", "朋友", "大学", "留学", "未来", "梦想", "亚洲", "北京", "上海", "台北", "老师", "学生", "谢谢", "加油", "机会", "世界", "文化", "汉字", "考试", "成功", "努力", "旅行", "生活", "希望", "自由", "时间", "明天", "东方", "春天", "毕业", "天天向上", "欢迎", "一起", "开始", "理想", "飞机", "城市"];
 (()=>{const mob=innerWidth<900,step=mob?120:200,per=mob?Math.max(6,Math.ceil(innerWidth*1.3/step)+1):12,rows=mob?6:12,k0=per/16;document.getElementById('rows').innerHTML=Array.from({length:rows},(_,r)=>{const items=Array.from({length:per},(_,k)=>`<span class="w" style="color:${cols[(r*2+k)%cols.length]}">${HW[(r*7+k*3)%HW.length]}</span>`).join('');return `<div class="row" style="animation-duration:${((46+(r%3)*14)*k0).toFixed(1)}s;margin-left:${-(r%2)*50}px">${items}${items}</div>`}).join('')})();
 const ADM=[
