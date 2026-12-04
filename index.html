@@ -254,21 +254,85 @@ html body .path.path[href="#learn"]{background:linear-gradient(160deg,#E3F6EA,#D
 /* бегущие иероглифы на ПК ярче, дымка только вокруг текста */
 @media(min-width:900px){.rows{opacity:1!important}.field::after{background:radial-gradient(ellipse 44% 46% at 50% 52%,rgba(232,238,239,.96) 0%,rgba(232,238,239,.9) 55%,rgba(232,238,239,0) 100%),linear-gradient(to bottom,#DDEAE8 0,#DDEAE8 64px,rgba(221,234,232,0) 170px)!important}}
 </style>
+<style id="v4">
+/* шапка: белая панель, чтобы логотип и меню читались поверх иероглифов */
+.hdr{position:absolute;top:0;left:0;right:0;z-index:20}
+.hdr .wrap{height:auto!important;display:block!important;padding-top:12px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px;padding:0 10px 0 20px;border-radius:30px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 0 0 1px rgba(0,0,0,.05),0 18px 40px -30px rgba(30,50,60,.5)}
+.brand{text-shadow:none!important;font-size:19px!important}
+.nav{display:none;gap:4px}
+.nav a{height:40px;padding:0 16px;border-radius:20px;display:inline-flex;align-items:center;font-size:15px;font-weight:600;color:#45454A;transition:background .2s,color .2s}
+.nav a:hover,.nav a.on{background:#EEF1F2;color:#111}
+.bar-r{display:flex;align-items:center;gap:8px}
+.bar .login{height:40px!important;padding:0 18px!important;border-radius:20px;background:#EEF1F2;box-shadow:none!important;font-size:14px}
+.burger{width:40px;height:40px;border:0;border-radius:20px;background:#EEF1F2;display:grid;place-items:center;cursor:pointer;padding:0}
+.mnav{margin-top:8px;padding:8px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 24px 50px -30px rgba(30,50,60,.5);display:flex;flex-direction:column;gap:2px}
+.mnav a{height:48px;padding:0 16px;border-radius:16px;display:flex;align-items:center;font-size:16px;font-weight:600}
+.mnav a.on{background:#EEF1F2}
+@media(min-width:900px){.hdr .wrap{padding-top:16px}.bar{height:64px;padding:0 12px 0 24px;border-radius:32px}.nav{display:flex}.burger{display:none}.mnav{display:none!important}.bar .login{height:44px!important;padding:0 22px!important;border-radius:22px}.brand{font-size:21px!important}}
+/* главная: иероглифы на весь экран, текст на белой плашке */
+.home .field{position:absolute!important;inset:0!important;height:auto!important;margin:0!important;-webkit-mask-image:none!important;mask-image:none!important}
+.home .field::after{display:none!important}
+.home .rows{inset:-12% -25%!important;transform:rotate(-6deg);opacity:.75!important;gap:22px}
+@media(min-width:900px){.home .rows{gap:34px}}
+.home .intro{flex:1;display:flex;align-items:center;justify-content:center;padding:104px 0 32px!important}
+.hero{position:relative;margin:0 auto;max-width:880px;padding:28px 22px 24px;border-radius:28px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 40px 90px -50px rgba(30,50,60,.5);text-align:left;display:flex;flex-direction:column}
+.hero .h1{margin:0;font-size:clamp(30px,8.4vw,40px);line-height:1.08;white-space:normal;letter-spacing:-.04em}
+.hero .h1 br{display:none}
+.hero .sub{margin:14px 0 0;font-size:16.5px;line-height:1.5;white-space:normal}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:60px;padding:0 32px;border-radius:30px;background:linear-gradient(110deg,#7E6AEB 0%,#4D8EE6 55%,#2F9F79 100%);color:#fff;font-size:17px;font-weight:700;letter-spacing:-.01em;box-shadow:0 22px 44px -22px rgba(77,110,230,.75);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 28px 52px -22px rgba(77,110,230,.85)}
+.hero .cta{margin-top:24px;width:100%;padding:0 20px;font-size:16.5px;white-space:nowrap}
+@media(max-width:899px){.hero .cta svg{display:none}}
+@media(min-width:900px){
+ .home .intro{padding:120px 0 48px!important}
+ .hero{max-width:1000px;padding:56px 64px 60px;border-radius:36px;text-align:center;align-items:center}
+ .hero .h1{font-size:62px;line-height:1.05;white-space:nowrap}
+ .hero .h1 br{display:inline}
+ .hero .sub{margin-top:20px;font-size:19px;white-space:nowrap}
+ .hero .cta{margin-top:36px;width:auto;height:72px;padding:0 42px;border-radius:36px;font-size:20px}
+}
+/* обучение: три карточки и строка о пробном занятии */
+.trial{margin-top:12px;display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:24px;background:#fff}
+.trial-t{display:flex;flex-direction:column;gap:4px}
+.trial-t b{font-size:18px;font-weight:700;letter-spacing:-.02em}
+.trial-t span{font-size:15px;line-height:1.45;color:var(--muted)}
+.cta.sm{height:56px;padding:0 28px;font-size:16px;border-radius:28px}
+@media(min-width:760px){.trial{flex-direction:row;align-items:center;justify-content:space-between;gap:24px;padding:22px 22px 22px 30px;border-radius:26px;margin-top:16px}.trial-t b{font-size:20px}.cards.c3{gap:16px}}
+/* о нас: большая белая плашка и три факта */
+.about{display:grid;grid-template-columns:1fr;gap:12px;margin-top:28px}
+.story{background:#fff;border-radius:24px;padding:24px}
+.story h2{margin:0;font-size:26px;line-height:1.15;font-weight:700;letter-spacing:-.03em}
+.story p{margin:14px 0 0;font-size:16px;line-height:1.6;color:#2B2E31}
+.about .facts{margin:0}
+@media(min-width:1040px){
+ .about{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-top:36px}
+ .story{padding:48px 52px;border-radius:26px}
+ .story h2{font-size:40px;line-height:1.1;max-width:620px}
+ .story p{margin-top:24px;font-size:18px}
+ .story p+p{margin-top:14px}
+ .about .facts{grid-template-columns:1fr;gap:16px}
+ .about .fact{min-height:0;flex:1;justify-content:flex-start}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mao" viewBox="203 205 548 544"><path d="M632.8 741.6C659.7 735.4 674.8 725.3 696.2 698.8C708.5 683.7 726.4 645.6 723.1 641.6C721.4 639.6 717.0 639.6 712.2 641.6C692.7 650.0 661.1 657.0 634.3 659.0C614.6 660.4 584.8 657.6 559.5 651.9C516.0 642.2 490.0 633.4 483.4 626.3C480.4 623.1 480.4 619.6 482.9 597.7C484.1 586.6 485.1 581.6 486.1 580.9C486.9 580.4 500.4 580.2 519.0 580.6C549.0 581.1 562.1 581.6 609.2 584.1C624.1 584.9 634.8 584.9 647.2 584.1C705.2 580.5 729.5 566.7 742.2 530.1C748.6 511.7 746.6 508.0 727.9 503.8C721.6 502.3 714.0 500.9 711.0 500.5C693.9 498.7 640.7 496.9 576.0 495.9C535.6 495.4 501.1 494.7 499.3 494.4C493.2 493.5 493.0 492.9 493.0 471.5C493.0 447.8 491.6 449.5 511.5 448.6C525.3 447.9 553.2 445.7 563.3 444.4C594.1 440.6 608.5 429.7 609.8 409.4C610.4 400.6 608.0 394.7 600.3 385.4C591.9 375.4 596.0 376.0 534.8 376.0C474.2 376.0 478.6 376.6 475.1 367.2C472.1 359.3 466.4 351.9 461.8 350.2C452.8 346.7 446.3 351.7 434.1 371.3C430.1 377.7 425.9 383.5 424.7 384.2C423.5 384.8 418.0 385.9 412.5 386.6C407.0 387.3 394.9 388.8 385.5 389.9C376.1 391.1 367.9 392.2 367.2 392.5C366.5 392.7 358.8 393.9 350.1 395.0C323.6 398.4 315.5 401.3 303.3 411.7C295.9 418.0 292.0 424.2 292.0 429.6C292.0 439.6 300.8 453.7 310.9 459.7C329.6 470.9 355.0 473.1 390.5 466.5C420.3 461.0 419.5 460.6 418.7 479.0C418.1 492.6 417.7 494.5 415.2 495.5C413.6 496.2 390.7 497.4 334.5 499.9C302.8 501.3 294.2 503.2 258.5 516.8C223.8 530.1 205.5 548.3 210.0 565.1C212.0 572.6 224.1 583.0 239.5 590.5C244.5 592.9 244.7 592.9 253.0 591.5C308.4 582.1 331.2 580.0 382.6 580.0C409.1 580.0 416.0 580.3 417.5 581.4C419.2 582.6 419.4 584.5 419.7 601.6C420.1 630.8 420.8 639.7 423.5 650.9C429.2 674.4 441.0 689.2 469.3 708.4C490.6 722.8 509.3 729.8 544.5 736.5C587.7 744.6 612.9 746.1 632.8 741.6ZM382.0 350.5C419.5 345.0 489.8 324.5 537.0 305.4C552.2 299.2 574.8 285.3 591.5 271.8C613.4 254.2 619.4 231.7 605.2 220.0C603.1 218.3 597.9 215.6 593.5 213.9C586.1 211.0 584.8 210.8 576.0 211.2C566.9 211.6 564.5 212.3 524.5 225.8C483.5 239.5 460.3 247.0 441.0 252.5C435.8 254.0 429.4 255.9 426.9 256.7C407.8 262.5 358.1 273.0 349.8 273.0C345.6 273.0 338.5 269.7 337.2 267.3C336.6 266.3 335.9 263.8 335.5 261.7C332.8 247.7 320.6 249.5 308.3 265.6C296.1 281.6 293.0 292.1 295.0 310.7C297.5 333.6 308.7 346.3 330.8 351.1C341.1 353.4 364.5 353.1 382.0 350.5Z"/></symbol></svg>
-<header class="hdr"><div class="wrap"><a class="brand" href="#"><img src="favicon.svg?v=4" alt="" width="26" height="26">Maomao School</a><a class="login" href="https://class.maomao-school.com/">Войти</a></div></header>
+<header class="hdr"><div class="wrap"><div class="bar">
+<a class="brand" href="#"><img src="favicon.svg?v=4" alt="" width="26" height="26">Maomao School</a>
+<nav class="nav" aria-label="Разделы"><a href="#adm">Поступление</a><a href="#learn">Обучение</a><a href="#about">О нас</a><a href="#faq">Вопросы</a></nav>
+<div class="bar-r"><a class="login" href="https://class.maomao-school.com/">Войти</a><button class="burger" type="button" aria-label="Меню" aria-expanded="false" id="burger"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14M5 16h14"/></svg></button></div>
+</div>
+<nav class="mnav" id="mnav" aria-label="Разделы" hidden><a href="#adm">Поступление</a><a href="#learn">Обучение</a><a href="#about">О нас</a><a href="#faq">Вопросы</a></nav>
+</div></header>
 
 <main class="home" id="v-home">
 <div class="field" aria-hidden="true"><div class="rows" id="rows"></div></div>
-<div class="intro"><div class="wrap">
-<h1 class="h1">Не только китайский,<br>но и&nbsp;ваше будущее в&nbsp;Азии</h1>
-<p class="sub">Готовим к экзаменам HSK&nbsp;и&nbsp;TOCFL <br class="m">и помогаем поступить в лучшие <br class="m">университеты Китая и&nbsp;Тайваня</p>
-<div class="paths">
-<a class="path" href="#adm" style="background:var(--lav)"><span class="pt"><b>Поступление</b><span>Университеты Китая и Тайваня&nbsp;— от выбора программы до зачисления</span><em>от 34&nbsp;500&nbsp;₽</em></span><span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-<a class="path" href="#learn" style="background:var(--mint)"><span class="pt"><b>Обучение</b><span>Индивидуальные уроки онлайн, от нуля до HSK 6</span><em>от 1&nbsp;530&nbsp;₽ за урок</em></span><span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-</div>
-</div></div>
+<div class="intro"><div class="wrap"><div class="hero">
+<h1 class="h1">Не только китайский, <br>но и&nbsp;ваше будущее в&nbsp;Азии</h1>
+<p class="sub">Готовим к&nbsp;HSK и&nbsp;TOCFL и&nbsp;помогаем поступить в&nbsp;университеты Китая и&nbsp;Тайваня</p>
+<a class="cta" href="https://t.me/jesuscurse" target="_blank" rel="noopener">Бесплатное пробное занятие<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div></div></div>
 </main>
 
 <main class="page" id="v-adm" hidden><div class="wrap">
@@ -279,17 +343,17 @@ html body .path.path[href="#learn"]{background:linear-gradient(160deg,#E3F6EA,#D
 
 <main class="page" id="v-learn" hidden><div class="wrap">
 <div class="ph"><h1>Обучение</h1><p>Индивидуально, онлайн, по 60 минут</p></div>
-<div class="cards c4" id="lnCards"></div>
+<div class="cards c3" id="lnCards"></div>
+<div class="trial"><div class="trial-t"><b>Первое занятие — бесплатно</b><span>Познакомимся, определим уровень и&nbsp;составим план</span></div><a class="cta sm" href="https://t.me/jesuscurse" target="_blank" rel="noopener">Записаться на пробное</a></div>
 </div></main>
 
 <main class="page" id="v-about" hidden><div class="wrap">
-<div class="ph"><h1>О нас</h1><p>Язык, экзамены и поступление</p></div>
-<div class="facts"><div class="fact"><b data-n="2024" data-from="2010" data-f="p">2024</b><span>год основания</span></div><div class="fact"><b>≈&nbsp;<i class="n" data-n="50" data-from="0" data-f="p">50</i></b><span>вузов-партнёров</span></div><div class="fact"><b>HSK 1–<i class="n" data-n="6" data-from="1" data-f="p">6</i></b><span>от нуля до вуза</span></div></div>
-<div class="vals">
-<div class="val" style="background:var(--lav)"><b>Академичность</b><span>Системная программа и внимательная работа с языком.</span></div>
-<div class="val" style="background:var(--blue)"><b>Индивидуально</b><span>Каждый урок один на один, темп и цели — под ученика.</span></div>
-<div class="val" style="background:var(--mint)"><b>Честность</b><span>Называем реальные шансы и не продаём лишнего.</span></div>
-<div class="val" style="background:var(--peach)"><b>Результат</b><span>Сертификат, зачисление и уверенный китайский к началу учёбы.</span></div>
+<div class="ph"><h1>О нас</h1></div>
+<div class="about">
+<section class="story"><h2>Школа, где китайский&nbsp;— начало большого пути</h2>
+<p>Maomao School&nbsp;— онлайн-школа китайского языка и&nbsp;поступления в&nbsp;университеты Китая и&nbsp;Тайваня. Мы не&nbsp;подгоняем всех под один план: у&nbsp;каждого ученика своя траектория&nbsp;— от&nbsp;первых тонов до&nbsp;HSK, от&nbsp;выбора университета до&nbsp;первого дня на&nbsp;кампусе.</p>
+<p>Для нас язык&nbsp;— не&nbsp;цель, а&nbsp;инструмент. Он открывает учёбу за&nbsp;границей, новую профессию и&nbsp;жизнь в&nbsp;Азии. Мы честно говорим о&nbsp;шансах, не&nbsp;обещаем лишнего и&nbsp;проходим этот путь вместе с&nbsp;вами.</p></section>
+<div class="facts"><div class="fact"><b data-n="2024" data-from="2010" data-f="p">2024</b><span>год основания</span></div><div class="fact"><b>≈&nbsp;<i class="n" data-n="50" data-from="0" data-f="p">50</i></b><span>вузов-партнёров в&nbsp;Китае и&nbsp;на&nbsp;Тайване</span></div><div class="fact"><b>HSK 1–<i class="n" data-n="6" data-from="1" data-f="p">6</i></b><span>от&nbsp;нуля до&nbsp;университета</span></div></div>
 </div>
 </div></main>
 
@@ -323,13 +387,13 @@ const FAQ = [
    ['Почему Тайвань дороже?', 'Подготовка занимает больше времени: требования к документам строже, многие из них нужно заверять, а переписка с университетами и стипендиальными программами идёт дольше. Поэтому пакеты для Тайваня на 20% дороже, чем для Китая.'],
    ['Как оформить визу?', 'После зачисления университет присылает письмо о приёме, и вы оформляете студенческую визу в представительстве Тайваня. Мы поможем собрать документы, заполнить анкету и подготовиться к подаче, а после приезда — оформить вид на жительство.'],
    ['Можно ли работать во время учёбы?', 'Да, после оформления разрешения на работу: во время семестра — до 20 часов в неделю, на каникулах ограничения по часам нет. Разрешение оформляется онлайн после начала учёбы.']],
-  [['Как начать заниматься?', 'Напишите нам в Telegram. Договоримся о первом уроке: на нём определим ваш уровень и цели, составим план и подберём подходящий пакет.'],
+  [['Как начать заниматься?', 'Запишитесь на бесплатное пробное занятие — напишите нам в Telegram. На нём познакомимся, определим ваш уровень и цели, составим план и подберём подходящий формат занятий.'],
    ['С какого уровня можно начать?', 'С любого, в том числе с нуля. Программу подбираем под уровень и цель — от первых слов и фонетики до уровня HSK 6.'],
    ['Как проходят уроки?', 'Онлайн по видеосвязи, индивидуально — один на один с преподавателем. Урок длится 60 минут. На занятии работаем с интерактивными материалами на экране, а расписание, домашние задания и материалы всегда под рукой в личном кабинете Maomao Class.'],
    ['Что нужно для занятий?', 'Компьютер или планшет с интернетом, наушники и микрофон. Устанавливать ничего не нужно: урок идёт по видеосвязи, а личный кабинет и приложение Маомао открываются в браузере — в том числе на телефоне.'],
    ['По каким учебникам вы занимаетесь?', 'По собственной серии учебников школы Maomao Chinese, построенной по уровням HSK. Каждый урок включает новые слова, тексты, грамматику и задания. Слова удобно повторять в приложении Маомао с карточками и прописями.'],
    ['Готовите ли вы к HSK и TOCFL?', 'Да. Разбираем формат экзамена, тренируем каждую часть — аудирование, чтение и письмо — и решаем пробные варианты. Подготовку можно совместить с поступлением: так вы получите сертификат как раз к подаче документов.'],
-   ['Чем пакет выгоднее?', 'В пакете урок обходится дешевле: разовое занятие стоит 1 800 ₽, в пакете на 4 урока скидка 5% (1 710 ₽ за урок), на 8 уроков — 10% (1 620 ₽), на 16 уроков — 15% (1 530 ₽). Пакет удобно брать на месяц или два с постоянным расписанием.']]
+   ['Чем пакет выгоднее?', 'В пакете урок обходится дешевле: разовое занятие стоит 1 800 ₽, в пакете на 4 урока в месяц скидка 5% (1 710 ₽ за урок), на 8 уроков в месяц — 10% (1 620 ₽). Пакет удобно брать на месяц с постоянным расписанием.']]
 ];
 
 const DOCS = [
@@ -345,7 +409,7 @@ const DOCS = [
       'Состав пакетов, их стоимость и сроки действия указаны на сайте Исполнителя и применяются в редакции, действующей на дату оплаты.']],
     ['Стоимость и порядок оплаты', [
       'Услуги оплачиваются в порядке предоплаты. На каждый платёж Исполнитель формирует чек в приложении «Мой налог».',
-      'Пакеты из 4 и 8 занятий рассчитаны на один месяц, пакет из 16 занятий — на два месяца с даты оплаты. Занятия, не проведённые в этот срок, переносятся по согласованию сторон либо их стоимость возвращается по правилам раздела 7.',
+      'Первое (пробное) занятие проводится бесплатно. Пакеты из 4 и 8 занятий рассчитаны на один месяц с даты оплаты. Занятия, не проведённые в этот срок, переносятся по согласованию сторон либо их стоимость возвращается по правилам раздела 7.',
       'Услуги по сопровождению поступления оплачиваются до начала их оказания, если стороны не согласовали иной порядок письменно, в том числе в переписке.']],
     ['Порядок проведения занятий', [
       'Занятия проводятся онлайн по видеосвязи в согласованное сторонами время.',
@@ -401,7 +465,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const CHECK='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const cols=['#9C8CF2','#6FC495','#7FB0EE','#EFAE55','#B5A6F4'];
 const HW=["你好", "中文", "汉语", "学习", "朋友", "大学", "留学", "未来", "梦想", "亚洲", "北京", "上海", "台北", "老师", "学生", "谢谢", "加油", "机会", "世界", "文化", "汉字", "考试", "成功", "努力", "旅行", "生活", "希望", "自由", "时间", "明天", "东方", "春天", "毕业", "天天向上", "欢迎", "一起", "开始", "理想", "飞机", "城市"];
-(()=>{const mob=innerWidth<900,step=mob?120:200,per=mob?Math.max(6,Math.ceil(innerWidth*1.3/step)+1):12,rows=mob?6:12,k0=per/16;document.getElementById('rows').innerHTML=Array.from({length:rows},(_,r)=>{const items=Array.from({length:per},(_,k)=>`<span class="w" style="color:${cols[(r*2+k)%cols.length]}">${HW[(r*7+k*3)%HW.length]}</span>`).join('');return `<div class="row" style="animation-duration:${((46+(r%3)*14)*k0).toFixed(1)}s;margin-left:${-(r%2)*50}px">${items}${items}</div>`}).join('')})();
+(()=>{const mob=innerWidth<900,step=mob?120:200,per=mob?Math.max(6,Math.ceil(innerWidth*1.3/step)+1):12,rows=mob?16:13,k0=per/16;document.getElementById('rows').innerHTML=Array.from({length:rows},(_,r)=>{const items=Array.from({length:per},(_,k)=>`<span class="w" style="color:${cols[(r*2+k)%cols.length]}">${HW[(r*7+k*3)%HW.length]}</span>`).join('');return `<div class="row" style="animation-duration:${((46+(r%3)*14)*k0).toFixed(1)}s;margin-left:${-(r%2)*50}px">${items}${items}</div>`}).join('')})();
 const ADM=[
  {name:'Подача',tag:'Дистанционно',p:34500,bg:'var(--peach)',items:['Консультация и разбор вашего случая','Подбор программы и университетов','Подготовка и подача документов']},
  {name:'Под ключ',tag:'Дистанционно',p:69000,bg:'var(--lav)',items:['Всё из «Подачи»','Стипендия и переписка с университетом','Виза и медосмотр','Ведём до зачисления, без выезда']},
@@ -419,8 +483,8 @@ let prevAdm=null;
 const drawAdm=()=>{const old=prevAdm;document.getElementById('admCards').innerHTML=ADM.map(x=>{const full=Math.round(x.p*(tw?1.2:1)/100)*100,st=Math.round(full*.9/100)*100;
  return `<div class="pk" style="background:${x.bg}"><span class="tag">${esc(x.tag)}</span><h3>${esc(x.name)}</h3><div class="price" data-n="${full}">${fmt(full)}</div><div class="note">Ученикам школы — <span data-n="${st}">${fmt(st)}</span></div><ul class="inc">${x.items.map(i=>`<li>${CHECK}<span>${esc(i)}</span></li>`).join('')}</ul><a class="btn" href="${TG}" target="_blank" rel="noopener">Выбрать</a></div>`}).join('');
  const els=[...document.querySelectorAll('#admCards [data-n]')];if(old)els.forEach((el,i)=>roll(el,+el.dataset.n,old[i],650));prevAdm=els.map(el=>+el.dataset.n)};
-const LESSON=1800,LN=[{n:1,name:'1 урок',term:'Разовое занятие',off:0,bg:'var(--peach)'},{n:4,name:'4 урока',term:'На месяц',off:5,bg:'var(--lav)'},{n:8,name:'8 уроков',term:'На месяц',off:10,bg:'var(--blue)'},{n:16,name:'16 уроков',term:'На 2 месяца',off:15,bg:'var(--mint)'}];
-document.getElementById('lnCards').innerHTML=LN.map(x=>{const per=LESSON*(100-x.off)/100,save=LESSON*x.n-per*x.n,items=['Онлайн, один на один',x.off?(x.n===16?'Действует 2 месяца':'Действует месяц'):'Разовая оплата'].concat(x.off?['Экономия '+fmt(save)]:[]);return `<div class="pk ln" style="background:${x.bg}"><span class="tag">${esc(x.term)}${x.off?`<span class="mo">&nbsp;· −${x.off}%</span>`:''}</span><h3>${esc(x.name)}</h3><div class="old">${x.off?`<s>${fmt(LESSON*x.n)}</s><span>−${x.off}%</span>`:''}</div><div class="price" data-n="${per*x.n}">${fmt(per*x.n)}</div><div class="per">${x.off?fmt(per)+' за урок':'60 минут'}</div><a class="btn" href="${TG}" target="_blank" rel="noopener">Выбрать</a></div>`}).join('');
+const LESSON=1800,LN=[{n:1,name:'1 урок',tag:'Разово',off:0,bg:'var(--peach)',items:['Урок один на один с преподавателем','Программа под ваши цели','Оплата за каждое занятие']},{n:4,name:'4 урока в месяц',tag:'Скидка 5%',off:5,bg:'var(--lav)',items:['Раз в неделю','Урок один на один, 60 минут','Пакет действует месяц']},{n:8,name:'8 уроков в месяц',tag:'Скидка 10%',off:10,bg:'var(--mint)',items:['Два раза в неделю','Урок один на один, 60 минут','Пакет действует месяц']}];
+document.getElementById('lnCards').innerHTML=LN.map(x=>{const per=LESSON*(100-x.off)/100;return `<div class="pk" style="background:${x.bg}"><span class="tag">${esc(x.tag)}</span><h3>${esc(x.name)}</h3><div class="price" data-n="${per*x.n}">${fmt(per*x.n)}</div><div class="note">${x.off?fmt(per)+' за урок':'60 минут, онлайн'}</div><ul class="inc">${x.items.map(i=>`<li>${CHECK}<span>${esc(i)}</span></li>`).join('')}</ul><a class="btn" href="${TG}" target="_blank" rel="noopener">Выбрать</a></div>`}).join('');
 let topic=0,open=-1;
 const drawQ=()=>{document.getElementById('qs').innerHTML=FAQ[topic].map(([q,a],i)=>`<div class="q${i===open?' open':''}"><button aria-expanded="${i===open}" data-i="${i}">${esc(q)}<i>${i===open?'−':'+'}</i></button>${i===open?`<p>${esc(a)}</p>`:''}</div>`).join('')};
 document.getElementById('qs').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i;open=open===i?-1:i;drawQ()});
@@ -431,8 +495,10 @@ const VIEWS={'':'v-home','#adm':'v-adm','#learn':'v-learn','#about':'v-about','#
 const route=()=>{const h=VIEWS[location.hash]?location.hash:'';const id=VIEWS[h];
  document.querySelectorAll('main').forEach(m=>m.hidden=m.id!==id);
  if(id==='v-doc'){const d=DOCS[h==='#offer'?0:1];document.getElementById('docTitle').textContent=d.name;document.getElementById('docKind').textContent=h==='#offer'?'Договор на оказание услуг':'Политика обработки данных';
-  document.getElementById('doc').innerHTML=`<div class="doc-d"><span>Maomao School</span><span>Редакция от 3 декабря 2026 г.</span></div>`+d.parts.map(([h2,ps],i)=>`<h2>${i+1}. ${esc(h2)}</h2>`+ps.map((t,j)=>`<p><span>${i+1}.${j+1}.</span><span>${esc(t)}</span></p>`).join('')).join('')}
+  document.getElementById('doc').innerHTML=`<div class="doc-d"><span>Maomao School</span><span>Редакция от 4 декабря 2026 г.</span></div>`+d.parts.map(([h2,ps],i)=>`<h2>${i+1}. ${esc(h2)}</h2>`+ps.map((t,j)=>`<p><span>${i+1}.${j+1}.</span><span>${esc(t)}</span></p>`).join('')).join('')}
+ document.querySelectorAll('.nav a,.mnav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')===h));document.getElementById('mnav').hidden=true;document.getElementById('burger').setAttribute('aria-expanded','false');
  scrollTo(0,0);const mm=document.getElementById(id);stagger(mm);if(id!=='v-home')rollIn(mm)};
+document.getElementById('burger').addEventListener('click',e=>{const m=document.getElementById('mnav'),o=m.hidden;m.hidden=!o;e.currentTarget.setAttribute('aria-expanded',String(o))});
 addEventListener('hashchange',route);route();
 }
 </script>
