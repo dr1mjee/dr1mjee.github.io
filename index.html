@@ -234,8 +234,8 @@ footer span{border-top:1px solid #D7DEDF;margin-top:8px;padding-top:16px}
 body{background:linear-gradient(165deg,#D9E8E6 0%,#E6EDEF 38%,#F1F2F3 100%) fixed #F1F2F3}
 html body footer{background:transparent!important}
 html body .path,html body .pk,html body .val{border:0;box-shadow:none}
-html body .path[href="#adm"],html body .pk[style*="--peach"],html body .val[style*="--peach"]{background:linear-gradient(160deg,#FDF0DB,#FCE6C4)!important}
-html body .path[href="#learn"],html body .pk[style*="--mint"],html body .val[style*="--mint"]{background:linear-gradient(160deg,#E3F6EA,#D3F0DE)!important}
+html body .pk[style*="--peach"],html body .val[style*="--peach"]{background:linear-gradient(160deg,#FDF0DB,#FCE6C4)!important}
+html body .pk[style*="--mint"],html body .val[style*="--mint"]{background:linear-gradient(160deg,#E3F6EA,#D3F0DE)!important}
 html body .pk[style*="--lav"],html body .val[style*="--lav"]{background:linear-gradient(160deg,#EDE8FD,#E2DBFB)!important}
 html body .pk[style*="--blue"],html body .val[style*="--blue"]{background:linear-gradient(160deg,#E6F0FC,#D5E6FA)!important}
 .path .pt span{color:#55595D}
@@ -248,21 +248,10 @@ html body .pk[style*="--blue"],html body .val[style*="--blue"]{background:linear
  .val span{font-size:18px!important;line-height:1.5!important;margin-top:12px!important;max-width:440px;color:#45454A!important}
 }
 
-/* главная: живые карточки путей */
-@keyframes pathIn{from{opacity:0;transform:translateY(26px) scale(.98)}to{opacity:1;transform:none}}
-@keyframes pathFlow{0%{background-position:0% 0%}100%{background-position:100% 100%}}
-@keyframes goOut{0%{transform:translateX(0);opacity:1}45%{transform:translateX(22px);opacity:0}46%{transform:translateX(-22px);opacity:0}100%{transform:translateX(0);opacity:1}}
-html body .path{position:relative;overflow:hidden;isolation:isolate;background-size:220% 220%!important;animation:pathIn .9s cubic-bezier(.16,1,.3,1) both,pathFlow 9s ease-in-out infinite alternate;transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s}
-html body .path[href="#learn"]{animation-delay:.12s,0s}
-html body .path[href="#adm"]{background-image:linear-gradient(135deg,#FDF0DB 0%,#FCE6C4 45%,#F3E2F1 100%)!important}
-html body .path[href="#learn"]{background-image:linear-gradient(135deg,#E3F6EA 0%,#D3F0DE 45%,#DCEBFB 100%)!important}
-.path .go svg{display:block}
-@media(hover:hover) and (pointer:fine){
- html body .path:hover{transform:translateY(-6px)!important;box-shadow:0 34px 60px -34px rgba(30,40,60,.45)!important}
- .path:hover .go{transform:none!important}
- .path:hover .go svg{animation:goOut .55s cubic-bezier(.16,1,.3,1)}
-}
-@media(prefers-reduced-motion:reduce){html body .path{animation:none}}
+/* главная: карточки путей белые, как раньше */
+html body .path.path[href]{background:#fff!important;background-image:none!important}
+/* бегущие иероглифы на ПК ярче, дымка только вокруг текста */
+@media(min-width:900px){.rows{opacity:1!important}.field::after{background:radial-gradient(ellipse 44% 46% at 50% 52%,rgba(232,238,239,.96) 0%,rgba(232,238,239,.9) 55%,rgba(232,238,239,0) 100%),linear-gradient(to bottom,#DDEAE8 0,#DDEAE8 64px,rgba(221,234,232,0) 170px)!important}}
 </style>
 </head>
 <body>
@@ -409,7 +398,7 @@ const TG='https://t.me/jesuscurse';
 const fmt=n=>n.toLocaleString('ru-RU')+' ₽';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CHECK='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const cols=['#AE9FF3','#86D0A4','#93BDF1','#F3BD72','#C5B9F6'];
+const cols=['#9C8CF2','#6FC495','#7FB0EE','#EFAE55','#B5A6F4'];
 const HW=["你好", "中文", "汉语", "学习", "朋友", "大学", "留学", "未来", "梦想", "亚洲", "北京", "上海", "台北", "老师", "学生", "谢谢", "加油", "机会", "世界", "文化", "汉字", "考试", "成功", "努力", "旅行", "生活", "希望", "自由", "时间", "明天", "东方", "春天", "毕业", "天天向上", "欢迎", "一起", "开始", "理想", "飞机", "城市"];
 (()=>{const mob=innerWidth<900,step=mob?120:200,per=mob?Math.max(6,Math.ceil(innerWidth*1.3/step)+1):12,rows=mob?6:12,k0=per/16;document.getElementById('rows').innerHTML=Array.from({length:rows},(_,r)=>{const items=Array.from({length:per},(_,k)=>`<span class="w" style="color:${cols[(r*2+k)%cols.length]}">${HW[(r*7+k*3)%HW.length]}</span>`).join('');return `<div class="row" style="animation-duration:${((46+(r%3)*14)*k0).toFixed(1)}s;margin-left:${-(r%2)*50}px">${items}${items}</div>`}).join('')})();
 const ADM=[
