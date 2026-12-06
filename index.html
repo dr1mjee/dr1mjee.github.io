@@ -151,10 +151,10 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;color:var(--ink);text-wr
 .price{background:var(--pine);border-radius:22px;padding:clamp(32px,5vw,64px);color:var(--mist)}
 .price .lbl{display:block;font-size:15px;font-weight:500;margin-bottom:14px}
 .price .big{font-family:Lora,Georgia,serif;font-size:clamp(56px,7vw,96px);line-height:1;color:#EBF0E5;white-space:nowrap;font-variant-numeric:tabular-nums}
-.price p{margin:28px 0 0;padding-top:24px;border-top:1px solid #48533D;max-width:620px;font-size:15px;line-height:1.65;color:#C2CCB6}
+.price p{margin:28px 0 0;padding-top:24px;border-top:1px solid #48533D;max-width:720px;font-size:16px;line-height:1.65;color:#C2CCB6}
 .plan .per{font-size:14px;color:var(--mute);margin-top:4px}
 .plan .for{margin:14px 0 0;font-size:15.5px;line-height:1.55;color:var(--ink)}
-#adm .for{min-height:6.2em}
+#adm .for{min-height:4.65em}
 .plan .tag{align-self:flex-start;padding:5px 12px;border-radius:999px;background:#E3E8DA;color:#3C4632}
 .plan li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;align-items:start}
 .plan li svg{margin-top:4px}
@@ -170,7 +170,7 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;color:var(--ink);text-wr
   <div class="price rv">
     <span class="lbl">Стоимость урока</span>
     <div class="big">от 1&nbsp;500&nbsp;₽</div>
-    <p>Цена зависит от того, как часто вы занимаетесь: чем регулярнее уроки, тем дешевле каждый из них. Разовое занятие — 1&nbsp;800&nbsp;₽.</p>
+    <p>Стоимость зависит от регулярности занятий и&nbsp;программы, которую мы&nbsp;составим под вашу цель: подготовка к&nbsp;HSK, поступление или язык для жизни. Чем чаще вы&nbsp;занимаетесь, тем дешевле обходится каждый урок. Точную цену назовём на&nbsp;бесплатном пробном занятии, когда определим уровень и&nbsp;план.</p>
   </div>
 </div></section>
 
@@ -181,21 +181,35 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;color:var(--ink);text-wr
 </div></section>
 
 <style>
-.trial{margin-top:clamp(96px,11vw,160px);background:var(--pine);color:var(--mist)}
-.trial .wrap{padding-top:clamp(72px,9vw,120px);padding-bottom:clamp(72px,9vw,120px)}
-.trial .row{display:flex;justify-content:space-between;align-items:center;gap:32px 48px;flex-wrap:wrap}
-.trial .head{border-color:#48533D;margin-bottom:28px;padding-bottom:20px}
-.trial .num{color:#5E6B52}
-.trial h2{color:#EBF0E5}
-.trial p{margin:0;font-size:18px;max-width:520px}
-.trial .btn{background:#EBF0E5;color:var(--ink);align-self:auto;flex:none}
-.trial .btn:hover{background:#fff}
-@media(max-width:600px){.trial .btn{flex:1 1 100%}}
+.trial{padding:clamp(96px,11vw,160px) 0 0}
+.tcard{position:relative;overflow:hidden;border-radius:28px;background:var(--pine);min-height:460px;display:flex;align-items:center}
+.tcard img{position:absolute;right:0;top:0;height:100%;width:auto;max-width:none;opacity:.9;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40%);mask-image:linear-gradient(90deg,transparent 0,#000 40%)}
+.tcard::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--pine) 0%,var(--pine) 38%,rgba(44,52,38,.35) 62%,rgba(44,52,38,0) 80%)}
+.tcard .in{position:relative;z-index:1;max-width:560px;padding:clamp(40px,5vw,72px);display:flex;flex-direction:column;gap:22px}
+.tcard .lbl{font-size:15px;font-weight:500;color:#96A388}
+.tcard h3{font-family:Lora,Georgia,serif;font-weight:500;font-size:clamp(36px,4.2vw,58px);line-height:1.06;color:#EBF0E5}
+.tcard p{margin:0;font-size:18px;line-height:1.6;color:#C2CCB6}
+.tcard .btn{background:#EBF0E5;color:var(--ink);height:64px;padding:0 34px;font-size:17px;margin-top:6px}
+.tcard .btn:hover{background:#fff}
+@media(max-width:760px){
+  .tcard{flex-direction:column;align-items:stretch;min-height:0}
+  .tcard::after{display:none}
+  .tcard img{position:relative;order:2;width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 40%);mask-image:linear-gradient(180deg,transparent 0,#000 40%)}
+  .tcard .in{padding:32px 24px 28px}
+  .tcard .btn{align-self:stretch}
+}
 </style>
 <section class="trial" id="trial"><div class="wrap">
   <div class="head rv"><span class="num">4</span><h2>Пробное занятие</h2></div>
-  <div class="row rv"><p>Начните с&nbsp;бесплатного часа с&nbsp;преподавателем. Напишите нам в&nbsp;Telegram, и&nbsp;мы&nbsp;подберём удобное время.</p>
-  <a class="btn" href="https://t.me/jesuscurse">Записаться в Telegram <span>→</span></a></div>
+  <div class="tcard rv">
+    <img src="pine-hd.jpg" alt="" loading="lazy">
+    <div class="in">
+      <span class="lbl">60 минут · бесплатно</span>
+      <h3>Начните с&nbsp;пробного занятия</h3>
+      <p>Познакомимся, определим ваш уровень и&nbsp;составим план. Напишите нам в&nbsp;Telegram, и&nbsp;мы&nbsp;подберём удобное время.</p>
+      <a class="btn" href="https://t.me/jesuscurse">Записаться в Telegram <span>→</span></a>
+    </div>
+  </div>
 </div></section>
 
 <style>
@@ -234,13 +248,13 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;color:var(--ink);text-wr
 const fmt=n=>n.toLocaleString('ru-RU').replace(/ /g,' ')+' ₽';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CK=c=>`<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="${c}"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="#fff" stroke-width="1.6"/></svg>`;
-const plan=(x,i)=>`<div class="plan rv t${i+1}" style="--d:${i}">${x.tag?`<span class="tag">${esc(x.tag)}</span>`:''}<h3>${esc(x.name)}</h3><div class="pr">${fmt(x.price)}</div>${x.per?`<div class="per">${esc(x.per)}</div>`:''}${x.for?`<p class="for">${esc(x.for)}</p>`:''}<ul>${x.items.map(t=>t.startsWith('Всё из')?`<li class="base">${esc(t)}, а также:</li>`:`<li>${CK('#68765A')}<span>${esc(t)}</span></li>`).join('')}</ul></div>`;
+const plan=(x,i)=>`<div class="plan rv t${i+1}" style="--d:${i}">${x.tag?`<span class="tag">${esc(x.tag)}</span>`:''}<h3>${esc(x.name)}</h3><div class="pr">${fmt(x.price)}</div>${x.per?`<div class="per">${esc(x.per)}</div>`:''}${x.for?`<p class="for">${esc(x.for)}</p>`:''}<ul>${x.items.map(t=>`<li>${CK('#68765A')}<span>${esc(t)}</span></li>`).join('')}</ul></div>`;
 
 
 const ADM=[
- {name:'Подача',tag:'Дистанционно',price:35000,for:'Подходит, если визу и переезд вы готовы взять на себя, а с выбором университета и заявкой нужна помощь.',items:['Разбираем ваши оценки, документы и уровень языка','Подбираем университеты и программы, куда у вас реальные шансы','Помогаем с мотивационным письмом и рекомендациями','Проверяем переводы, заполняем анкеты и подаём заявки']},
- {name:'Под ключ',tag:'Дистанционно',price:70000,for:'Подходит, если хотите пройти всё поступление вместе с нами, не выезжая из дома.',items:['Всё из пакета «Подача»','Подаём заявки на стипендию CSC и стипендии университетов','Ведём переписку с университетами','Помогаем пройти медосмотр по форме для иностранцев','Собираем документы на студенческую визу','Ведём до получения документов о зачислении']},
- {name:'Сопровождение',tag:'С нашим выездом',price:105000,for:'Подходит, если хотите, чтобы в первые дни в Китае рядом был свой человек.',items:['Всё из пакета «Под ключ»','Встречаем в Китае и едем с вами в университет','Вместе проходим регистрацию, медосмотр и оформление вида на жительство','Помогаем заселиться и освоиться в первые дни']}];
+ {name:'Подача',tag:'Дистанционно',price:35000,for:'Для тех, кто готов сам оформить визу, но хочет надёжно подать документы.',items:['Разбираем ваши оценки, документы и уровень языка','Подбираем университеты и программы, куда у вас реальные шансы','Помогаем с мотивационным письмом и рекомендациями','Проверяем переводы, заполняем анкеты и подаём заявки']},
+ {name:'Под ключ',tag:'Дистанционно',price:70000,for:'Для тех, кто хочет пройти всё поступление вместе с нами, не выезжая из дома.',items:['Всё из пакета «Подача»','Подаём заявки на стипендию CSC и стипендии университетов','Ведём переписку с университетами','Помогаем пройти медосмотр по форме для иностранцев','Собираем документы на студенческую визу','Ведём до получения документов о зачислении']},
+ {name:'Сопровождение',tag:'С нашим выездом',price:105000,for:'Для тех, кому важно, чтобы в первые дни в Китае рядом был свой человек.',items:['Всё из пакета «Под ключ»','Встречаем в Китае и едем с вами в университет','Вместе проходим регистрацию, медосмотр и оформление вида на жительство','Помогаем заселиться и освоиться в первые дни']}];
 document.getElementById('adm').innerHTML=ADM.map((x,i)=>plan(x,i)).join('');
 
 const Q1=[
