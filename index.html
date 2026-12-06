@@ -65,15 +65,13 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;color:var(--ink);text-wr
 </div>
 
 <style>
-.hero{position:relative;margin-top:76px;min-height:clamp(600px,86svh,740px);display:flex;align-items:center;overflow:hidden}
-.hero picture{position:absolute;inset:0}
-.hero img{width:100%;height:100%;object-fit:cover;object-position:right center;display:block;animation:drift 2.6s cubic-bezier(.2,.7,.2,1) both}
-@keyframes drift{from{transform:scale(1.06);opacity:0}to{transform:none;opacity:1}}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--bg) 0%,rgba(239,232,216,.92) 34%,rgba(239,232,216,0) 50%)}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;z-index:1;background:linear-gradient(180deg,rgba(239,232,216,0),var(--bg))}
-.hero .wrap{position:relative;z-index:2;width:100%}
+.hero{margin-top:76px;padding:clamp(40px,6vw,88px) 0 clamp(24px,3vw,40px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero picture{display:block;justify-self:end;width:100%;max-width:780px}
+.hero img{display:block;width:100%;height:auto;aspect-ratio:1199/671;animation:drift 2.6s cubic-bezier(.2,.7,.2,1) both;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%,#000 94%,transparent 100%),linear-gradient(0deg,transparent 0,#000 16%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 26%,#000 94%,transparent 100%),linear-gradient(0deg,transparent 0,#000 16%,#000 88%,transparent 100%);mask-composite:intersect}
+@keyframes drift{from{transform:scale(1.04);opacity:0}to{transform:none;opacity:1}}
 .hero .txt{max-width:500px;display:flex;flex-direction:column;gap:28px}
-.hero h1{font-size:clamp(42px,5.4vw,72px);line-height:1.04;letter-spacing:-.02em}
+.hero h1{font-size:clamp(42px,4.6vw,64px);line-height:1.04;letter-spacing:-.02em}
 .hero p{margin:0;font-size:19px;max-width:440px;color:var(--ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:58px;padding:0 30px;border-radius:12px;background:var(--pine);color:var(--bg);font-size:16px;font-weight:500;transition:transform .3s,background .3s;align-self:flex-start}
 .btn:hover{transform:translateY(-2px);background:var(--ink)}
@@ -81,40 +79,40 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;color:var(--ink);text-wr
 .a1{animation:up 1s .3s cubic-bezier(.2,.7,.2,1) both}.a2{animation:up 1s .45s cubic-bezier(.2,.7,.2,1) both}.a3{animation:up 1s .6s cubic-bezier(.2,.7,.2,1) both}
 @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @media(max-width:760px){
-  .hero{min-height:0;display:block;margin-top:64px}
-  .hero::before,.hero::after{display:none}
-  .hero picture{position:static;display:block}
-  .hero img{height:auto;aspect-ratio:1199/671}
-  .hero .wrap{padding-top:36px}
-  .hero .txt{gap:22px}
+  .hero{margin-top:64px;padding:0}
+  .hero .wrap{grid-template-columns:1fr;gap:28px;padding:0}
+  .hero picture{order:-1;max-width:none}
+  .hero img{-webkit-mask-image:none;mask-image:none}
+  .hero .txt{gap:22px;padding:0 var(--pad)}
   .hero p{font-size:17px}
   .btn{align-self:stretch}
 }
 </style>
 <section class="hero" id="hero">
-  <picture>
-    <img src="pine.jpg" fetchpriority="high" alt="Сосна на скале над туманными горами, живопись на шёлке">
-  </picture>
   <div class="wrap">
     <div class="txt">
       <h1 class="a1">Ваше будущее в&nbsp;Китае</h1>
       <p class="a2">Учим китайскому с&nbsp;нуля и&nbsp;помогаем поступить в&nbsp;университет — с&nbsp;документами, стипендией и&nbsp;визой.</p>
       <a class="btn a3" href="https://t.me/jesuscurse">Бесплатное пробное занятие <span>→</span></a>
     </div>
+    <picture>
+      <img src="pine.jpg" fetchpriority="high" alt="Сосна на скале над туманными горами, живопись на шёлке">
+    </picture>
   </div>
 </section>
 
 <style>
 .sect{padding:clamp(96px,11vw,160px) 0 0}
-.head{display:flex;align-items:flex-end;gap:32px;padding-bottom:24px;margin-bottom:56px;border-bottom:1px solid var(--line)}
-.num{font-family:Lora,Georgia,serif;font-size:96px;line-height:.8;color:#96A388;flex:none;width:80px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding-bottom:24px;margin-bottom:56px;border-bottom:1px solid var(--line)}
+.num{font-family:Lora,Georgia,serif;font-size:96px;line-height:.8;color:#96A388;flex:none;text-align:right;order:2}
 .head h2{font-size:clamp(32px,4vw,52px);line-height:1.08}
-@media(max-width:760px){.head{gap:18px;margin-bottom:36px}.num{font-size:60px;width:44px}}
+@media(max-width:760px){.head{gap:18px;margin-bottom:36px}.num{font-size:60px}}
 </style>
 
 <style>
 .intro{margin:0 0 40px;max-width:640px;font-size:19px;line-height:1.6;color:var(--ink)}
-.acc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;align-items:start}
+.acc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.acc .col{display:flex;flex-direction:column;gap:10px}
 .q{background:var(--pine);border-radius:14px;color:#EBF0E5;overflow:hidden}
 .q button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:14px 24px;cursor:pointer;font-size:16px;font-weight:500}
 .q button:focus-visible{outline:2px solid var(--mist);outline-offset:-4px}
@@ -126,7 +124,7 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;color:var(--ink);text-wr
 .q.open .a{grid-template-rows:1fr}
 .q .a>div{overflow:hidden}
 .q .a p{margin:0;padding:0 24px 22px;font-size:15.5px;line-height:1.65;color:var(--mist)}
-@media(max-width:760px){.acc{grid-template-columns:1fr}.q button{padding:14px 20px}}
+@media(max-width:760px){.acc{grid-template-columns:1fr;gap:10px}.q button{padding:14px 20px}}
 </style>
 <section class="sect" id="learn"><div class="wrap">
   <div class="head rv"><span class="num">1</span><h2>Как мы учим</h2></div>
@@ -214,7 +212,7 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;color:var(--ink);text-wr
 .foot h4{margin:0 0 16px;font-size:13px;font-weight:500;color:#96A388}
 .foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
 .foot a,.foot li>span{color:#E3E8DC;transition:color .3s}.foot a:hover{color:#fff}
-.foot .soon{opacity:.55;cursor:default}
+.foot .soon{cursor:default}
 @media(max-width:860px){.foot .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <footer class="foot">
@@ -251,7 +249,8 @@ const Q2=[
  ['Можно ли учиться бесплатно?','Да, если получить стипендию. CSC покрывает обучение, общежитие и страховку, а ещё даёт ежемесячную выплату. Бывают также стипендии провинций и самих университетов.'],
  ['Какие документы понадобятся?','Обычно это загранпаспорт, аттестат или диплом с оценками и переводом, мотивационное письмо, рекомендации, сертификат HSK и медицинская форма для иностранцев. Точный список зависит от университета, мы составим его под ваш случай.']];
 const acc=(id,list)=>{const root=document.getElementById(id);
-  root.innerHTML=list.map(([q,a],i)=>`<div class="q"><button aria-expanded="false" aria-controls="${id}a${i}">${esc(q)}<span class="pl" aria-hidden="true"></span></button><div class="a" id="${id}a${i}"><div><p>${esc(a)}</p></div></div></div>`).join('');
+  const item=([q,a],i)=>`<div class="q"><button aria-expanded="false" aria-controls="${id}a${i}">${esc(q)}<span class="pl" aria-hidden="true"></span></button><div class="a" id="${id}a${i}"><div><p>${esc(a)}</p></div></div></div>`;
+  const half=Math.ceil(list.length/2);root.innerHTML=[list.slice(0,half),list.slice(half)].map((col,c)=>`<div class="col">${col.map((x,k)=>item(x,k+c*half)).join('')}</div>`).join('');
   root.querySelectorAll('.q button').forEach(b=>b.addEventListener('click',()=>{const q=b.parentElement,o=!q.classList.contains('open');
     root.querySelectorAll('.q').forEach(x=>{x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false')});
     if(o){q.classList.add('open');b.setAttribute('aria-expanded','true')}}))};
