@@ -88,7 +88,8 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;color:var(--ink);text-wr
 .a1{animation:up 1s .3s cubic-bezier(.2,.7,.2,1) both}.a2{animation:up 1s .45s cubic-bezier(.2,.7,.2,1) both}.a3{animation:up 1s .6s cubic-bezier(.2,.7,.2,1) both}
 @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .hero{padding-top:100px}
-.hero .bn{min-height:clamp(560px,calc(100vh - 140px),680px)}
+.hero .bn{min-height:540px}
+@media(min-width:761px){.hero .bn>img{width:58%;object-position:right 70%}.hero .bn::before{background:linear-gradient(90deg,#2C3426 0%,rgba(44,52,38,1) 46.0%,rgba(44,52,38,0.97) 48.5%,rgba(44,52,38,0.91) 51.1%,rgba(44,52,38,0.82) 53.6%,rgba(44,52,38,0.7) 56.2%,rgba(44,52,38,0.56) 58.7%,rgba(44,52,38,0.42) 61.3%,rgba(44,52,38,0.29) 63.8%,rgba(44,52,38,0.18) 66.4%,rgba(44,52,38,0.09) 68.9%,rgba(44,52,38,0.03) 71.5%,rgba(44,52,38,0) 74.0%)}}
 .hero .bn .in{width:54%;gap:26px}
 .hero h1{color:#F3F1EA;font-size:clamp(40px,4.1vw,60px);line-height:1.04;letter-spacing:-.02em}
 .hero .bn p{margin:0;padding:0;border:0;font-size:clamp(17px,1.4vw,20px);line-height:1.6;color:#E3E8DC;max-width:460px}
