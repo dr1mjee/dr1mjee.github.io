@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#EFE8D8">
 <title>Maomao School</title>
 <meta name="description" content="Онлайн-школа китайского языка Maomao School: индивидуальные уроки и помощь с поступлением в университеты Китая.">
-<link rel="icon" href="favicon.svg?v=6" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png?v=6" type="image/png" sizes="32x32">
-<link rel="icon" href="favicon-48.png?v=6" type="image/png" sizes="48x48">
-<link rel="icon" href="favicon-96.png?v=6" type="image/png" sizes="96x96">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
+<link rel="icon" href="favicon.svg?v=7" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=7" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon-48.png?v=7" type="image/png" sizes="48x48">
+<link rel="icon" href="favicon-96.png?v=7" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=7">
 <meta name="apple-mobile-web-app-title" content="Maomao School">
 <meta property="og:title" content="Maomao School">
 <meta property="og:description" content="Китайский язык и поступление в университеты Китая.">
@@ -36,7 +36,7 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;color:var(--ink);text-wr
 </style>
 </head>
 <body>
-<div class="boot" id="boot" aria-hidden="true"><svg viewBox="0 0 100 100"><path class="st" d="M50 90V70"/><g transform="translate(50 72) rotate(-52)"><path class="lf l1" d="M0 0Q15 -20.0 0 -40Q-15 -20.0 0 0Z"/></g><g transform="translate(50 72) rotate(52)"><path class="lf l2" d="M0 0Q15 -20.0 0 -40Q-15 -20.0 0 0Z"/></g><g transform="translate(50 70)"><path class="lf l3" d="M0 0Q11 -24.0 0 -48Q-11 -24.0 0 0Z"/></g></svg></div>
+<div class="boot" id="boot" aria-hidden="true"><svg viewBox="0 0 100 100"><path class="st" d="M50 90V72"/><g transform="translate(50 72.5) rotate(-52)"><path class="lf l1" d="M0 0Q15 -20 0 -40Q-15 -20 0 0Z"/></g><g transform="translate(50 72.5) rotate(52)"><path class="lf l2" d="M0 0Q15 -20 0 -40Q-15 -20 0 0Z"/></g><g transform="translate(50 72)"><path class="lf l3" d="M-2.3 0C-6.4 -8.5 -7.7 -32 0 -48C7.7 -32 6.4 -8.5 2.3 0Z"/></g></svg></div>
 <style>
 .boot{position:fixed;inset:0;z-index:100;background:#EFE8D8;display:grid;place-items:center;transition:opacity .5s ease,visibility .5s}
 .boot.out{opacity:0;visibility:hidden}
@@ -70,7 +70,7 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;color:var(--ink);text-wr
 </style>
 <header class="top" id="top">
   <div class="wrap">
-    <a class="logo" href="#hero"><svg class="logo-m" viewBox="13 19 74 74" aria-hidden="true"><path d="M50 91V70" stroke="#2C3426" stroke-width="5" stroke-linecap="round"></path><path d="M0 0Q15 -20.0 0 -40Q-15 -20.0 0 0Z" fill="#96A388" transform="translate(50 72) rotate(-52)"></path><path d="M0 0Q15 -20.0 0 -40Q-15 -20.0 0 0Z" fill="#68765A" transform="translate(50 72) rotate(52)"></path><path d="M0 0Q11 -24.0 0 -48Q-11 -24.0 0 0Z" fill="#2C3426" transform="translate(50 70) rotate(0)"></path></svg>Maomao School</a>
+    <a class="logo" href="#hero"><svg class="logo-m" viewBox="13 19 74 74" aria-hidden="true"><path d="M0 0Q15 -20 0 -40Q-15 -20 0 0Z" fill="#96A388" transform="translate(50 72.5) rotate(-52)"/><path d="M0 0Q15 -20 0 -40Q-15 -20 0 0Z" fill="#68765A" transform="translate(50 72.5) rotate(52)"/><path d="M47.7 72C43.6 63.5 42.3 40 50 24C57.7 40 56.4 63.5 52.3 72V89.7A2.3 2.3 0 0 1 47.7 89.7Z" fill="#2C3426"/></svg>Maomao School</a>
     <nav class="nav" aria-label="Разделы"><a href="#learn">Обучение</a><a href="#prices">Стоимость</a><a href="#admit">Поступление</a><a href="#trial">Пробное занятие</a><a href="#about">О нас</a></nav>
     <button class="burger" id="burger" aria-label="Открыть меню"><svg width="24" height="14" viewBox="0 0 24 14" aria-hidden="true"><path d="M0 1h24M0 13h24" stroke="#171C13" stroke-width="1.6"/></svg></button>
   </div>
@@ -203,19 +203,24 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;color:var(--ink);text-wr
 .trial .head{border-color:#48533D;margin-bottom:40px}
 .trial .num{color:#68765A}
 .trial h2{color:#EBF0E5;font-size:clamp(38px,5vw,68px);line-height:1.05}
-.trial .row{display:flex;justify-content:space-between;align-items:center;gap:32px 64px;flex-wrap:wrap}
-.trial .row div{display:flex;flex-direction:column;gap:10px;max-width:560px}
+.trial .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(40px,6vw,88px);align-items:center}
+.trial .txt{display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+.trial .txt div{display:flex;flex-direction:column;gap:10px}
 .trial .lbl{font-size:15px;font-weight:500;color:#96A388}
 .trial p{margin:0;font-size:clamp(18px,1.5vw,21px);line-height:1.6;color:#C2CCB6}
-.trial .btn{background:#EBF0E5;color:var(--ink);height:68px;padding:0 40px;font-size:18px;flex:none;align-self:auto}
+.trial .btn{background:#EBF0E5;color:var(--ink);height:68px;padding:0 40px;font-size:18px;flex:none;align-self:flex-start}
 .trial .btn:hover{background:#fff}
-@media(max-width:600px){.trial .btn{flex:1 1 100%}}
+.trial figure{margin:0;border-radius:20px;overflow:hidden;background:#EFE8D8;aspect-ratio:956/548;box-shadow:0 0 0 1px rgba(235,240,229,.08),0 30px 60px -36px rgba(0,0,0,.6)}
+.trial figure img{display:block;width:100%;height:100%;object-fit:cover;object-position:70% 60%;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.trial figure:hover img{transform:scale(1.025)}
+@media(max-width:900px){.trial .row{grid-template-columns:1fr;gap:40px}.trial .btn{align-self:stretch}}
 </style>
 <section class="trial" id="trial"><div class="wrap">
   <div class="head rv"><span class="num">4</span><h2>Начните с&nbsp;пробного занятия</h2></div>
-  <div class="row rv">
-    <div><span class="lbl">60 минут · бесплатно</span><p>Познакомимся, определим ваш уровень и&nbsp;составим план. Напишите нам в&nbsp;Telegram, и&nbsp;мы&nbsp;подберём удобное время.</p></div>
-    <a class="btn" href="https://t.me/jesuscurse">Записаться <span>→</span></a>
+  <div class="row">
+    <div class="txt rv"><div><span class="lbl">60 минут · бесплатно</span><p>Познакомимся, определим ваш уровень и&nbsp;составим план. Напишите нам в&nbsp;Telegram, и&nbsp;мы&nbsp;подберём удобное время.</p></div>
+    <a class="btn" href="https://t.me/jesuscurse">Записаться <span>→</span></a></div>
+    <figure class="rv" style="--d:1"><img src="magnolia.jpg" alt="Ветка магнолии с птицами, живопись на шёлке" loading="lazy" width="956" height="548"></figure>
   </div>
 </div></section>
 
