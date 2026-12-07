@@ -82,48 +82,35 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;color:var(--ink);text-wr
 </div>
 
 <style>
-.hero{--iw:min(78vw,1376px);position:relative;margin-top:76px;height:max(600px,calc(var(--iw)*768/1376));overflow:hidden}
-.hero picture{position:absolute;inset:0}
-.hero img{position:absolute;right:0;bottom:0;width:var(--iw);height:auto;display:block;animation:drift 2.6s cubic-bezier(.2,.7,.2,1) both;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
-@keyframes drift{from{transform:scale(1.03);opacity:0}to{transform:none;opacity:1}}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;z-index:1;background:linear-gradient(180deg,rgba(239,232,216,0),var(--bg))}
-.hero .wrap{position:relative;z-index:2;height:100%;display:flex;align-items:center}
-.hero .txt{max-width:600px;display:flex;flex-direction:column;gap:32px;padding-bottom:24px}
-.hero h1{font-size:clamp(44px,5.2vw,76px);line-height:1.02;letter-spacing:-.025em}
-.hero p{margin:0;font-size:clamp(18px,1.5vw,21px);line-height:1.6;max-width:500px;color:var(--ink)}
-.hero .btn{height:64px;padding:0 34px;font-size:17px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:58px;padding:0 30px;border-radius:12px;background:var(--pine);color:var(--bg);font-size:16px;font-weight:500;transition:transform .3s,background .3s;align-self:flex-start}
 .btn:hover{transform:translateY(-2px);background:var(--ink)}
 .btn span{transition:transform .3s}.btn:hover span{transform:translateX(4px)}
 .a1{animation:up 1s .3s cubic-bezier(.2,.7,.2,1) both}.a2{animation:up 1s .45s cubic-bezier(.2,.7,.2,1) both}.a3{animation:up 1s .6s cubic-bezier(.2,.7,.2,1) both}
 @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero{padding-top:100px}
+.hero .bn{min-height:clamp(560px,calc(100vh - 140px),680px)}
+.hero .bn .in{width:54%;gap:26px}
+.hero h1{color:#F3F1EA;font-size:clamp(40px,4.1vw,60px);line-height:1.04;letter-spacing:-.02em}
+.hero .bn p{margin:0;padding:0;border:0;font-size:clamp(17px,1.4vw,20px);line-height:1.6;color:#E3E8DC;max-width:460px}
+.hero .bn .btn{margin-top:4px}
 @media(max-width:760px){
-  .hero{margin:84px var(--pad) 0;height:auto;overflow:hidden;display:flex;flex-direction:column;background:#2C3426;border-radius:20px}
-  .hero::before{display:block;content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(23,28,19,.12);pointer-events:none;z-index:3;background:none}
-  .hero::after{content:"";display:block;position:absolute;left:0;right:0;bottom:0;top:auto;height:calc((100vw - 2*var(--pad))*3/4);z-index:1;background:linear-gradient(180deg,#2C3426 0%,rgba(44,52,38,1) 0.0%,rgba(44,52,38,0.97) 6.5%,rgba(44,52,38,0.91) 13.1%,rgba(44,52,38,0.82) 19.6%,rgba(44,52,38,0.7) 26.2%,rgba(44,52,38,0.56) 32.7%,rgba(44,52,38,0.42) 39.3%,rgba(44,52,38,0.29) 45.8%,rgba(44,52,38,0.18) 52.4%,rgba(44,52,38,0.09) 58.9%,rgba(44,52,38,0.03) 65.5%,rgba(44,52,38,0) 72.0%)}
-  .hero picture{position:static;display:block;order:2}
-  .hero img{position:static;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:88% 100%;-webkit-mask-image:none;mask-image:none;animation:none}
-  .hero .wrap{order:1;display:block;height:auto;padding:32px 24px 0}
-  .hero .txt{gap:18px;padding:0}
-  .hero h1{color:#F3F1EA}
-  .hero p{font-size:17px;color:#E3E8DC}
-  .hero .btn{background:#EBF0E5;color:var(--ink);height:60px;padding:0 20px;font-size:16px;white-space:nowrap}
-  .btn{align-self:stretch}
+  .hero{padding-top:84px}
+  .hero .bn{min-height:0}
+  .hero .bn .in{width:auto;gap:18px}
+  .hero h1{font-size:clamp(36px,11vw,46px)}
+  .hero .bn p{font-size:17px}
 }
 </style>
-<section class="hero" id="hero">
-  <picture>
-    <source media="(max-width:760px)" srcset="pine-hd.jpg">
-    <img src="pine-hd.jpg" alt="Сосна на скале над туманными горами, живопись на шёлке" fetchpriority="high">
-  </picture>
-  <div class="wrap">
-    <div class="txt">
+<section class="hero" id="hero"><div class="wrap">
+  <div class="bn in" style="--pos:right center;--mpos:88% 100%">
+    <img src="pine-hd.jpg" alt="Сосна на скале над туманными горами, живопись на шёлке" fetchpriority="high" width="1376" height="768">
+    <div class="in">
       <h1 class="a1">Ваше будущее в&nbsp;Китае</h1>
       <p class="a2">Китайский язык и&nbsp;поступление в&nbsp;Китай — от&nbsp;первого урока до&nbsp;студенческого билета.</p>
       <a class="btn a3" href="https://t.me/jesuscurse">Бесплатное пробное занятие <span>→</span></a>
     </div>
   </div>
-</section>
+</div></section>
 
 <style>
 .sect{padding:clamp(96px,11vw,160px) 0 0}
@@ -261,6 +248,7 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;color:var(--ink);text-wr
 .foot a,.foot li>span{color:#E3E8DC;transition:color .3s}.foot a:hover{color:#fff}
 .foot .soon{cursor:default}
 @media(max-width:860px){.foot .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.foot .wrap{grid-template-columns:1fr;gap:32px;padding-top:56px;padding-bottom:56px}}
 </style>
 <footer class="foot">
   <div class="wrap">
