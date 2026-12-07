@@ -71,13 +71,13 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;color:var(--ink);text-wr
 <header class="top" id="top">
   <div class="wrap">
     <a class="logo" href="#hero"><svg class="logo-m" viewBox="13 19 74 74" aria-hidden="true"><path d="M0 0Q15 -20 0 -40Q-15 -20 0 0Z" fill="#96A388" transform="translate(50 72.5) rotate(-52)"/><path d="M0 0Q15 -20 0 -40Q-15 -20 0 0Z" fill="#68765A" transform="translate(50 72.5) rotate(52)"/><path d="M47.7 72C43.6 63.5 42.3 40 50 24C57.7 40 56.4 63.5 52.3 72V89.7A2.3 2.3 0 0 1 47.7 89.7Z" fill="#2C3426"/></svg>Maomao School</a>
-    <nav class="nav" aria-label="Разделы"><a href="#learn">Обучение</a><a href="#prices">Стоимость</a><a href="#admit">Поступление</a><a href="#trial">Пробное занятие</a><a href="#about">О нас</a></nav>
+    <nav class="nav" aria-label="Разделы"><a href="#learn">Обучение</a><a href="#prices">Стоимость</a><a href="#admit">Поступление</a><a href="#about">О нас</a></nav>
     <button class="burger" id="burger" aria-label="Открыть меню"><svg width="24" height="14" viewBox="0 0 24 14" aria-hidden="true"><path d="M0 1h24M0 13h24" stroke="#171C13" stroke-width="1.6"/></svg></button>
   </div>
 </header>
 <div class="sheet" id="sheet" role="dialog" aria-label="Меню">
   <button class="close" id="close" aria-label="Закрыть меню">×</button>
-  <a href="#learn">Обучение</a><a href="#prices">Стоимость</a><a href="#admit">Поступление</a><a href="#trial">Пробное занятие</a><a href="#about">О нас</a>
+  <a href="#learn">Обучение</a><a href="#prices">Стоимость</a><a href="#admit">Поступление</a><a href="#about">О нас</a>
   <a href="https://t.me/jesuscurse" style="border:0;margin-top:auto;font-size:17px">Написать в Telegram →</a>
 </div>
 
@@ -98,13 +98,16 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;color:var(--ink);text-wr
 .a1{animation:up 1s .3s cubic-bezier(.2,.7,.2,1) both}.a2{animation:up 1s .45s cubic-bezier(.2,.7,.2,1) both}.a3{animation:up 1s .6s cubic-bezier(.2,.7,.2,1) both}
 @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @media(max-width:760px){
-  .hero{margin-top:64px;height:auto;overflow:visible}
-  .hero::before,.hero::after{display:none}
-  .hero picture{position:static;display:block}
-  .hero img{position:static;width:100%;height:auto;aspect-ratio:1376/768;-webkit-mask-image:none;mask-image:none}
-  .hero .wrap{display:block;height:auto;padding-top:28px}
-  .hero .txt{gap:22px}
-  .hero p{font-size:17px}
+  .hero{margin:84px var(--pad) 0;height:auto;overflow:hidden;display:flex;flex-direction:column;background:#2C3426;border-radius:20px}
+  .hero::before{display:block;content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(23,28,19,.12);pointer-events:none;z-index:3;background:none}
+  .hero::after{content:"";display:block;position:absolute;left:0;right:0;bottom:0;top:auto;height:calc((100vw - 2*var(--pad))*4/5);z-index:1;background:linear-gradient(180deg,#2C3426 0%,rgba(44,52,38,.7) 18%,rgba(44,52,38,.2) 40%,rgba(44,52,38,0) 58%)}
+  .hero picture{position:static;display:block;order:2}
+  .hero img{position:static;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:80% 100%;-webkit-mask-image:none;mask-image:none;animation:none}
+  .hero .wrap{order:1;display:block;height:auto;padding:32px 24px 8px}
+  .hero .txt{gap:18px;padding:0}
+  .hero h1{color:#F3F1EA}
+  .hero p{font-size:17px;color:#E3E8DC}
+  .hero .btn{background:#EBF0E5;color:var(--ink);height:60px;padding:0 20px;font-size:16px;white-space:nowrap}
   .btn{align-self:stretch}
 }
 </style>
@@ -116,7 +119,7 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;color:var(--ink);text-wr
   <div class="wrap">
     <div class="txt">
       <h1 class="a1">Ваше будущее в&nbsp;Китае</h1>
-      <p class="a2">Учим китайскому с&nbsp;нуля и&nbsp;помогаем поступить в&nbsp;университет — с&nbsp;документами, стипендией и&nbsp;визой.</p>
+      <p class="a2">Китайский язык и&nbsp;поступление в&nbsp;Китай — от&nbsp;первого урока до&nbsp;студенческого билета.</p>
       <a class="btn a3" href="https://t.me/jesuscurse">Бесплатное пробное занятие <span>→</span></a>
     </div>
   </div>
@@ -182,63 +185,69 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;color:var(--ink);text-wr
 @media(max-width:860px){.g3{grid-template-columns:1fr}}
 @media(max-width:600px){.g4{grid-template-columns:1fr}.plan{padding:26px}}
 </style>
+<style>
+.bn{position:relative;overflow:hidden;border-radius:24px;background:#2C3426;min-height:560px;display:flex;align-items:center;isolation:isolate}
+.bn>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,right center);transform:scale(1.04);transition:transform 2.4s cubic-bezier(.2,.7,.2,1);z-index:-2}
+.bn.in>img{transform:none}
+.bn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(30,37,26,.95) 0%,rgba(30,37,26,.9) 28%,rgba(30,37,26,.62) 44%,rgba(30,37,26,.22) 58%,rgba(30,37,26,.04) 72%,rgba(30,37,26,.08) 100%)}
+.bn .in{max-width:540px;padding:clamp(40px,5vw,72px);display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.bn::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(23,28,19,.12);pointer-events:none;z-index:3}
+.bn .lbl{font-size:15px;font-weight:500;color:#C2CCB6}
+.bn .big{font-family:Lora,Georgia,serif;font-size:clamp(52px,6vw,84px);line-height:1;color:#F3F1EA;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bn .unit{font-size:15px;color:#C2CCB6;margin-top:-6px}
+.bn p{margin:8px 0 0;padding-top:20px;border-top:1px solid rgba(194,204,182,.28);font-size:16.5px;line-height:1.65;color:#E3E8DC}
+.bn .btn{background:#EBF0E5;color:var(--ink);height:62px;padding:0 34px;font-size:17px;margin-top:10px}
+.bn .btn:hover{background:#fff}
+@media(max-width:760px){
+  .bn{min-height:0;display:flex;flex-direction:column;align-items:stretch;border-radius:20px}
+  .bn .in{order:1;max-width:none;padding:32px 24px 8px;gap:14px}
+  .bn>img{order:2;position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:5/4;object-position:var(--mpos,88% 100%);transform:none;margin-top:-1px;z-index:0}
+  .bn::before{inset:auto 0 0 0;height:calc((100vw - 2*var(--pad))*4/5);z-index:1;background:linear-gradient(180deg,#2C3426 0%,rgba(44,52,38,.7) 18%,rgba(44,52,38,.2) 40%,rgba(44,52,38,0) 58%)}
+  .bn .btn{align-self:stretch;padding:0 20px;white-space:nowrap}
+  .bn .big{font-size:clamp(40px,12vw,52px)}
+}
+</style>
 <section class="sect" id="prices"><div class="wrap">
   <div class="head rv"><span class="num">2</span><h2>Стоимость занятий</h2></div>
-  <div class="price rv">
-    <span class="lbl">Стоимость урока</span>
-    <div class="big">от 1&nbsp;500&nbsp;₽</div>
-    <p>Стоимость зависит от регулярности занятий и&nbsp;программы, которую мы&nbsp;составим под вашу цель: подготовка к&nbsp;HSK, поступление или язык для жизни. Чем чаще вы&nbsp;занимаетесь, тем дешевле обходится каждый урок. Точную цену назовём на&nbsp;бесплатном пробном занятии, когда определим уровень и&nbsp;план.</p>
+  <div class="bn rv" id="trial" style="--pos:right center;--mpos:88% 100%">
+    <img src="magnolia.jpg?v=2" alt="Ветка магнолии с птицами, живопись на шёлке" loading="lazy" width="1376" height="768">
+    <div class="in">
+      <span class="lbl">Первое занятие — бесплатно</span>
+      <div class="big">от 1&nbsp;500&nbsp;₽</div>
+      <span class="unit">за урок 60&nbsp;минут</span>
+      <p>Цена зависит от&nbsp;того, как часто вы&nbsp;занимаетесь, и&nbsp;от&nbsp;вашей цели: HSK, поступление или язык для жизни. На&nbsp;пробном занятии определим уровень, составим план и&nbsp;назовём точную цену.</p>
+      <a class="btn" href="https://t.me/jesuscurse">Записаться на&nbsp;пробное <span>→</span></a>
+    </div>
   </div>
 </div></section>
 
 <section class="sect" id="admit"><div class="wrap">
   <div class="head rv"><span class="num">3</span><h2>Поступление в&nbsp;Китай</h2></div>
-  <div class="grid g3" id="adm"></div>
+  <div class="bn rv" style="--pos:50% 58%;--mpos:62% 62%">
+    <img src="mountains.jpg" alt="Горы и водопад, живопись на шёлке" loading="lazy" width="1400" height="1875">
+    <div class="in">
+      <span class="lbl">Подача · Под ключ · Сопровождение</span>
+      <div class="big">от 35&nbsp;000&nbsp;₽</div>
+      <span class="unit">за поступление</span>
+      <p>Подбираем университеты, готовим документы и&nbsp;заявку на&nbsp;стипендию, помогаем с&nbsp;визой и&nbsp;первыми днями в&nbsp;Китае. Цена зависит от&nbsp;объёма помощи, точную назовём на&nbsp;бесплатной консультации.</p>
+      <a class="btn" href="https://t.me/jesuscurse">Получить консультацию <span>→</span></a>
+    </div>
+  </div>
   <div class="acc after rv" id="acc2"></div>
 </div></section>
 
-<style>
-.trial{padding:clamp(96px,11vw,160px) 0 0}
-.tcard{position:relative;overflow:hidden;border-radius:24px;background:#2C3426;aspect-ratio:1376/768;min-height:520px;display:flex;align-items:center}
-.tcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;transform:scale(1.04);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
-.tcard.in img{transform:none}
-.tcard::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(30,37,26,.94) 0%,rgba(30,37,26,.88) 26%,rgba(30,37,26,.6) 42%,rgba(30,37,26,.22) 56%,rgba(30,37,26,.06) 68%,rgba(30,37,26,.1) 100%)}
-.tcard .in{position:relative;z-index:2;max-width:520px;padding:clamp(36px,5vw,72px);display:flex;flex-direction:column;align-items:flex-start;gap:22px}
-.tcard .lbl{font-size:15px;font-weight:500;color:#C2CCB6}
-.tcard h2{color:#F3F1EA;font-size:clamp(38px,4.4vw,62px);line-height:1.05}
-.tcard p{margin:0;font-size:clamp(17px,1.4vw,19px);line-height:1.6;color:#E3E8DC}
-.tcard .btn{background:#EBF0E5;color:var(--ink);height:64px;padding:0 38px;font-size:17px;margin-top:6px}
-.tcard .btn:hover{background:#fff}
-@media(max-width:760px){
-  .tcard{aspect-ratio:auto;min-height:600px;display:flex;align-items:flex-start;border-radius:20px}
-  .tcard img{object-position:72% 100%}
-  .tcard::before{background:linear-gradient(180deg,rgba(30,37,26,.94) 0%,rgba(30,37,26,.86) 42%,rgba(30,37,26,.35) 62%,rgba(30,37,26,0) 78%)}
-  .tcard .in{max-width:none;padding:32px 24px}
-  .tcard .btn{align-self:stretch}
-}
-</style>
-<section class="trial" id="trial"><div class="wrap">
-  <div class="tcard rv">
-    <img src="magnolia.jpg?v=2" alt="Ветка магнолии с птицами, живопись на шёлке" loading="lazy" width="1376" height="768">
-    <div class="in">
-      <span class="lbl">60 минут · бесплатно</span>
-      <h2>Начните с&nbsp;пробного занятия</h2>
-      <p>Познакомимся, определим ваш уровень и&nbsp;составим план. Напишите нам в&nbsp;Telegram, и&nbsp;мы&nbsp;подберём удобное время.</p>
-      <a class="btn" href="https://t.me/jesuscurse">Записаться <span>→</span></a>
-    </div>
-  </div>
-</div></section>
+
 
 <style>
 .story{max-width:720px;display:flex;flex-direction:column;gap:16px;font-size:19px;line-height:1.6;color:var(--ink)}
 .story p{margin:0}
 </style>
 <section class="sect" id="about" style="padding-bottom:clamp(96px,11vw,160px)"><div class="wrap">
-  <div class="head rv"><span class="num">5</span><h2>О школе</h2></div>
+  <div class="head rv"><span class="num">4</span><h2>О школе</h2></div>
   <div class="story rv">
     <p>Maomao School — школа китайского для тех, кто хочет учиться, работать или жить в&nbsp;Китае.</p>
     <p>Мы&nbsp;занимаемся только индивидуально, поэтому темп, темы и&nbsp;нагрузку подбираем под каждого. Кто-то готовится к&nbsp;экзамену, кто-то учит язык для работы или переезда, и&nbsp;у&nbsp;каждого своя программа.</p>
-    <p>Когда приходит время поступать, мы&nbsp;остаёмся рядом: подбираем университет, готовим документы и&nbsp;заявку на&nbsp;стипендию. От&nbsp;первого урока до&nbsp;зачисления честно говорим о&nbsp;шансах на&nbsp;каждом этапе.</p>
+    <p>Когда приходит время поступать, мы&nbsp;остаёмся рядом: подбираем университет, готовим документы и&nbsp;заявку на&nbsp;стипендию. На&nbsp;каждом этапе честно говорим о&nbsp;шансах.</p>
   </div>
 </div></section>
 
@@ -272,7 +281,7 @@ const ADM=[
  {name:'Подача',tag:'Дистанционно',price:35000,for:'Для тех, кто готов сам оформить визу, но хочет надёжно подать документы.',items:['Разбираем ваши оценки, документы и уровень языка','Подбираем университеты и программы, куда у вас реальные шансы','Помогаем с мотивационным письмом и рекомендациями','Проверяем переводы, заполняем анкеты и подаём заявки']},
  {name:'Под ключ',tag:'Дистанционно',price:70000,for:'Для тех, кто хочет пройти всё поступление вместе с нами, не выезжая из дома.',items:['Всё из пакета «Подача»','Подаём заявки на стипендию CSC и стипендии университетов','Ведём переписку с университетами','Помогаем пройти медосмотр по форме для иностранцев','Собираем документы на студенческую визу','Ведём до получения документов о зачислении']},
  {name:'Сопровождение',tag:'С нашим выездом',price:105000,for:'Для тех, кому важно, чтобы в первые дни в Китае рядом был свой человек.',items:['Всё из пакета «Под ключ»','Встречаем в Китае и едем с вами в университет','Вместе проходим регистрацию, медосмотр и оформление вида на жительство','Помогаем заселиться и освоиться в первые дни']}];
-document.getElementById('adm').innerHTML=ADM.map((x,i)=>plan(x,i)).join('');
+
 
 const Q1=[
  ['С какого уровня можно начать?','С любого, даже с нуля. Программу составляем после пробного занятия.'],
