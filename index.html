@@ -339,19 +339,33 @@ function draw(bn){
   c.width=W;c.height=H;Object.assign(c.style,{left:img.offsetLeft+'px',top:img.offsetTop+'px',width:w+'px',height:h+'px'});
   const x=c.getContext('2d',{willReadFrequently:true});
   const s=Math.max(W/img.naturalWidth,H/img.naturalHeight),dw=img.naturalWidth*s,dh=img.naturalHeight*s;
-  const op=getComputedStyle(img).objectPosition.split(/\s+/);
+  const op=getComputedStyle(img).objectPosition.split(/\s+/),ox=pct(op[0]||'50%',W,dw),oy=pct(op[1]||'50%',H,dh);
   x.imageSmoothingQuality='high';
-  x.drawImage(img,pct(op[0]||'50%',W,dw),pct(op[1]||'50%',H,dh),dw,dh);
-  const d=x.getImageData(0,0,W,H),p=d.data,mob=mq.matches;
-  /* ПК: картинка проявляется слева направо; телефон: сверху вниз */
-  const n=mob?H:W,a=new Float32Array(n);
-  for(let i=0;i<n;i++){const t=i/(n-1);a[i]=mob?ss(t/0.72):ss((t-0.02)/0.76)}
+  /* размытая копия: в «тумане» картинка расплывается */
+  const bc=document.createElement('canvas');bc.width=W;bc.height=H;const bx=bc.getContext('2d',{willReadFrequently:true});
+  bx.filter='blur('+(6*dpr)+'px)';bx.drawImage(img,ox,oy,dw,dh);
+  x.drawImage(img,ox,oy,dw,dh);
+  const d=x.getImageData(0,0,W,H),p=d.data,q=bx.getImageData(0,0,W,H).data,mob=mq.matches;
+  /* смешивание в OKLab — без грязно-серой полосы в середине */
+  const lin=new Float32Array(256);for(let i=0;i<256;i++){const v=i/255;lin[i]=v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4)}
+  const enc=v=>{v=v<0?0:v>1?1:v;return 255*(v<=0.0031308?12.92*v:1.055*Math.pow(v,1/2.4)-0.055)};
+  const toLab=(r,g,b,o)=>{const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),z=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);
+    o[0]=.2104542553*l+.7936177850*m-.0040720468*z;o[1]=1.9779984951*l-2.4285922050*m+.4505937099*z;o[2]=.0259040371*l+.7827717662*m-.8086757660*z};
+  const P=[0,0,0],A=[0,0,0];toLab(lin[BG[0]],lin[BG[1]],lin[BG[2]],P);
+  /* граница перехода идёт волной, как туман: сдвиг по высоте (ПК) или по ширине (телефон) */
+  const n=mob?H:W,m2=mob?W:H,off=new Float32Array(m2);
+  for(let j=0;j<m2;j++){const y=j/(m2-1);off[j]=0.05*(0.6*Math.sin(2*Math.PI*(y*0.9+0.15))+0.4*Math.sin(2*Math.PI*(y*1.7+0.6)))}
   for(let yy=0;yy<H;yy++)for(let xx=0;xx<W;xx++){
-    const k=a[mob?yy:xx];if(k>=1)continue;
-    const o=(yy*W+xx)*4;
-    for(let ch=0;ch<3;ch++){
-      const v=BG[ch]+(p[o+ch]-BG[ch])*k+(Math.random()+Math.random()-1);
-      p[o+ch]=v<0?0:v>255?255:Math.round(v)}}
+    const t=(mob?yy:xx)/(n-1)-off[mob?xx:yy];
+    let k=mob?ss(t/0.72):Math.pow(ss((t-0.02)/0.80),1.15);if(k>=1)continue;
+    const o=(yy*W+xx)*4,bw=Math.max(0,1-k/0.8);
+    const r=lin[p[o]]*(1-bw)+lin[q[o]]*bw,g=lin[p[o+1]]*(1-bw)+lin[q[o+1]]*bw,b=lin[p[o+2]]*(1-bw)+lin[q[o+2]]*bw;
+    toLab(r,g,b,A);
+    const L=P[0]+(A[0]-P[0])*k,aa=P[1]+(A[1]-P[1])*k,bb=P[2]+(A[2]-P[2])*k;
+    const l3=Math.pow(L+.3963377774*aa+.2158037573*bb,3),m3=Math.pow(L-.1055613458*aa-.0638541728*bb,3),s3=Math.pow(L-.0894841775*aa-1.2914855480*bb,3);
+    const R2=4.0767416621*l3-3.3077115913*m3+.2309699292*s3,G2=-1.2684380046*l3+2.6097574011*m3-.3413193965*s3,B2=-.0041960863*l3-.7034186147*m3+1.7076147010*s3;
+    const nz=Math.random()+Math.random()-1;
+    p[o]=Math.max(0,Math.min(255,Math.round(enc(R2)+1.6*nz)));p[o+1]=Math.max(0,Math.min(255,Math.round(enc(G2)+1.6*nz)));p[o+2]=Math.max(0,Math.min(255,Math.round(enc(B2)+1.6*nz)))}
   x.putImageData(d,0,0);bn.classList.add('fx');bn._k=bn.offsetWidth+'x'+bn.offsetHeight;
 }
 const all=[...document.querySelectorAll('.bn')];
