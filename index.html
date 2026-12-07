@@ -352,14 +352,18 @@ function draw(bn){
     for(let ch=0;ch<3;ch++){
       const v=BG[ch]+(p[o+ch]-BG[ch])*k+(Math.random()+Math.random()-1);
       p[o+ch]=v<0?0:v>255?255:Math.round(v)}}
-  x.putImageData(d,0,0);bn.classList.add('fx');
+  x.putImageData(d,0,0);bn.classList.add('fx');bn._k=bn.offsetWidth+'x'+bn.offsetHeight;
 }
 const all=[...document.querySelectorAll('.bn')];
 const run=bn=>{const img=bn.querySelector('img');if(img.complete&&img.naturalWidth)draw(bn);else img.addEventListener('load',()=>draw(bn),{once:true})};
 all.forEach(run);
-const sz=new WeakMap();
-const ro=new ResizeObserver(es=>es.forEach(e=>{const bn=e.target,k=bn.offsetWidth+'x'+bn.offsetHeight;if(sz.get(bn)===k)return;const first=!sz.has(bn);sz.set(bn,k);if(first)return;clearTimeout(bn._t);bn._t=setTimeout(()=>draw(bn),120)}));
+/* перерисовка, если размер баннера стал другим, чем при рисовании (шрифты, загрузка), иначе снизу видна полоса фона */
+const chk=bn=>{if(bn._k&&bn._k!==bn.offsetWidth+'x'+bn.offsetHeight){clearTimeout(bn._t);bn._t=setTimeout(()=>draw(bn),80)}};
+const ro=new ResizeObserver(es=>es.forEach(e=>chk(e.target)));
 all.forEach(bn=>ro.observe(bn));
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>all.forEach(chk));
+addEventListener('load',()=>all.forEach(chk));
+setTimeout(()=>all.forEach(chk),1500);
 })();
 </script>
 
