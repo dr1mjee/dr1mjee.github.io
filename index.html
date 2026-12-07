@@ -100,9 +100,9 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;color:var(--ink);text-wr
 @media(max-width:760px){
   .hero{margin:84px var(--pad) 0;height:auto;overflow:hidden;display:flex;flex-direction:column;background:#2C3426;border-radius:20px}
   .hero::before{display:block;content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(23,28,19,.12);pointer-events:none;z-index:3;background:none}
-  .hero::after{content:"";display:block;position:absolute;left:0;right:0;bottom:0;top:auto;height:calc(100vw - 2*var(--pad));z-index:1;background:linear-gradient(180deg,#2C3426 0%,rgba(44,52,38,1) 0.0%,rgba(44,52,38,0.97) 6.5%,rgba(44,52,38,0.91) 13.1%,rgba(44,52,38,0.82) 19.6%,rgba(44,52,38,0.7) 26.2%,rgba(44,52,38,0.56) 32.7%,rgba(44,52,38,0.42) 39.3%,rgba(44,52,38,0.29) 45.8%,rgba(44,52,38,0.18) 52.4%,rgba(44,52,38,0.09) 58.9%,rgba(44,52,38,0.03) 65.5%,rgba(44,52,38,0) 72.0%)}
+  .hero::after{content:"";display:block;position:absolute;left:0;right:0;bottom:0;top:auto;height:calc((100vw - 2*var(--pad))*3/4);z-index:1;background:linear-gradient(180deg,#2C3426 0%,rgba(44,52,38,1) 0.0%,rgba(44,52,38,0.97) 6.5%,rgba(44,52,38,0.91) 13.1%,rgba(44,52,38,0.82) 19.6%,rgba(44,52,38,0.7) 26.2%,rgba(44,52,38,0.56) 32.7%,rgba(44,52,38,0.42) 39.3%,rgba(44,52,38,0.29) 45.8%,rgba(44,52,38,0.18) 52.4%,rgba(44,52,38,0.09) 58.9%,rgba(44,52,38,0.03) 65.5%,rgba(44,52,38,0) 72.0%)}
   .hero picture{position:static;display:block;order:2}
-  .hero img{position:static;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:78% 100%;-webkit-mask-image:none;mask-image:none;animation:none}
+  .hero img{position:static;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:88% 100%;-webkit-mask-image:none;mask-image:none;animation:none}
   .hero .wrap{order:1;display:block;height:auto;padding:32px 24px 0}
   .hero .txt{gap:18px;padding:0}
   .hero h1{color:#F3F1EA}
@@ -201,15 +201,15 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;color:var(--ink);text-wr
 @media(max-width:760px){
   .bn{min-height:0;display:flex;flex-direction:column;align-items:stretch;border-radius:20px}
   .bn .in{order:1;width:auto;padding:32px 24px 0;gap:14px}
-  .bn>img{order:2;position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:1/1;object-position:var(--mpos,center);transform:none;margin-top:-1px;z-index:0}
-  .bn::before{inset:auto 0 0 0;height:calc(100vw - 2*var(--pad));z-index:1;background:linear-gradient(180deg,#2C3426 0%,rgba(44,52,38,1) 0.0%,rgba(44,52,38,0.97) 6.5%,rgba(44,52,38,0.91) 13.1%,rgba(44,52,38,0.82) 19.6%,rgba(44,52,38,0.7) 26.2%,rgba(44,52,38,0.56) 32.7%,rgba(44,52,38,0.42) 39.3%,rgba(44,52,38,0.29) 45.8%,rgba(44,52,38,0.18) 52.4%,rgba(44,52,38,0.09) 58.9%,rgba(44,52,38,0.03) 65.5%,rgba(44,52,38,0) 72.0%)}
+  .bn>img{order:2;position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:4/3;object-position:var(--mpos,center);transform:none;margin-top:-1px;z-index:0}
+  .bn::before{inset:auto 0 0 0;height:calc((100vw - 2*var(--pad))*3/4);z-index:1;background:linear-gradient(180deg,#2C3426 0%,rgba(44,52,38,1) 0.0%,rgba(44,52,38,0.97) 6.5%,rgba(44,52,38,0.91) 13.1%,rgba(44,52,38,0.82) 19.6%,rgba(44,52,38,0.7) 26.2%,rgba(44,52,38,0.56) 32.7%,rgba(44,52,38,0.42) 39.3%,rgba(44,52,38,0.29) 45.8%,rgba(44,52,38,0.18) 52.4%,rgba(44,52,38,0.09) 58.9%,rgba(44,52,38,0.03) 65.5%,rgba(44,52,38,0) 72.0%)}
   .bn .btn{align-self:stretch;padding:0 20px;white-space:nowrap}
   .bn .big{font-size:clamp(40px,12vw,52px)}
 }
 </style>
 <section class="sect" id="prices"><div class="wrap">
   <div class="head rv"><span class="num">2</span><h2>Стоимость занятий</h2></div>
-  <div class="bn rv" id="trial" style="--pos:62% 70%;--mpos:80% 100%">
+  <div class="bn rv" id="trial" style="--pos:62% 70%;--mpos:95% 100%">
     <img src="magnolia.jpg?v=2" alt="Ветка магнолии с птицами, живопись на шёлке" loading="lazy" width="1376" height="768">
     <div class="in">
       <span class="lbl">Первое занятие — бесплатно</span>
