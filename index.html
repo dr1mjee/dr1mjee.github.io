@@ -187,11 +187,12 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;color:var(--ink);text-wr
 </style>
 <style>
 .bn{position:relative;overflow:hidden;border-radius:24px;background:#2C3426;min-height:560px;display:flex;align-items:center;isolation:isolate}
-.bn>img{position:absolute;top:0;right:0;bottom:0;width:64%;height:100%;object-fit:cover;object-position:var(--pos,center);transform:scale(1.04);transition:transform 2.4s cubic-bezier(.2,.7,.2,1);z-index:-2}
-.bn.in>img{transform:none}
+.bn>img,.bn>picture>img{position:absolute;top:0;right:0;bottom:0;width:64%;height:100%;object-fit:cover;object-position:var(--pos,center);transform:scale(1.04);transition:transform 2.4s cubic-bezier(.2,.7,.2,1);z-index:-2}
+.bn.in>img,.bn.in>picture>img{transform:none}
 .bn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#2C3426 0%,rgba(44,52,38,1) 38.0%,rgba(44,52,38,0.97) 42.0%,rgba(44,52,38,0.91) 46.0%,rgba(44,52,38,0.82) 50.0%,rgba(44,52,38,0.7) 54.0%,rgba(44,52,38,0.56) 58.0%,rgba(44,52,38,0.42) 62.0%,rgba(44,52,38,0.29) 66.0%,rgba(44,52,38,0.18) 70.0%,rgba(44,52,38,0.09) 74.0%,rgba(44,52,38,0.03) 78.0%,rgba(44,52,38,0) 82.0%)}
 .bn::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(23,28,19,.12);pointer-events:none;z-index:3}
 .bn .in{width:48%;padding:clamp(40px,5vw,72px);display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.bn>picture{display:contents}
 .bn .lbl{font-size:15px;font-weight:500;color:#C2CCB6}
 .bn .big{font-family:Lora,Georgia,serif;font-size:clamp(44px,4.6vw,66px);line-height:1;color:#F3F1EA;white-space:nowrap;font-variant-numeric:tabular-nums}
 .bn .unit{font-size:15px;color:#C2CCB6;margin-top:-6px}
@@ -201,7 +202,7 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;color:var(--ink);text-wr
 @media(max-width:760px){
   .bn{min-height:0;display:flex;flex-direction:column;align-items:stretch;border-radius:20px}
   .bn .in{order:1;width:auto;padding:32px 24px 0;gap:14px}
-  .bn>img{order:2;position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:4/3;object-position:var(--mpos,center);transform:none;margin-top:-1px;z-index:0}
+  .bn>img,.bn>picture>img{order:2;position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:4/3;object-position:var(--mpos,center);transform:none;margin-top:-1px;z-index:0}
   .bn::before{inset:auto 0 0 0;height:calc((100vw - 2*var(--pad))*3/4);z-index:1;background:linear-gradient(180deg,#2C3426 0%,rgba(44,52,38,1) 0.0%,rgba(44,52,38,0.97) 6.5%,rgba(44,52,38,0.91) 13.1%,rgba(44,52,38,0.82) 19.6%,rgba(44,52,38,0.7) 26.2%,rgba(44,52,38,0.56) 32.7%,rgba(44,52,38,0.42) 39.3%,rgba(44,52,38,0.29) 45.8%,rgba(44,52,38,0.18) 52.4%,rgba(44,52,38,0.09) 58.9%,rgba(44,52,38,0.03) 65.5%,rgba(44,52,38,0) 72.0%)}
   .bn .btn{align-self:stretch;padding:0 20px;white-space:nowrap}
   .bn .big{font-size:clamp(40px,12vw,52px)}
@@ -223,8 +224,8 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;color:var(--ink);text-wr
 
 <section class="sect" id="admit"><div class="wrap">
   <div class="head rv"><span class="num">3</span><h2>Поступление в&nbsp;Китай</h2></div>
-  <div class="bn rv" style="--pos:62% 60%;--mpos:70% 62%">
-    <img src="mountains.jpg" alt="Горы и водопад, живопись на шёлке" loading="lazy" width="1400" height="1875">
+  <div class="bn rv" style="--pos:100% 55%;--mpos:70% 62%">
+    <picture><source media="(max-width:760px)" srcset="mountains.jpg"><img src="mountains-wide.jpg" alt="Горы и водопад, живопись на шёлке" loading="lazy" width="1792" height="1420"></picture>
     <div class="in">
       <span class="lbl">Подача · Под ключ · Сопровождение</span>
       <div class="big">от 35&nbsp;000&nbsp;₽</div>
