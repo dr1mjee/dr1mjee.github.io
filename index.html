@@ -40,6 +40,16 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;color:var(--ink);text-wr
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<style id="mm-scroll">
+/* прокрутка в стиле сайта: шёлковая дорожка, хвойный ползунок (8 дек) */
+html::-webkit-scrollbar{width:12px;height:12px}
+html::-webkit-scrollbar-track{background:#EFE8D8}
+html::-webkit-scrollbar-thumb{background:rgba(44,52,38,.34);border-radius:12px;border:3px solid #EFE8D8;min-height:48px}
+html::-webkit-scrollbar-thumb:hover{background:rgba(44,52,38,.58)}
+html::-webkit-scrollbar-thumb:active{background:#2C3426}
+html::-webkit-scrollbar-corner{background:#EFE8D8}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-width:thin;scrollbar-color:rgba(44,52,38,.4) #EFE8D8}}
+</style>
 </head>
 <body>
 <div class="boot" id="boot" aria-hidden="true"><div class="bw"><span class="bt">Maomao School</span></div></div>
